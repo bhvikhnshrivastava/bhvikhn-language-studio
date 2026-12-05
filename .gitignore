@@ -1,0 +1,32 @@
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.log
+.vscode/
+.idea/
+
+# Node (the project has no npm dependencies, but keep this future-proof)
+node_modules/
+
+# Generated data, reports and checks
+studio/data/course.pretty.json
+studio/data/report.txt
+studio/data/pdf-audit.json
+studio/data/pdf-audit.txt
+studio/data/__pycache__/
+studio/data/*.pyc
+studio/dist/app.concat.check.js
+
+# Local backups and snapshots
+studio/data/*.backup-*.json
+studio/data/*.bak
+*.tmp
+
+# Source vocabulary PDFs and extracted text (kept locally, not part of the app)
+/*.pdf
+/000 English.txt
+
+# Historical extraction helpers that point at local-only source files
+studio/data/extract-base.mjs
+studio/data/extract-wordbank.py

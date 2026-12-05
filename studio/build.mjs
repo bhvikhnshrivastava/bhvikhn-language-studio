@@ -1,0 +1,163 @@
+/* ==========================================================================
+   Build one self-contained, offline HTML file from data + CSS + app modules.
+   Usage: node studio/build.mjs
+   ========================================================================== */
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const root = path.dirname(fileURLToPath(import.meta.url));
+const projectRoot = path.dirname(root);
+const distDir = path.join(root, 'dist');
+const outFile = path.join(distDir, 'BHVIKHN_Language_Studio_v2.html');
+const previewFile = path.join(projectRoot, 'language.html');
+
+const read = (...parts) => fs.readFileSync(path.join(root, ...parts), 'utf8');
+
+const courseText = read('data', 'course.json');
+const course = JSON.parse(courseText);
+if (!Array.isArray(course.languages) || course.languages.length !== 18) {
+  throw new Error(`Expected 18 languages, found ${course.languages && course.languages.length}`);
+}
+if (!Array.isArray(course.sentences) || course.sentences.length < 70) {
+  throw new Error(`Expected at least 70 sentences, found ${course.sentences && course.sentences.length}`);
+}
+if (!Array.isArray(course.words) || course.words.length < 40) {
+  throw new Error(`Expected at least 40 words, found ${course.words && course.words.length}`);
+}
+const wordbank = JSON.parse(read('data', 'wordbank.json'));
+if (!Array.isArray(wordbank.entries) || !wordbank.entries.length) {
+  throw new Error('The English A1 word bank is missing or empty.');
+}
+if (!Array.isArray(wordbank.packs) || !Array.isArray(wordbank.topics)) {
+  throw new Error('The English A1 word bank is missing its packs or topics list.');
+}
+const bankIds = new Set();
+const bankHeadwords = new Set();
+for (const entry of wordbank.entries) {
+  if (!entry || !entry.id || !entry.word || !entry.normalized || !entry.meaning || !entry.level || !entry.language) {
+    throw new Error(`Incomplete word-bank entry: ${entry && entry.id ? entry.id : JSON.stringify(entry)}`);
+  }
+  if (bankIds.has(entry.id)) throw new Error(`Duplicate word-bank id: ${entry.id}`);
+  if (bankHeadwords.has(entry.normalized)) throw new Error(`Duplicate word-bank headword: ${entry.word}`);
+  bankIds.add(entry.id);
+  bankHeadwords.add(entry.normalized);
+}
+const packTotal = wordbank.packs.reduce((sum, pack) => sum + (Number(pack.count) || 0), 0);
+if (packTotal !== wordbank.entries.length) {
+  throw new Error(`Word-bank pack counts (${packTotal}) do not match entries (${wordbank.entries.length}).`);
+}
+course.wordBank = wordbank;
+
+const phrasebook = course.phrasebook;
+if (!phrasebook || !Array.isArray(phrasebook.phrases) || phrasebook.phrases.length < 24) {
+  throw new Error(`Expected at least 24 British phrases, found ${phrasebook && phrasebook.phrases ? phrasebook.phrases.length : 0}`);
+}
+if (!Array.isArray(phrasebook.categories) || !phrasebook.categories.length) {
+  throw new Error('The phrasebook is missing its categories.');
+}
+const phraseIds = new Set();
+const phraseCategories = new Set(phrasebook.categories.map(c => c.id));
+const phraseLangs = course.languages.map(l => l.id);
+for (const p of phrasebook.phrases) {
+  if (!p.id || !p.phrase || !p.meaning || !p.usage || !p.register) {
+    throw new Error(`Incomplete phrase: ${p && p.id ? p.id : JSON.stringify(p)}`);
+  }
+  if (phraseIds.has(p.id)) throw new Error(`Duplicate phrase id: ${p.id}`);
+  phraseIds.add(p.id);
+  if (!phraseCategories.has(p.category)) throw new Error(`Phrase ${p.id} uses unknown category: ${p.category}`);
+  if (!Array.isArray(p.examples) || p.examples.length < 2) throw new Error(`Phrase ${p.id} needs at least two examples.`);
+  if (!Array.isArray(p.synonyms) || p.synonyms.length < 2) throw new Error(`Phrase ${p.id} needs at least two synonyms.`);
+  for (const lang of phraseLangs) {
+    const eq = p.equivalents && p.equivalents[lang];
+    if (!eq || !eq.text) throw new Error(`Phrase ${p.id} is missing its ${lang} equivalent.`);
+  }
+}
+for (const p of phrasebook.phrases) {
+  for (const rel of p.related || []) {
+    if (!phraseIds.has(rel)) throw new Error(`Phrase ${p.id} links to missing phrase: ${rel}`);
+  }
+}
+
+const css = read('src', 'styles.css');
+const oriyaFont = fs.readFileSync(path.join(root, 'src', 'noto-sans-oriya.woff2')).toString('base64');
+const oriyaFontCss = `/* Noto Sans Oriya, embedded for fully offline Odia rendering.
+   Copyright 2022 The Noto Project Authors. Licensed under the SIL Open Font License 1.1.
+   https://scripts.sil.org/OFL */
+@font-face {
+  font-family: 'Noto Sans Oriya Embedded';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url(data:font/woff2;base64,${oriyaFont}) format('woff2');
+  unicode-range: U+0951-0952, U+0964-0965, U+0B01-0B77, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC;
+}`;
+const appFiles = fs.readdirSync(path.join(root, 'src'))
+  .filter(name => /^app-.*\.js$/.test(name))
+  .sort();
+if (!appFiles.some(name => name.startsWith('app-06'))) {
+  throw new Error('The main event-wiring module (app-06-main.js) is missing.');
+}
+const appJs = appFiles.map(name => `/* ---- ${name} ---- */\n${read('src', name)}`).join('\n\n');
+
+const safeJson = JSON.stringify(course).replace(/<\/script/gi, '<\\/script');
+const safeJs = appJs.replace(/<\/script/gi, '<\\/script');
+const safeCss = css.replace(/<\/style/gi, '<\\/style');
+
+const currency = new Date().toISOString().slice(0, 10);
+const lessonCount = course.curriculum.lessonCount
+  || course.curriculum.stages.flatMap(s => s.units.flatMap(u => u.lessons)).length;
+
+const html = `<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f1ff">
+<meta name="description" content="BHVIKHN Language Studio — an English-first, offline studio for ${course.languages.length} languages: scripts, vocabulary, sentences, British phrases, grammar, conversations, listening, speaking, quizzes, revision and honest progress.">
+<title>BHVIKHN Language Studio · ${course.languages.length} languages</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235a49cf'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fffdf8' text-anchor='middle'%3E%E0%A4%AD%3C/text%3E%3C/svg%3E">
+<style>
+${safeCss}
+${oriyaFontCss}
+</style>
+<script>
+/* Apply the saved theme before paint to avoid a flash. The app re-applies it on boot. */
+try {
+  var saved = JSON.parse(localStorage.getItem('bhvikhn.language.studio.v3') || 'null');
+  var t = saved && saved.theme;
+  if (t === 'dark' || (t === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) {
+    document.documentElement.dataset.theme = 'dark';
+  }
+} catch (err) { /* first visit or storage unavailable */ }
+</script>
+</head>
+<body>
+<a class="sr-only" href="#page">Skip to main content</a>
+<div id="app"></div>
+<div id="overlay-root"></div>
+<div id="toast-root" role="status" aria-live="polite"></div>
+<noscript>
+  <div style="max-width:640px;margin:80px auto;padding:24px;font-family:Georgia,serif;color:#211c2d;background:#fffdf8;border:1px solid #e6dccb;border-radius:16px">
+    <h1 style="font-size:28px;margin:0 0 10px">JavaScript is required</h1>
+    <p style="margin:0;line-height:1.6">BHVIKHN Language Studio runs entirely in this file. Enable JavaScript in your browser, then reopen it. No network connection is needed.</p>
+  </div>
+</noscript>
+<script id="course-data" type="application/json">${safeJson}</script>
+<script>
+${safeJs}
+</script>
+<!-- Generated ${currency} · ${course.languages.length} languages · ${lessonCount} lessons · self-contained, offline, no telemetry -->
+</body>
+</html>
+`;
+
+fs.mkdirSync(distDir, { recursive: true });
+fs.writeFileSync(outFile, html, 'utf8');
+fs.writeFileSync(previewFile, html, 'utf8');
+const bytes = Buffer.byteLength(html, 'utf8');
+console.log(`Built ${outFile}`);
+console.log(`Updated preview ${previewFile}`);
+console.log(`  ${(bytes / 1024).toFixed(1)} KB · ${course.languages.length} languages · ${course.sentences.length} sentences · ${course.words.length} core words · ${course.wordBank.entries.length} A1 word-bank entries · ${phrasebook.phrases.length} British phrases · ${lessonCount} lessons`);
+console.log(`  modules: ${appFiles.join(', ')}`);
