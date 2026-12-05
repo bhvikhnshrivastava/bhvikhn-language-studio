@@ -239,94 +239,105 @@ function phraseCategoryLabel(id) {
   return c ? c.label : id;
 }
 function phraseCompareLang() {
-  return LANG_MAP.get(UI.phraseLang) || activeLang();
+  const fallback = UI.phraseSource === 'english' ? activeLang().id : 'english';
+  return LANG_MAP.get(UI.phraseLang) || LANG_MAP.get(fallback) || activeLang();
 }
 function filteredPhrases() {
   const q = UI.phraseQuery.trim().toLowerCase();
-  return PHRASE_LIST.filter(p => {
+  return phraseListForSource().filter(p => {
     if (UI.phraseCategory !== 'all' && p.category !== UI.phraseCategory) return false;
     if (!q) return true;
     const eqs = Object.values(p.equivalents || {}).flatMap(e => [e && e.text, e && e.roman, e && e.note]);
-    return [p.phrase, p.short, p.meaning, p.usage, p.register, phraseCategoryLabel(p.category), ...(p.synonyms || []), ...eqs]
+    return [p.phrase, p.roman, p.short, p.meaning, p.usage, p.register, phraseCategoryLabel(p.category), ...(p.synonyms || []), ...eqs]
       .some(v => String(v || '').toLowerCase().includes(q));
   });
 }
 function phraseCardHtml(p) {
   const l = phraseCompareLang();
   const eq = (p.equivalents && p.equivalents[l.id]) || { text: '', roman: '', note: '' };
-  return `<article class="phrase-card" role="button" tabindex="0" data-action="open-phrase" data-id="${p.id}" aria-label="${esc(p.phrase)} — ${esc(p.short)}">
+  const same = l.id === p.source;
+  return `<article class="phrase-card" role="button" tabindex="0" data-action="open-phrase" data-id="${p.id}" data-source="${p.source}" aria-label="${esc(p.phrase)} — ${esc(p.short)}">
     <div class="phrase-card-top">
       <span class="pill line">${esc(phraseCategoryLabel(p.category))}</span>
       <span class="pill amber">${esc(p.register)}</span>
     </div>
     <div class="phrase-card-title">
-      <h3>${esc(p.phrase)}</h3>
-      ${audioBtn(p.phrase, 'english')}
+      <h3 dir="${p.dir}" lang="${esc(p.tts)}">${esc(p.phrase)}</h3>
+      ${audioBtn(p.phrase, p.source)}
     </div>
+    ${p.roman ? `<div class="phrase-card-roman">${esc(p.roman)}</div>` : ''}
     <p class="phrase-card-short">${esc(p.short)}</p>
     <div class="phrase-eq">
-      <div class="phrase-eq-label"><span>${esc(l.name)}</span>${audioBtn(eq.text, l.id)}</div>
+      <div class="phrase-eq-label"><span>${same ? `${esc(l.name)} · same phrase` : esc(l.name)}</span>${audioBtn(eq.text, l.id)}</div>
       <div class="phrase-eq-text ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(eq.text)}</div>
       ${eq.roman ? `<div class="phrase-eq-roman">${esc(eq.roman)}</div>` : ''}
       ${eq.note ? `<div class="phrase-eq-note">${esc(eq.note)}</div>` : ''}
     </div>
     <div class="phrase-card-foot">
-      <span>${p.examples.length} examples · ${p.synonyms.length} synonyms</span>
+      <span>${p.examples.length} ${p.examples.length === 1 ? 'example' : 'examples'} · ${p.synonyms.length} synonyms</span>
       <span class="phrase-open">Open ${icon('arrow')}</span>
     </div>
   </article>`;
 }
 function phraseGridHtml() {
   const list = filteredPhrases();
-  if (!list.length) return `<div class="empty" style="grid-column:1/-1"><b>No phrases match</b><p>Try clearing the search or choosing another category. The phrasebook holds ${PHRASE_LIST.length} British phrases across ${PHRASE_CATS.length} categories.</p></div>`;
+  if (!list.length) return `<div class="empty" style="grid-column:1/-1"><b>No phrases match</b><p>Try clearing the search or choosing another category. This phrasebook holds ${phraseListForSource().length} ${esc(phraseSourceLabel())} phrases across ${PHRASE_CATS.length} categories.</p></div>`;
   return list.map(phraseCardHtml).join('');
 }
 function refreshPhraseGrid() {
   const grid = document.getElementById('phrase-grid');
   const count = document.getElementById('phrase-count');
   if (grid) grid.innerHTML = phraseGridHtml();
-  if (count) count.textContent = `${filteredPhrases().length} of ${PHRASE_LIST.length} phrases`;
+  if (count) count.textContent = `${filteredPhrases().length} of ${phraseListForSource().length} phrases`;
   refreshClearButton('phrase-clear', Boolean(UI.phraseQuery || UI.phraseCategory !== 'all'));
 }
 function pagePhrasebook(page) {
+  const source = phraseSource();
+  const sourceId = source.id;
+  const sourceLabel = sourceId === 'english' ? 'British English' : source.name;
+  const sourceLower = sourceId === 'english' ? 'British' : source.name;
+  const sourcePhrases = phraseListForSource(sourceId);
   const compare = phraseCompareLang();
-  const examples = PHRASE_LIST.reduce((n, p) => n + p.examples.length, 0);
-  const equivalents = PHRASE_LIST.reduce((n, p) => n + Object.keys(p.equivalents || {}).length, 0);
+  const examples = sourcePhrases.reduce((n, p) => n + p.examples.length, 0);
+  const equivalents = PHRASE_LIST.length * LANG_LIST.length;
   page.innerHTML = `
   ${pageHead({
-    kicker: 'Phrasebook · British English',
+    kicker: `Phrasebook · ${esc(sourceLabel)}`,
     title: 'Say it like you mean it.',
-    sub: `${PHRASE_LIST.length} British idioms and slang phrases, each with a plain-English meaning, register note, worked examples, synonyms and a natural equivalent in all ${LANG_LIST.length} course languages. These are living phrases, not word-for-word glosses.`,
+    sub: `${sourcePhrases.length} ${esc(sourceLower)} idioms and slang phrases, each with a plain-English meaning, register note, worked examples, synonyms and a natural equivalent in all ${LANG_LIST.length} course languages. Switch the phrasebook language to compare the same concept in another language.`,
     actions: `<button class="btn btn-primary" data-action="start-phrase-quiz">${icon('quiz')} Practise 8 phrases</button>
       <button class="btn btn-ghost" data-action="random-phrase">${icon('sparkle')} Surprise me</button>`,
   })}
   <div class="stats">
-    <div class="stat"><div class="stat-label">Phrases</div><div class="stat-value">${PHRASE_LIST.length}</div><div class="stat-note">British idioms and slang</div></div>
+    <div class="stat"><div class="stat-label">Phrases</div><div class="stat-value">${sourcePhrases.length}</div><div class="stat-note">${esc(sourceLower)} idioms and slang</div></div>
     <div class="stat"><div class="stat-label">Categories</div><div class="stat-value">${PHRASE_CATS.length}</div><div class="stat-note">From approval to weather</div></div>
-    <div class="stat"><div class="stat-label">Languages</div><div class="stat-value">${LANG_LIST.length}</div><div class="stat-note">Every course language</div></div>
+    <div class="stat"><div class="stat-label">Phrasebooks</div><div class="stat-value">${LANG_LIST.length}</div><div class="stat-note">One per course language</div></div>
     <div class="stat"><div class="stat-label">Equivalents</div><div class="stat-value">${equivalents}</div><div class="stat-note">${examples} worked examples</div></div>
   </div>
   <div class="phrase-toolbar-wrap">
     <div class="toolbar">
       <label class="filter-input">${icon('search')}<input type="search" id="phrase-search" placeholder="Search phrase, meaning, synonym or any language" value="${esc(UI.phraseQuery)}" autocomplete="off"></label>
+      <select class="select phrase-source-select" id="phrase-source" aria-label="Choose the phrasebook language">
+        ${LANG_LIST.map(x => `<option value="${x.id}" ${sourceId === x.id ? 'selected' : ''}>${esc(x.id === 'english' ? 'British English' : x.name)} phrasebook</option>`).join('')}
+      </select>
       <select class="select" id="phrase-lang" aria-label="Choose the language for equivalents">
         ${LANG_LIST.map(x => `<option value="${x.id}" ${compare.id === x.id ? 'selected' : ''}>Compare in ${esc(x.name)}</option>`).join('')}
       </select>
       <button class="btn btn-ghost btn-sm" type="button" id="phrase-clear" data-action="phrase-clear" ${!(UI.phraseQuery || UI.phraseCategory !== 'all') ? 'hidden' : ''}>Clear</button>
-      <span class="toolbar-count" id="phrase-count">${filteredPhrases().length} of ${PHRASE_LIST.length} phrases</span>
+      <span class="toolbar-count" id="phrase-count">${filteredPhrases().length} of ${sourcePhrases.length} phrases</span>
     </div>
     <div class="phrase-cats" role="group" aria-label="Filter phrases by category">
-      <button class="phrase-cat ${UI.phraseCategory === 'all' ? 'active' : ''}" type="button" data-action="phrase-category" data-category="all">All <span>${PHRASE_LIST.length}</span></button>
-      ${PHRASE_CATS.map(c => `<button class="phrase-cat ${UI.phraseCategory === c.id ? 'active' : ''}" type="button" data-action="phrase-category" data-category="${c.id}" title="${esc(c.blurb)}">${esc(c.label)} <span>${PHRASE_LIST.filter(p => p.category === c.id).length}</span></button>`).join('')}
+      <button class="phrase-cat ${UI.phraseCategory === 'all' ? 'active' : ''}" type="button" data-action="phrase-category" data-category="all">All <span>${sourcePhrases.length}</span></button>
+      ${PHRASE_CATS.map(c => `<button class="phrase-cat ${UI.phraseCategory === c.id ? 'active' : ''}" type="button" data-action="phrase-category" data-category="${c.id}" title="${esc(c.blurb)}">${esc(c.label)} <span>${sourcePhrases.filter(p => p.category === c.id).length}</span></button>`).join('')}
     </div>
   </div>
   <div class="phrase-grid" id="phrase-grid">${phraseGridHtml()}</div>
   <div class="grid g3 mt24">
     <div class="card"><div class="practice-icon violet">${icon('info')}</div><h3 class="serif mt12" style="font-size:19px">Meaning before translation</h3><p class="small muted">Each entry explains what the phrase does and when it is used. The equivalent in another language is the natural thing a speaker would say — often not a literal translation.</p></div>
-    <div class="card"><div class="practice-icon amber">${icon('star')}</div><h3 class="serif mt12" style="font-size:19px">Register is part of meaning</h3><p class="small muted">“Jolly good” is playful and old-fashioned; “knackered” is very informal. The register pill tells you where a phrase belongs before you use it.</p></div>
-    <div class="card"><div class="practice-icon teal">${icon('chat')}</div><h3 class="serif mt12" style="font-size:19px">Say it, then check</h3><p class="small muted">Open a phrase to hear it, read every example, and compare all ${LANG_LIST.length} equivalents. The quiz mixes meanings with language equivalents.</p></div>
+    <div class="card"><div class="practice-icon amber">${icon('star')}</div><h3 class="serif mt12" style="font-size:19px">Register is part of meaning</h3><p class="small muted">A warm phrase and a very informal phrase sit at different points on the register scale. The register pill tells you where a phrase belongs before you use it.</p></div>
+    <div class="card"><div class="practice-icon teal">${icon('chat')}</div><h3 class="serif mt12" style="font-size:19px">Say it, then check</h3><p class="small muted">Open a phrase to hear it, read the example, and compare all ${LANG_LIST.length} equivalents. The quiz mixes meanings with language equivalents.</p></div>
   </div>
-  <div class="notice info mt24">${icon('info')}<div><strong>Accuracy note.</strong> British usage varies by region, age and social setting. The register notes describe the common case, not a rule. Slang dates quickly; use these phrases with care and listen to the people around you.</div></div>`;
+  <div class="notice info mt24">${icon('info')}<div><strong>Accuracy note.</strong> ${esc(sourceLower)} usage varies by region, age and social setting. The register notes describe the common case, not a rule. Slang dates quickly; use these phrases with care and listen to the people around you.</div></div>`;
 }
 
 

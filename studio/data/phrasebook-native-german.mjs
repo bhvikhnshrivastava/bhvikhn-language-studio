@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native German phrasebook metadata
+   ========================================================================== */
+
+export const GERMAN_NATIVE = {
+  'jolly-good': { example: 'Das Essen war sehr gut.', exampleEn: 'The food was very good.', synonyms: ['ausgezeichnet', 'prima'] },
+  'brilliant': { example: 'Deine Idee ist klasse.', exampleEn: 'Your idea is brilliant.', synonyms: ['super', 'toll'], register: 'Colloquial · approving' },
+  'smashing': { example: 'Sein neuer Film ist fabelhaft.', exampleEn: 'His new film is wonderful.', synonyms: ['großartig', 'wunderbar'] },
+  'cheers': { example: 'Danke für die Hilfe!', exampleEn: 'Thanks for the help!', synonyms: ['vielen Dank', 'ich danke dir'], register: 'Neutral · thanks' },
+  'ta': { example: 'Hier ist dein Kaffee. Danke!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['vielen Dank', 'ich danke dir'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'In Ordnung, ich verstehe.', exampleEn: 'All right, I understand.', synonyms: ['alles klar', 'gut'] },
+  'chuffed': { example: 'Ich bin ganz aus dem Häuschen wegen meines Ergebnisses.', exampleEn: 'I am overjoyed about my result.', synonyms: ['begeistert', 'sehr erfreut'], literal: 'Idiom: “quite out of the little house” — delighted.' },
+  'gutted': { example: 'Ich war am Boden zerstört, als wir verloren haben.', exampleEn: 'I was devastated when we lost.', synonyms: ['sehr enttäuscht', 'am Ende'], literal: 'Idiom: “destroyed at ground level”.' },
+  'knackered': { example: 'Nach der Arbeit bin ich fix und fertig.', exampleEn: 'After work I am completely worn out.', synonyms: ['erschöpft', 'völlig erledigt'], literal: 'Idiom: “quick and finished” — worn out.' },
+  'peckish': { example: 'Ich bin ein bisschen hungrig.', exampleEn: 'I am a little hungry.', synonyms: ['hungrig', 'habe Appetit'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: 'Ich bin heute nicht ganz auf der Höhe.', exampleEn: 'I am not quite at my best today.', synonyms: ['etwas krank', 'nicht in Form'], register: 'Polite · neutral', literal: 'Idiom: “not quite at the height”.' },
+  'over-the-moon': { example: 'Sie ist im siebten Himmel wegen des neuen Jobs.', exampleEn: 'She is in seventh heaven about the new job.', synonyms: ['überglücklich', 'sehr glücklich'], literal: 'Idiom: “in seventh heaven”.' },
+  'full-of-beans': { example: 'Die Kinder sind quietschfidel.', exampleEn: 'The children are full of energy.', synonyms: ['voller Energie', 'lebhaft'] },
+  'dodgy': { example: 'Diese Website wirkt zwielichtig.', exampleEn: 'That website looks shady.', synonyms: ['verdächtig', 'unseriös'], register: 'Neutral · evaluative' },
+  'naff': { example: 'Dieses alte Design ist spießig.', exampleEn: 'This old design is uncool.', synonyms: ['altmodisch', 'geschmacklos'], register: 'Informal · evaluative' },
+  'cheeky': { example: 'Das Kind ist ziemlich frech.', exampleEn: 'The child is quite cheeky.', synonyms: ['vorlaut', 'schelmisch'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'Das Personal ist sehr auf Zack.', exampleEn: 'The staff are very sharp and efficient.', synonyms: ['aufmerksam', 'tüchtig'], register: 'Colloquial · approving' },
+  'sorted': { example: 'Die Tickets sind geregelt.', exampleEn: 'The tickets are sorted.', synonyms: ['fertig', 'erledigt'] },
+  'cuppa': { example: 'Lass uns eine Tasse Tee trinken.', exampleEn: "Let's have a cup of tea.", synonyms: ['Tee', 'Tasse Tee'], register: 'Neutral · everyday' },
+  'quid': { example: 'Es hat zwanzig Pfund gekostet.', exampleEn: 'It cost twenty pounds.', synonyms: ['Pfund', 'britisches Geld'], register: 'Money · common' },
+  'loo': { example: 'Wo ist die Toilette?', exampleEn: 'Where is the toilet?', synonyms: ['WC', 'Klosett'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'Die Prüfung war ein Kinderspiel.', exampleEn: 'The test was a children’s game.', synonyms: ['sehr einfach', 'leicht'], literal: 'Idiom: “a children’s game” — very easy.' },
+  'cost-a-bomb': { example: 'Das Hotel war schweineteuer.', exampleEn: 'The hotel was outrageously expensive.', synonyms: ['sehr teuer', 'teuer'], literal: 'Colloquial: “pig expensive”.' },
+  'bobs-your-uncle': { example: 'Ab in den Ofen — und fertig.', exampleEn: "Into the oven — and it's done.", synonyms: ['fertig', 'erledigt'] },
+  'not-my-cup-of-tea': { example: 'Oper ist nicht mein Fall.', exampleEn: 'Opera is not my thing.', synonyms: ['nicht mein Geschmack', 'ich mag es nicht'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'Der Regen hat uns einen Strich durch die Rechnung gemacht.', exampleEn: 'The rain drew a line through our plans.', synonyms: ['den Plan verderben', 'hindern'], literal: 'Idiom: “to draw a line through the bill/plan”.' },
+  'take-the-mickey': { example: 'Sie veralbern ihn immer.', exampleEn: 'They always tease him.', synonyms: ['necken', 'sich lustig machen'], register: 'Informal · informal' },
+  'fancy': { example: 'Ich habe Lust auf einen Tee.', exampleEn: 'I feel like a tea.', synonyms: ['ich möchte', 'Appetit auf'], register: 'Neutral · common' },
+  'chin-up': { example: 'Kopf hoch, alles wird besser.', exampleEn: 'Head up; everything will get better.', synonyms: ['aufmuntern', 'durchhalten'], register: 'Encouraging · common' },
+  'raining-cats-and-dogs': { example: 'Es schüttet wie aus Eimern.', exampleEn: 'It is pouring as if from buckets.', synonyms: ['es regnet stark', 'Regenguss'], literal: 'Idiom: “it’s pouring as if from buckets”.' },
+  'mate': { example: "Hallo Kumpel, wie geht's?", exampleEn: 'Hey mate, how are you?', synonyms: ['Freund', 'Kamerad'], register: 'Colloquial · friendly' },
+  'brolly': { example: 'Nimm einen Regenschirm, es wird regnen.', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['Regenschirm', 'Schirm'] },
+};

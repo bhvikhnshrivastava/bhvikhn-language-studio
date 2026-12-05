@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Telugu phrasebook metadata
+   ========================================================================== */
+
+export const TELUGU_NATIVE = {
+  'jolly-good': { example: 'భోజనం చాలా బాగుంది.', exampleEn: 'The food was very good.', synonyms: ['బాగుంది', 'అద్భుతం'] },
+  'brilliant': { example: 'నీ ఆలోచన అద్భుతం.', exampleEn: 'Your idea is brilliant.', synonyms: ['బాగుంది', 'గొప్ప'] },
+  'smashing': { example: 'ఆమె కొత్త సినిమా బాగుంది.', exampleEn: 'Her new film is excellent.', synonyms: ['అద్భుతం', 'మంచిది'] },
+  'cheers': { example: 'సహాయానికి ధన్యవాదాలు!', exampleEn: 'Cheers for the help!', synonyms: ['కృతజ్ఞతలు', 'థాంక్స్'], register: 'Neutral · thanks' },
+  'ta': { example: 'ఇదిగో నీ కాఫీ. ధన్యవాదాలు!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['కృతజ్ఞతలు', 'థాంక్స్'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'సరే, నాకు అర్థమైంది.', exampleEn: 'Fair enough, I understand.', synonyms: ['అలాగే', 'పర్వాలేదు'] },
+  'chuffed': { example: 'నా ఫలితం చూసి చాలా సంతోషం.', exampleEn: 'I am very pleased with my result.', synonyms: ['సంతుష్టి', 'ఆనందం'] },
+  'gutted': { example: 'మ్యాచ్ ఓడిపోయి చాలా నిరాశ పడ్డాను.', exampleEn: 'I was very disappointed after losing the match.', synonyms: ['నిరాశ', 'బాధ'] },
+  'knackered': { example: 'ఈరోజు పని తర్వాత అలసిపోయాను.', exampleEn: 'I am exhausted after work today.', synonyms: ['అలసట', 'శ్రమ'], register: 'Informal · tired' },
+  'peckish': { example: 'నాకు కొంచెం ఆకలి ఉంది.', exampleEn: 'I am a little hungry.', synonyms: ['ఆకలి', 'తినాలని ఉంది'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: 'ఈరోజు ఒంట్లో బాగోలేదు.', exampleEn: 'I am not feeling well today.', synonyms: ['అనారోగ్యం', 'అస్వస్థత'], register: 'Polite · neutral' },
+  'over-the-moon': { example: 'ఉద్యోగం వచ్చినందుకు ఆనందంతో ఉప్పొంగిపోతున్నా.', exampleEn: 'I am overjoyed about getting the job.', synonyms: ['చాలా సంతోషం', 'ఆనందం'] },
+  'full-of-beans': { example: 'పిల్లలు ఉదయం నుంచి ఉత్సాహంగా ఉన్నారు.', exampleEn: 'The children have been lively since morning.', synonyms: ['చురుకుగా', 'శక్తిగా'] },
+  'dodgy': { example: 'ఆ దుకాణం కొంచెం అనుమానాస్పదంగా అనిపించింది.', exampleEn: 'That shop seemed a bit suspicious.', synonyms: ['సందేహం', 'నమ్మశక్యం కానిది'], register: 'Neutral · descriptive' },
+  'naff': { example: 'ఈ పాత డిజైన్ నాసిరకంగా ఉంది.', exampleEn: 'This old design looks tacky.', synonyms: ['నాణ్యత తక్కువ', 'పనికిమాలిన'] },
+  'cheeky': { example: 'ఆ పిల్లవాడు చాలా చిలిపి.', exampleEn: 'That child is very mischievous.', synonyms: ['అల్లరి', 'తుంటరి'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'సిబ్బంది చాలా తెలివైనవారు.', exampleEn: 'The staff are very alert and capable.', synonyms: ['చురుకైన', 'జాగ్రత్త'] },
+  'sorted': { example: 'టికెట్ల ఏర్పాటు పూర్తయింది.', exampleEn: 'The tickets are sorted.', synonyms: ['పూర్తి', 'సిద్ధం'] },
+  'cuppa': { example: 'రండి, ఒక కప్పు టీ తాగుదాం.', exampleEn: "Let's have a cup of tea.", synonyms: ['టీ', 'కప్పు టీ'], register: 'Neutral · everyday' },
+  'quid': { example: 'దాని ధర ఇరవై పౌండ్లు.', exampleEn: 'It cost twenty pounds.', synonyms: ['పౌండ్లు', 'బ్రిటిష్ డబ్బు'], register: 'Money · common' },
+  'loo': { example: 'టాయిలెట్ ఎక్కడ ఉంది?', exampleEn: 'Where is the toilet?', synonyms: ['మరుగుదొడ్డి', 'బాత్రూమ్'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'పరీక్ష చాలా సులభం.', exampleEn: 'The test was very easy.', synonyms: ['సులభం', 'తేలిక'] },
+  'cost-a-bomb': { example: 'ఆ హోటల్ చాలా ఖరీదు.', exampleEn: 'That hotel was very expensive.', synonyms: ['ఖరీదైన', 'మహా ఖరీదు'] },
+  'bobs-your-uncle': { example: 'దాన్ని ఓవెన్‌లో పెట్టు — అంతే, పూర్తయింది.', exampleEn: "Put it in the oven — and that's it, done.", synonyms: ['పూర్తయింది', 'అయిపోయింది'] },
+  'not-my-cup-of-tea': { example: 'నాకు ఒపేరా ఇష్టం లేదు.', exampleEn: 'I do not like opera.', synonyms: ['ఇష్టం లేదు', 'నా రుచి కాదు'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'వర్షం మా ప్లాన్ చెడగొట్టింది.', exampleEn: 'The rain spoiled our plan.', synonyms: ['ప్లాన్ పాడుచేయడం', 'అడ్డంకి కలిగించడం'] },
+  'take-the-mickey': { example: 'వాళ్ళు ఎప్పుడూ అతన్ని ఎగతాళి చేస్తారు.', exampleEn: 'They always tease him.', synonyms: ['ఆటపాటలు', 'వెక్కిరించడం'] },
+  'fancy': { example: 'నాకు ఒక కప్పు టీ కావాలి.', exampleEn: 'I feel like a cup of tea.', synonyms: ['ఇష్టం', 'ఆశ'] },
+  'chin-up': { example: 'ధైర్యంగా ఉండు, అంతా బాగవుతుంది.', exampleEn: 'Keep your courage up; everything will be fine.', synonyms: ['ధైర్యం', 'సాహసం'], register: 'Informal · encouraging' },
+  'raining-cats-and-dogs': { example: 'బయట కుండపోత వర్షం పడుతోంది.', exampleEn: 'It is raining heavily outside.', synonyms: ['భారీ వర్షం', 'జోరు వర్షం'], register: 'Neutral · descriptive' },
+  'mate': { example: 'హే ఫ్రెండ్, ఏం జరుగుతోంది?', exampleEn: 'Hey mate, what is happening?', synonyms: ['స్నేహితుడు', 'మిత్రుడు'], register: 'Informal · friendly' },
+  'brolly': { example: 'గొడుగు తీసుకో, వర్షం వస్తుంది.', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['గొడుగు', 'ఛత్రం'] },
+};

@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Korean phrasebook metadata
+   ========================================================================== */
+
+export const KOREAN_NATIVE = {
+  'jolly-good': { example: '이 음식 아주 좋아요.', exampleEn: 'This food is very good.', synonyms: ['좋네요', '훌륭해요'], register: 'Polite · approving' },
+  'brilliant': { example: '네 아이디어 완전 좋아.', exampleEn: 'Your idea is totally brilliant.', synonyms: ['멋져', '훌륭해'], register: 'Casual · approving' },
+  'smashing': { example: '그녀의 새 영화 근사해요.', exampleEn: 'Her new film is wonderful.', synonyms: ['멋져요', '훌륭해요'] },
+  'cheers': { example: '도와줘서 고마워.', exampleEn: 'Thanks for helping.', synonyms: ['감사해', '고맙습니다'], register: 'Casual · thanks' },
+  'ta': { example: '여기 네 커피. 고마워!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['고맙습니다', '감사해'], register: 'Casual · thanks' },
+  'fair-enough': { example: '그럴 만하네, 이해했어.', exampleEn: 'That makes sense, I understand.', synonyms: ['이해돼', '알겠어'] },
+  'chuffed': { example: '결과가 좋아서 너무 기뻐.', exampleEn: 'I am so happy because the result is good.', synonyms: ['행복해', '기분 좋아'], register: 'Casual · warm' },
+  'gutted': { example: '경기에서 져서 완전 실망했어.', exampleEn: 'I was totally disappointed because we lost the match.', synonyms: ['속상해', '슬퍼'], register: 'Casual · disappointed' },
+  'knackered': { example: '일 끝나고 녹초가 됐어.', exampleEn: 'I am completely worn out after work.', synonyms: ['피곤해', '지쳤어'], register: 'Colloquial · tired' },
+  'peckish': { example: '조금 출출해.', exampleEn: 'I am a little hungry.', synonyms: ['배고파', '뭐 먹고 싶어'], register: 'Colloquial · descriptive' },
+  'under-the-weather': { example: '오늘 몸이 좀 안 좋아.', exampleEn: 'I am a bit unwell today.', synonyms: ['아파', '컨디션이 안 좋아'], register: 'Casual · polite' },
+  'over-the-moon': { example: '새 직장이 생겨서 하늘을 날아갈 것 같아.', exampleEn: 'I feel like I could fly because I got a new job.', synonyms: ['정말 행복해', '기뻐 죽겠어'], literal: 'Idiom: “I feel like flying in the sky”.' },
+  'full-of-beans': { example: '아이들이 기운이 넘쳐.', exampleEn: 'The children are overflowing with energy.', synonyms: ['활기차', '에너지가 넘쳐'] },
+  'dodgy': { example: '그 사이트는 수상해.', exampleEn: 'That website is suspicious.', synonyms: ['의심스러워', '믿기 어려워'], register: 'Colloquial · evaluative' },
+  'naff': { example: '이 오래된 디자인은 촌스러워.', exampleEn: 'This old design is uncool.', synonyms: ['멋없어', '구식이야'], register: 'Colloquial · evaluative' },
+  'cheeky': { example: '그 아이는 장난꾸러기야.', exampleEn: 'That child is a little mischief-maker.', synonyms: ['개구쟁이', '말썽꾸러기'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: '직원들은 상황 파악이 빨라.', exampleEn: 'The staff are quick to grasp a situation.', synonyms: ['눈치가 빨라', '유능해'] },
+  'sorted': { example: '티켓은 해결됐어.', exampleEn: 'The tickets are sorted.', synonyms: ['다 됐어', '준비됐어'] },
+  'cuppa': { example: '차 한 잔 마시자.', exampleEn: "Let's have a cup of tea.", synonyms: ['차', '한 잔의 차'], register: 'Neutral · everyday' },
+  'quid': { example: '이십 파운드 들었어.', exampleEn: 'It cost twenty pounds.', synonyms: ['영국 파운드', '영국 돈'], register: 'Money · common' },
+  'loo': { example: '화장실이 어디예요?', exampleEn: 'Where is the bathroom?', synonyms: ['변소', '욕실'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: '시험은 식은 죽 먹기였어.', exampleEn: 'The test was like eating cold porridge — very easy.', synonyms: ['아주 쉬워', '쉬워'], literal: 'Idiom: “eating cold porridge” — very easy.' },
+  'cost-a-bomb': { example: '그 호텔은 엄청 비싸.', exampleEn: 'That hotel is extremely expensive.', synonyms: ['아주 비싸', '비싸'] },
+  'bobs-your-uncle': { example: '오븐에 넣으면 이제 끝.', exampleEn: "Put it in the oven, and that's it.", synonyms: ['완료', '끝'] },
+  'not-my-cup-of-tea': { example: '오페라는 내 취향이 아니야.', exampleEn: 'Opera is not my taste.', synonyms: ['좋아하지 않아', '내 스타일 아니야'], register: 'Casual · polite' },
+  'throw-a-spanner-in-the-works': { example: '비가 계획에 찬물을 끼얹었어.', exampleEn: 'The rain threw cold water on the plan.', synonyms: ['계획을 망치다', '방해하다'], literal: 'Idiom: “to throw cold water on it”.' },
+  'take-the-mickey': { example: '그들은 항상 그를 놀려.', exampleEn: 'They always tease him.', synonyms: ['장난치다', '웃기다'], register: 'Informal · informal' },
+  'fancy': { example: '차를 마시고 싶어.', exampleEn: 'I want to drink tea.', synonyms: ['원해', '하고 싶어'], register: 'Neutral · common' },
+  'chin-up': { example: '힘내, 다 잘될 거야.', exampleEn: 'Cheer up; everything will be fine.', synonyms: ['기운 내', '괜찮아'], register: 'Encouraging · common' },
+  'raining-cats-and-dogs': { example: '밖에 비가 억수같이 와.', exampleEn: 'It is raining like a downpour outside.', synonyms: ['폭우', '비가 많이 와'] },
+  'mate': { example: '안녕 친구, 무슨 일이야?', exampleEn: 'Hi mate, what is going on?', synonyms: ['벗', '동료'], register: 'Informal · friendly' },
+  'brolly': { example: '우산 챙겨, 비 올 거야.', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['양산', '우산'] },
+};

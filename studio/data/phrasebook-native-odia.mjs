@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Odia phrasebook metadata
+   ========================================================================== */
+
+export const ODIA_NATIVE = {
+  'jolly-good': { example: 'ଖାଦ୍ୟ ବହୁତ ଭଲ ଥିଲା।', exampleEn: 'The food was very good.', synonyms: ['ଉତ୍ତମ', 'ଭଲ'] },
+  'brilliant': { example: 'ତୁମର ଧାରଣା ଅଦ୍ଭୁତ।', exampleEn: 'Your idea is brilliant.', synonyms: ['ଚମତ୍କାର', 'ଭଲ'] },
+  'smashing': { example: 'ତାଙ୍କର ନୂଆ ଚଳଚ୍ଚିତ୍ର ଚମତ୍କାର।', exampleEn: 'His new film is excellent.', synonyms: ['ଅଦ୍ଭୁତ', 'ଶାନଦାର'] },
+  'cheers': { example: 'ସାହାଯ୍ୟ ପାଇଁ ଧନ୍ୟବାଦ!', exampleEn: 'Cheers for the help!', synonyms: ['କୃତଜ୍ଞ', 'ଥାଙ୍କ୍ସ'], register: 'Neutral · thanks' },
+  'ta': { example: 'ଏହା ତୁମର କଫି। ଧନ୍ୟବାଦ!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['ଧନ୍ୟବାଦ', 'ଥାଙ୍କ୍ସ'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'ଠିକ୍ ଅଛି, ମୁଁ ବୁଝିଲି।', exampleEn: 'Fair enough, I understand.', synonyms: ['ବୁଝିଲି', 'କୌଣସି ଅସୁବିଧା ନାହିଁ'] },
+  'chuffed': { example: 'ଫଳାଫଳରେ ମୁଁ ବହୁତ ଖୁସି।', exampleEn: 'I am very pleased with the result.', synonyms: ['ଆନନ୍ଦିତ', 'ପ୍ରସନ୍ନ'] },
+  'gutted': { example: 'ମ୍ୟାଚ୍ ହାରି ମୁଁ ବହୁତ ନିରାଶ।', exampleEn: 'I am very disappointed after losing the match.', synonyms: ['ନିରାଶ', 'ଦୁଃଖିତ'] },
+  'knackered': { example: 'ଆଜି କାମ ପରେ ବହୁତ ଥକିଗଲି।', exampleEn: 'I am exhausted after work today.', synonyms: ['ଥକା', 'ଅବସନ୍ନ'], register: 'Informal · tired' },
+  'peckish': { example: 'ମୋତେ ଟିକେ ଭୋକ ଲାଗୁଛି।', exampleEn: 'I am a little hungry.', synonyms: ['ଭୋକ', 'ଖାଇବାକୁ ଇଚ୍ଛା'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: 'ଆଜି ଶରୀର ଭଲ ନାହିଁ।', exampleEn: 'I am not feeling well today.', synonyms: ['ଅସୁସ୍ଥ', 'ଶରୀର ଖରାପ'], register: 'Polite · neutral' },
+  'over-the-moon': { example: 'ଚାକିରି ପାଇ ଖୁସିରେ ଉଡ଼ୁଛି।', exampleEn: 'I am overjoyed about getting the job.', synonyms: ['ଆନନ୍ଦିତ', 'ବହୁତ ଖୁସି'] },
+  'full-of-beans': { example: 'ପିଲାମାନେ ସକାଳୁ ଉତ୍ସାହରେ ଭରପୂର।', exampleEn: 'The children have been full of energy since morning.', synonyms: ['ଉତ୍ସାହୀ', 'ଚଞ୍ଚଳ'] },
+  'dodgy': { example: 'ଦୁକାନଟି ଟିକେ ସନ୍ଦେହଜନକ ଲାଗିଲା।', exampleEn: 'The shop seemed a bit suspicious.', synonyms: ['ଅବିଶ୍ୱସନୀୟ', 'ସନ୍ଦେହ'], register: 'Neutral · descriptive' },
+  'naff': { example: 'ଏହି ପୁରୁଣା ଡିଜାଇନ୍ ଫାଲତୁ ଲାଗେ।', exampleEn: 'This old design looks tacky.', synonyms: ['ନିମ୍ନମାନ', 'ଅପରିଷ୍କୃତ'] },
+  'cheeky': { example: 'ପିଲାଟି ବହୁତ ଦୁଷ୍ଟ।', exampleEn: 'The child is very mischievous.', synonyms: ['ଦୁର୍ଦ୍ଦାନ୍ତ', 'ଶରାରତ'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'କର୍ମଚାରୀମାନେ ବହୁତ ଚତୁର।', exampleEn: 'The staff are very alert and capable.', synonyms: ['ଚେତନ', 'ସତର୍କ'] },
+  'sorted': { example: 'ଟିକେଟ୍ ବ୍ୟବସ୍ଥା ହୋଇଗଲା।', exampleEn: 'The tickets are sorted.', synonyms: ['ପୂର୍ଣ୍ଣ', 'ପ୍ରସ୍ତୁତ'] },
+  'cuppa': { example: 'ଚାଲ, ଏକ କପ୍ ଚା ପିଇବା।', exampleEn: "Let's have a cup of tea.", synonyms: ['ଚା', 'କପ୍ ଚା'], register: 'Neutral · everyday' },
+  'quid': { example: 'ଏହାର ମୂଲ୍ୟ କୋଡ଼ିଏ ପାଉଣ୍ଡ ଥିଲା।', exampleEn: 'It cost twenty pounds.', synonyms: ['ପାଉଣ୍ଡ', 'ବ୍ରିଟିଶ ଟଙ୍କା'], register: 'Money · common' },
+  'loo': { example: 'ଟଏଲେଟ୍ କେଉଁଠି?', exampleEn: 'Where is the toilet?', synonyms: ['ଶୌଚାଳୟ', 'ବାଥରୁମ୍'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'ପରୀକ୍ଷା ପାଣି ପରି ସହଜ ଥିଲା।', exampleEn: 'The test was very easy.', synonyms: ['ବହୁତ ସହଜ', 'ସହଜ'], literal: 'Idiom: “easy as water” — something very easy.' },
+  'cost-a-bomb': { example: 'ହୋଟେଲଟି ବହୁତ ମହଙ୍ଗା ଥିଲା।', exampleEn: 'The hotel was very expensive.', synonyms: ['ମହଙ୍ଗା', 'ଦାମୀ'], literal: 'Literally “a sky-high price”.' },
+  'bobs-your-uncle': { example: 'ଏହାକୁ ଓଭେନରେ ରଖ — ବସ୍, ହୋଇଗଲା।', exampleEn: "Put it in the oven — and that's it, done.", synonyms: ['ହୋଇଗଲା', 'ସରିଗଲା'] },
+  'not-my-cup-of-tea': { example: 'ମୋର ଓପେରା ପସନ୍ଦ ନୁହେଁ।', exampleEn: 'I do not like opera.', synonyms: ['ପସନ୍ଦ ନାହିଁ', 'ମୋ ରୁଚି ନୁହେଁ'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'ବର୍ଷା ଆମ ଯୋଜନା ନଷ୍ଟ କରିଦେଲା।', exampleEn: 'The rain spoiled our plan.', synonyms: ['ଯୋଜନା ନଷ୍ଟ କରିବା', 'ବାଧା ଦେବା'] },
+  'take-the-mickey': { example: 'ସେମାନେ ସର୍ବଦା ତାକୁ ଥଟ୍ଟା କରନ୍ତି।', exampleEn: 'They always tease him.', synonyms: ['ମଶ୍କରା', 'ବ୍ୟଙ୍ଗ କରିବା'] },
+  'fancy': { example: 'ମୋତେ ଏକ କପ୍ ଚା ପିଇବାକୁ ଇଚ୍ଛା ହେଉଛି।', exampleEn: 'I feel like a cup of tea.', synonyms: ['ଇଚ୍ଛା', 'ଚାହିଁବା'] },
+  'chin-up': { example: 'ସାହସ ରଖ, ସବୁ ଠିକ୍ ହୋଇଯିବ।', exampleEn: 'Keep your courage up; everything will be fine.', synonyms: ['ଧୈର୍ଯ୍ୟ ରଖ', 'ମନୋବଳ ରଖ'], register: 'Informal · encouraging' },
+  'raining-cats-and-dogs': { example: 'ବାହାରେ ମୁଷଳଧାର ବର୍ଷା ହେଉଛି।', exampleEn: 'It is raining heavily outside.', synonyms: ['ଭାରୀ ବର୍ଷା', 'ପ୍ରବଳ ବର୍ଷା'], register: 'Neutral · descriptive' },
+  'mate': { example: 'ହେ ସାଙ୍ଗ, କଣ ହେଉଛି?', exampleEn: 'Hey mate, what is happening?', synonyms: ['ବନ୍ଧୁ', 'ମିତ୍ର'], register: 'Informal · friendly' },
+  'brolly': { example: 'ଛତା ନିଅ, ବର୍ଷା ଆସୁଛି।', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['ଛତା', 'ଛତ୍ରୀ'] },
+};

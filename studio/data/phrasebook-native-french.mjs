@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native French phrasebook metadata
+   ========================================================================== */
+
+export const FRENCH_NATIVE = {
+  'jolly-good': { example: 'Le repas était très bien.', exampleEn: 'The meal was very good.', synonyms: ['excellent', 'délicieux'] },
+  'brilliant': { example: 'Ton idée est géniale.', exampleEn: 'Your idea is brilliant.', synonyms: ['excellente', 'formidable'] },
+  'smashing': { example: 'Son nouveau film est formidable.', exampleEn: 'His new film is wonderful.', synonyms: ['génial', 'excellent'] },
+  'cheers': { example: "Merci pour l'aide !", exampleEn: 'Thanks for the help!', synonyms: ['merci beaucoup', 'je te remercie'], register: 'Neutral · thanks' },
+  'ta': { example: 'Voici ton café. Merci !', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['merci beaucoup', 'je te remercie'], register: 'Informal · thanks' },
+  'fair-enough': { example: "D'accord, je comprends.", exampleEn: 'Fair enough, I understand.', synonyms: ['entendu', 'très bien'] },
+  'chuffed': { example: 'Je suis ravi de mon résultat.', exampleEn: 'I am delighted with my result.', synonyms: ['content', 'heureux'] },
+  'gutted': { example: "J'étais dévasté quand nous avons perdu.", exampleEn: 'I was devastated when we lost.', synonyms: ['désolé', 'très triste'] },
+  'knackered': { example: 'Je suis crevé après le travail.', exampleEn: 'I am exhausted after work.', synonyms: ['épuisé', 'fatigué'], register: 'Colloquial · tired' },
+  'peckish': { example: "J'ai un petit creux.", exampleEn: 'I am a little hungry.', synonyms: ['faim', 'envie de manger'], register: 'Neutral · descriptive', literal: 'Idiom: “I have a little hollow”.' },
+  'under-the-weather': { example: "Je ne suis pas dans mon assiette aujourd'hui.", exampleEn: 'I am not feeling quite right today.', synonyms: ['un peu malade', 'pas en forme'], register: 'Polite · neutral', literal: 'Idiom: “not in my plate”.' },
+  'over-the-moon': { example: 'Elle est aux anges avec son nouveau travail.', exampleEn: 'She is over the moon about her new job.', synonyms: ['très heureuse', 'ravie'], literal: 'Idiom: “among the angels”.' },
+  'full-of-beans': { example: 'Les enfants sont en pleine forme.', exampleEn: 'The children are full of energy.', synonyms: ["pleins d'énergie", 'dynamiques'] },
+  'dodgy': { example: "Ce site a l'air louche.", exampleEn: 'That website looks shady.', synonyms: ['suspect', 'douteux'], register: 'Informal · evaluative' },
+  'naff': { example: 'Ce vieux design est ringard.', exampleEn: 'This old design is uncool.', synonyms: ['démodé', 'de mauvais goût'], register: 'Informal · evaluative' },
+  'cheeky': { example: 'Cet enfant est espiègle.', exampleEn: 'That child is mischievous.', synonyms: ['malicieux', 'farceur'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'Le personnel est très débrouillard.', exampleEn: 'The staff are very resourceful and capable.', synonyms: ['habile', 'attentif'] },
+  'sorted': { example: "Les billets, c'est réglé.", exampleEn: 'The tickets are sorted.', synonyms: ['réglé', 'prêt'] },
+  'cuppa': { example: 'Prenons un thé.', exampleEn: "Let's have a tea.", synonyms: ['thé', 'tasse de thé'], register: 'Neutral · everyday' },
+  'quid': { example: 'Ça a coûté vingt livres.', exampleEn: 'It cost twenty pounds.', synonyms: ['livres', 'monnaie britannique'], register: 'Money · common' },
+  'loo': { example: 'Où sont les toilettes ?', exampleEn: 'Where is the toilet?', synonyms: ['WC', 'petit coin'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: "L'examen était un jeu d'enfant.", exampleEn: 'The test was a child’s game.', synonyms: ['très facile', 'simple'], literal: 'Idiom: “a child’s game” — something very easy.' },
+  'cost-a-bomb': { example: 'Cet hôtel a coûté les yeux de la tête.', exampleEn: 'That hotel cost the eyes of your head.', synonyms: ['très cher', 'hors de prix'], literal: 'Idiom: “to cost the eyes of your head”.' },
+  'bobs-your-uncle': { example: 'Mets-le au four — et voilà.', exampleEn: "Put it in the oven — and there you go.", synonyms: ['terminé', "c'est fait"] },
+  'not-my-cup-of-tea': { example: "L'opéra n'est pas ma tasse de thé.", exampleEn: 'Opera is not my cup of tea.', synonyms: ['pas mon truc', "je n'aime pas"], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'La pluie a mis des bâtons dans les roues.', exampleEn: 'The rain put sticks in the wheels.', synonyms: ['contrarier les plans', 'faire obstacle'], literal: 'Idiom: “to put sticks in the wheels”.' },
+  'take-the-mickey': { example: 'Ils le chambrent toujours.', exampleEn: 'They always tease him.', synonyms: ['taquiner', 'se moquer de lui'], register: 'Colloquial · informal' },
+  'fancy': { example: "J'ai envie d'un thé.", exampleEn: 'I feel like a tea.', synonyms: ['je veux', "j'ai le désir de"], register: 'Neutral · common' },
+  'chin-up': { example: 'Courage, tout ira mieux.', exampleEn: 'Courage; everything will be better.', synonyms: ['tiens bon', "garde espoir"], register: 'Encouraging · common' },
+  'raining-cats-and-dogs': { example: 'Il pleut des cordes.', exampleEn: 'It is raining ropes.', synonyms: ['il pleut très fort', 'averse'], literal: 'Idiom: “it’s raining ropes”.' },
+  'mate': { example: 'Salut, pote, ça va ?', exampleEn: 'Hey mate, how are you?', synonyms: ['ami', 'copain'], register: 'Colloquial · friendly' },
+  'brolly': { example: 'Prends un parapluie, il va pleuvoir.', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['parapluie', 'ombrelle'] },
+};

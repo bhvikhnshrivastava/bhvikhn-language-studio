@@ -139,7 +139,7 @@ function pageQuizzes(page) {
   ${pageHead({
     kicker: `Quizzes · ${esc(l.name)}`,
     title: 'Check what stayed.',
-    sub: `Every question is drawn from the same ${WORD_LIST.length} words, ${SENT_LIST.length} sentences and ${PHRASE_LIST.length} British phrases. Results are recorded exactly as answered, with no rounding up and no invented pass mark.`,
+    sub: `Every question is drawn from the same ${WORD_LIST.length} words, ${SENT_LIST.length} sentences and ${LANG_LIST.length} phrasebooks. Results are recorded exactly as answered, with no rounding up and no invented pass mark.`,
     actions: `<button class="btn btn-primary" data-action="start-quiz">${icon('quiz')} Mixed quiz · 10</button>`,
   })}
   <div class="stats">
@@ -181,7 +181,7 @@ function pageQuizzes(page) {
     </div>
     <div class="practice-card">
       <div class="practice-icon amber">${icon('sparkle')}</div>
-      <h3>British phrase check</h3><p>Eight questions mixing phrase meanings with equivalents in the active language.</p>
+      <h3>Phrasebook check</h3><p>Eight questions from the ${esc(phraseSourceLabel())} phrasebook, mixing meanings with equivalents.</p>
       <button class="btn btn-secondary btn-sm" data-action="start-phrase-quiz" data-count="8">Start ${icon('arrow')}</button>
     </div>
   </div>

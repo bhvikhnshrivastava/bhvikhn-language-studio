@@ -59,6 +59,13 @@ if (!Array.isArray(phrasebook.categories) || !phrasebook.categories.length) {
 const phraseIds = new Set();
 const phraseCategories = new Set(phrasebook.categories.map(c => c.id));
 const phraseLangs = course.languages.map(l => l.id);
+const nativeLangs = phraseLangs.filter(id => id !== 'english');
+if (!Array.isArray(phrasebook.nativeLanguages) || phrasebook.nativeLanguages.length !== nativeLangs.length) {
+  throw new Error(`Expected ${nativeLangs.length} native phrasebooks, found ${phrasebook.nativeLanguages ? phrasebook.nativeLanguages.length : 0}.`);
+}
+for (const lang of nativeLangs) {
+  if (!phrasebook.nativeLanguages.includes(lang)) throw new Error(`Native ${lang} phrasebook is not registered.`);
+}
 for (const p of phrasebook.phrases) {
   if (!p.id || !p.phrase || !p.meaning || !p.usage || !p.register) {
     throw new Error(`Incomplete phrase: ${p && p.id ? p.id : JSON.stringify(p)}`);
@@ -71,11 +78,100 @@ for (const p of phrasebook.phrases) {
   for (const lang of phraseLangs) {
     const eq = p.equivalents && p.equivalents[lang];
     if (!eq || !eq.text) throw new Error(`Phrase ${p.id} is missing its ${lang} equivalent.`);
+    if (lang !== 'english') {
+      if (!eq.example || !eq.exampleEn) throw new Error(`Native ${lang} phrase ${p.id} is missing its example or English translation.`);
+      if (!Array.isArray(eq.synonyms) || eq.synonyms.length < 2) throw new Error(`Native ${lang} phrase ${p.id} needs at least two synonyms.`);
+    }
   }
 }
 for (const p of phrasebook.phrases) {
   for (const rel of p.related || []) {
     if (!phraseIds.has(rel)) throw new Error(`Phrase ${p.id} links to missing phrase: ${rel}`);
+  }
+}
+
+const picturebook = course.picturebook;
+if (!picturebook || !Array.isArray(picturebook.domains) || !Array.isArray(picturebook.topics) || !Array.isArray(picturebook.words)) {
+  throw new Error('The children\u2019s picture dictionary is missing its domains, topics or words.');
+}
+if (picturebook.domains.length !== 16) {
+  throw new Error(`Expected 16 picture-dictionary domains, found ${picturebook.domains.length}.`);
+}
+if (picturebook.topics.length !== 20) {
+  throw new Error(`Expected 20 picture-dictionary topics, found ${picturebook.topics.length}.`);
+}
+if (picturebook.words.length !== 160) {
+  throw new Error(`Expected 160 picture-dictionary words, found ${picturebook.words.length}.`);
+}
+const langIds = course.languages.map(l => l.id);
+if (!Array.isArray(picturebook.languages) || picturebook.languages.length !== langIds.length) {
+  throw new Error(`Expected ${langIds.length} picture-dictionary languages, found ${picturebook.languages ? picturebook.languages.length : 0}.`);
+}
+for (const lang of langIds) {
+  if (!picturebook.languages.includes(lang)) throw new Error(`Picture dictionary is missing the ${lang} language.`);
+}
+const pictureDomainIds = new Set();
+for (const domain of picturebook.domains) {
+  if (!domain.id || pictureDomainIds.has(domain.id)) throw new Error(`Missing or duplicate picture-dictionary domain: ${domain && domain.id}`);
+  pictureDomainIds.add(domain.id);
+  for (const lang of langIds) {
+    if (!domain.labels || !String(domain.labels[lang] || '').trim()) {
+      throw new Error(`Picture domain ${domain.id} is missing its ${lang} label.`);
+    }
+  }
+}
+const pictureTopicIds = new Set();
+const coveredPictureDomains = new Set();
+const topicWordTotal = picturebook.topics.reduce((sum, t) => sum + (Array.isArray(t.words) ? t.words.length : 0), 0);
+if (topicWordTotal !== picturebook.words.length) {
+  throw new Error(`Picture topic word lists hold ${topicWordTotal} slots but there are ${picturebook.words.length} words.`);
+}
+for (const topic of picturebook.topics) {
+  if (!topic.id || pictureTopicIds.has(topic.id)) throw new Error(`Missing or duplicate picture-dictionary topic: ${topic && topic.id}`);
+  pictureTopicIds.add(topic.id);
+  if (!pictureDomainIds.has(topic.domain)) throw new Error(`Picture topic ${topic.id} uses unknown domain: ${topic.domain}`);
+  if (!Array.isArray(topic.domains) || !topic.domains.length || !topic.domains.includes(topic.domain)) {
+    throw new Error(`Picture topic ${topic.id} needs a domains list that includes its primary domain.`);
+  }
+  for (const domainId of topic.domains) {
+    if (!pictureDomainIds.has(domainId)) throw new Error(`Picture topic ${topic.id} uses unknown curriculum domain: ${domainId}`);
+    coveredPictureDomains.add(domainId);
+  }
+  if (!Array.isArray(topic.words) || topic.words.length !== 8) {
+    throw new Error(`Picture topic ${topic.id} should list exactly 8 words, found ${topic.words ? topic.words.length : 0}.`);
+  }
+  if (!topic.description) throw new Error(`Picture topic ${topic.id} is missing its description.`);
+  for (const lang of langIds) {
+    if (!topic.labels || !String(topic.labels[lang] || '').trim()) {
+      throw new Error(`Picture topic ${topic.id} is missing its ${lang} label.`);
+    }
+  }
+}
+for (const domain of picturebook.domains) {
+  if (!coveredPictureDomains.has(domain.id)) {
+    throw new Error(`Picture domain ${domain.id} has no topics and would show an empty filter.`);
+  }
+}
+const pictureWordIds = new Set();
+const pictureTopicMap = new Map(picturebook.topics.map(t => [t.id, t]));
+for (const wordEntry of picturebook.words) {
+  if (!wordEntry.id || pictureWordIds.has(wordEntry.id)) throw new Error(`Missing or duplicate picture-dictionary word: ${wordEntry && wordEntry.id}`);
+  pictureWordIds.add(wordEntry.id);
+  if (!wordEntry.en || !wordEntry.emoji) throw new Error(`Picture word ${wordEntry.id} needs an English headword and an emoji.`);
+  if (!pictureDomainIds.has(wordEntry.domain)) throw new Error(`Picture word ${wordEntry.id} uses unknown domain: ${wordEntry.domain}`);
+  const topic = pictureTopicMap.get(wordEntry.topic);
+  if (!topic) throw new Error(`Picture word ${wordEntry.id} uses unknown topic: ${wordEntry.topic}`);
+  if (!topic.words.includes(wordEntry.id)) throw new Error(`Picture word ${wordEntry.id} is not listed in topic ${wordEntry.topic}.`);
+  for (const lang of langIds) {
+    const translation = wordEntry.t && wordEntry.t[lang];
+    if (!Array.isArray(translation) || !String(translation[0] || '').trim()) {
+      throw new Error(`Picture word ${wordEntry.id} is missing its ${lang} translation.`);
+    }
+  }
+}
+for (const topic of picturebook.topics) {
+  for (const id of topic.words) {
+    if (!pictureWordIds.has(id)) throw new Error(`Picture topic ${topic.id} refers to missing word: ${id}`);
   }
 }
 
@@ -115,7 +211,7 @@ const html = `<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f1ff">
-<meta name="description" content="BHVIKHN Language Studio — an English-first, offline studio for ${course.languages.length} languages: scripts, vocabulary, sentences, British phrases, grammar, conversations, listening, speaking, quizzes, revision and honest progress.">
+<meta name="description" content="BHVIKHN Language Studio — an English-first, offline studio for ${course.languages.length} languages: scripts, vocabulary, sentences, native phrasebooks, grammar, conversations, listening, speaking, quizzes, revision and honest progress.">
 <title>BHVIKHN Language Studio · ${course.languages.length} languages</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235a49cf'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fffdf8' text-anchor='middle'%3E%E0%A4%AD%3C/text%3E%3C/svg%3E">
 <style>
@@ -159,5 +255,5 @@ fs.writeFileSync(previewFile, html, 'utf8');
 const bytes = Buffer.byteLength(html, 'utf8');
 console.log(`Built ${outFile}`);
 console.log(`Updated preview ${previewFile}`);
-console.log(`  ${(bytes / 1024).toFixed(1)} KB · ${course.languages.length} languages · ${course.sentences.length} sentences · ${course.words.length} core words · ${course.wordBank.entries.length} A1 word-bank entries · ${phrasebook.phrases.length} British phrases · ${lessonCount} lessons`);
+console.log(`  ${(bytes / 1024).toFixed(1)} KB · ${course.languages.length} languages · ${course.sentences.length} sentences · ${course.words.length} core words · ${course.wordBank.entries.length} A1 word-bank entries · ${phraseLangs.length} phrasebooks × ${phrasebook.phrases.length} phrases · ${lessonCount} lessons`);
 console.log(`  modules: ${appFiles.join(', ')}`);

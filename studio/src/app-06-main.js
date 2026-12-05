@@ -62,10 +62,13 @@ function handleAppAction(action, el) {
       openConversation(data.id);
       return true;
     case 'open-phrase':
-      openPhrase(data.id);
+      openPhrase(data.id, data.source || UI.phraseSource);
+      return true;
+    case 'open-picture-word':
+      openPictureWord(data.id);
       return true;
     case 'open-recent':
-      openRecent(data.kind, data.id, data.lang);
+      openRecent(data.kind, data.id, data.lang, data.source);
       return true;
     case 'close-overlay':
       closeOverlay();
@@ -79,6 +82,7 @@ function handleAppAction(action, el) {
     case 'search-recent':
     case 'search-bank':
     case 'search-phrase':
+    case 'search-picture':
       searchPick(action, data);
       return true;
     case 'set-lang':
@@ -137,11 +141,29 @@ function handleAppAction(action, el) {
       startWordQuizPractice(Number(data.count) || 10);
       return true;
     case 'start-phrase-quiz':
-      startPhraseQuizPractice(Number(data.count) || 8);
+      startPhraseQuizPractice(Number(data.count) || 8, data.source || UI.phraseSource);
       return true;
+    case 'start-picture-quiz':
+      startPictureQuiz(data.topic || null);
+      return true;
+    case 'random-picture-word':
+      randomPictureWord();
+      return true;
+    case 'picture-topic':
+      selectPictureTopic(data.id);
+      return true;
+    case 'picture-domain': {
+      const domainId = data.id || 'all';
+      UI.pictureDomain = domainId === 'all' ? 'all' : (UI.pictureDomain === domainId ? 'all' : domainId);
+      UI.pictureTopic = 'all';
+      UI.pictureQuery = '';
+      routePage('picturebook');
+      return true;
+    }
     case 'random-phrase': {
-      const pick = PHRASE_LIST[Math.floor(Math.random() * PHRASE_LIST.length)];
-      if (pick) openPhrase(pick.id);
+      const pool = phraseListForSource();
+      const pick = pool[Math.floor(Math.random() * pool.length)];
+      if (pick) openPhrase(pick.id, pick.source);
       return true;
     }
     case 'start-speaking':
@@ -198,6 +220,10 @@ function handleAppAction(action, el) {
     case 'bank-more':
       UI.bankCount += 48;
       refreshWordBank();
+      return true;
+    case 'picture-clear':
+      UI.pictureQuery = ''; UI.pictureDomain = 'all'; UI.pictureTopic = 'all';
+      routePage('picturebook');
       return true;
     case 'confirm-reset':
       openResetConfirm();
@@ -275,6 +301,11 @@ document.addEventListener('input', (event) => {
     refreshWordBank();
     return;
   }
+  if (el.id === 'picture-search') {
+    UI.pictureQuery = el.value;
+    refreshPictureWords();
+    return;
+  }
   if (el.id === 'global-search') {
     refreshSearchResults();
     return;
@@ -309,6 +340,14 @@ document.addEventListener('change', (event) => {
     UI.sentSituation = el.value;
     refreshSentenceGrid();
     refreshClearButton('sentence-clear', Boolean(UI.sentQuery || UI.sentSituation !== 'all'));
+    return;
+  }
+  if (el.id === 'phrase-source') {
+    UI.phraseSource = el.value;
+    if (UI.phraseLang === el.value) {
+      UI.phraseLang = el.value === 'english' ? state.lang : 'english';
+    }
+    routePage('phrasebook');
     return;
   }
   if (el.id === 'phrase-lang') {

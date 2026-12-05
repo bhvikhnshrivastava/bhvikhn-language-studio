@@ -8,6 +8,7 @@ import {
   PACK_VARIANT, PACK_NUMBERS, PACK_SENTENCES, PACK_VOCAB,
 } from './new-packs.mjs';
 import { PHRASEBOOK } from './phrasebook.mjs';
+import { PICTUREBOOK } from './picturebook.mjs';
 
 const dataDir = path.dirname(fileURLToPath(import.meta.url));
 const base = JSON.parse(fs.readFileSync(path.join(dataDir, 'base.json'), 'utf8'));
@@ -717,6 +718,7 @@ const course = {
   words,
   conversations,
   phrasebook: PHRASEBOOK,
+  picturebook: PICTUREBOOK,
   curriculum: {
     stages,
     lessonCount,
@@ -736,7 +738,8 @@ report.push(`Sentences: ${sentences.length}`);
 report.push(`Words: ${words.length}`);
 report.push(`Conversations: ${conversations.length}`);
 report.push(`Lessons: ${lessonCount}`);
-report.push(`Phrasebook: ${PHRASEBOOK.stats.phrases} phrases · ${PHRASEBOOK.stats.categories} categories · ${PHRASEBOOK.stats.languages} languages · ${PHRASEBOOK.stats.equivalents} equivalents`);
+report.push(`Phrasebooks: ${PHRASEBOOK.stats.phrasebooks} · ${PHRASEBOOK.stats.phrases} phrases each · ${PHRASEBOOK.stats.categories} categories · ${PHRASEBOOK.stats.equivalents} equivalents · ${PHRASEBOOK.stats.nativeLanguages} native sources (${PHRASEBOOK.stats.nativePhrases} native entries)`);
+report.push(`Picture dictionary: ${PICTUREBOOK.stats.domains} domains · ${PICTUREBOOK.stats.topics} topics · ${PICTUREBOOK.stats.words} words · ${PICTUREBOOK.stats.translations} localised entries across ${PICTUREBOOK.stats.languages} languages`);
 report.push(`Missing values: ${missing.length}`);
 if (missing.length) report.push(missing.slice(0, 30).join('\n'));
 for (const lang of languages) {
@@ -747,5 +750,7 @@ for (const lang of languages) {
 }
 const phraseGaps = PHRASEBOOK.phrases.filter(p => !p.equivalents || !PHRASEBOOK.languages.every(id => p.equivalents[id] && String(p.equivalents[id].text || '').trim()));
 report.push(`Phrasebook gaps: ${phraseGaps.length}`);
+const pictureGaps = PICTUREBOOK.words.filter(w => !PICTUREBOOK.languages.every(id => w.t[id] && String(w.t[id][0] || '').trim()));
+report.push(`Picture dictionary gaps: ${pictureGaps.length}`);
 fs.writeFileSync(path.join(dataDir, 'report.txt'), report.join('\n'), 'utf8');
 console.log(report.join('\n'));

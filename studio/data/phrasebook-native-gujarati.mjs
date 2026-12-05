@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Gujarati phrasebook metadata
+   ========================================================================== */
+
+export const GUJARATI_NATIVE = {
+  'jolly-good': { example: 'જમવાનું બહુ સરસ હતું.', exampleEn: 'The food was very good.', synonyms: ['ઉત્તમ', 'સરસ'] },
+  'brilliant': { example: 'તમારો વિચાર જબરદસ્ત છે.', exampleEn: 'Your idea is brilliant.', synonyms: ['સરસ', 'શાનદાર'] },
+  'smashing': { example: 'તેની નવી ફિલ્મ શાનદાર છે.', exampleEn: 'Her new film is wonderful.', synonyms: ['જબરદસ્ત', 'અદ્ભુત'] },
+  'cheers': { example: 'મદદ માટે આભાર!', exampleEn: 'Thanks for the help!', synonyms: ['આભારી છું', 'થેંક્સ'], register: 'Neutral · thanks' },
+  'ta': { example: 'આ તમારી કોફી. આભાર!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['આભાર', 'થેંક્સ'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'બરાબર, મને સમજાયું.', exampleEn: 'Fair enough, I understand.', synonyms: ['ઠીક છે', 'સમજ્યો'] },
+  'chuffed': { example: 'મારા પરિણામથી હું બહુ ખુશ છું.', exampleEn: 'I am very pleased with my result.', synonyms: ['આનંદિત', 'પ્રસન્ન'] },
+  'gutted': { example: 'મેચ હારીને હું બહુ નિરાશ છું.', exampleEn: 'I am very disappointed after losing the match.', synonyms: ['નિરાશ', 'દુઃખી'] },
+  'knackered': { example: 'આજે કામ પછી થાકી ગયો છું.', exampleEn: 'I am exhausted after work today.', synonyms: ['થાકેલો', 'ગળી ગયેલો'], register: 'Informal · tired' },
+  'peckish': { example: 'મને થોડી ભૂખ લાગી છે.', exampleEn: 'I am a little hungry.', synonyms: ['ભૂખ', 'ખાવાનું મન'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: 'આજે તબિયત ઠીક નથી.', exampleEn: 'I am not feeling well today.', synonyms: ['બીમાર', 'અસ્વસ્થ'], register: 'Polite · neutral' },
+  'over-the-moon': { example: 'નવી નોકરી મળતાં હું બહુ ખુશ છું.', exampleEn: 'I am very happy about getting the new job.', synonyms: ['આનંદિત', 'પ્રસન્ન'] },
+  'full-of-beans': { example: 'બાળકો સવારથી ઉત્સાહથી ભરપૂર છે.', exampleEn: 'The children have been full of energy since morning.', synonyms: ['ઉત્સાહી', 'ચેતનવંતા'] },
+  'dodgy': { example: 'એ દુકાન થોડી શંકાસ્પદ લાગી.', exampleEn: 'That shop seemed a bit suspicious.', synonyms: ['અવિશ્વસનીય', 'સંદિગ્ધ'], register: 'Neutral · descriptive' },
+  'naff': { example: 'આ જૂનું ડિઝાઇન બેકાર લાગે છે.', exampleEn: 'This old design looks tacky.', synonyms: ['નિકૃષ્ટ', 'બિનઉપયોગી'] },
+  'cheeky': { example: 'એ બાળક બહુ નટખટ છે.', exampleEn: 'That child is very mischievous.', synonyms: ['શરારતી', 'ચંચળ'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'કર્મચારીઓ બહુ હોશિયાર છે.', exampleEn: 'The staff are very alert and capable.', synonyms: ['ચતુર', 'સાવધ'] },
+  'sorted': { example: 'ટિકિટની વ્યવસ્થા પતી ગઈ છે.', exampleEn: 'The tickets are sorted.', synonyms: ['પૂર્ણ', 'તૈયાર'] },
+  'cuppa': { example: 'ચાલો, એક કપ ચા પીએ.', exampleEn: "Let's have a cup of tea.", synonyms: ['ચા', 'કપ ચા'], register: 'Neutral · everyday' },
+  'quid': { example: 'એની કિંમત વીસ પાઉન્ડ હતી.', exampleEn: 'It cost twenty pounds.', synonyms: ['પાઉન્ડ', 'બ્રિટિશ પૈસા'], register: 'Money · common' },
+  'loo': { example: 'ટોયલેટ ક્યાં છે?', exampleEn: 'Where is the toilet?', synonyms: ['શૌચાલય', 'બાથરૂમ'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'પરીક્ષા રમતની વાત હતી.', exampleEn: 'The exam was a matter of play — very easy.', synonyms: ['બહુ સહેલું', 'સરળ'], literal: 'Idiom: “a matter of play” — very easy.' },
+  'cost-a-bomb': { example: 'એ હોટેલ બહુ મોંઘી હતી.', exampleEn: 'That hotel was very expensive.', synonyms: ['મોંઘું', 'કિંમતી'] },
+  'bobs-your-uncle': { example: 'એને ઓવનમાં મૂકો — બસ, થઈ ગયું.', exampleEn: "Put it in the oven — and that's it, done.", synonyms: ['થઈ ગયું', 'પૂર્ણ'] },
+  'not-my-cup-of-tea': { example: 'મને ઓપેરા પસંદ નથી.', exampleEn: 'I do not like opera.', synonyms: ['નથી ગમતું', 'મારી રુચિ નથી'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'વરસાદે અમારી યોજના બગાડી.', exampleEn: 'The rain spoiled our plan.', synonyms: ['યોજના બગાડવી', 'અડચણ કરવી'] },
+  'take-the-mickey': { example: 'તેઓ હંમેશાં તેની મજાક કરે છે.', exampleEn: 'They always tease him.', synonyms: ['ટીખળ કરવી', 'ચીડવવું'] },
+  'fancy': { example: 'મને આ ગીત ગમે છે.', exampleEn: 'I like this song.', synonyms: ['પસંદ', 'ચાહવું'], register: 'Neutral · common' },
+  'chin-up': { example: 'હિંમત રાખ, બધું ઠીક થશે.', exampleEn: 'Keep your courage up; everything will be fine.', synonyms: ['ધીરજ રાખ', 'સાહસ રાખ'], register: 'Informal · encouraging' },
+  'raining-cats-and-dogs': { example: 'બહાર ધોધમાર વરસાદ પડે છે.', exampleEn: 'It is raining heavily outside.', synonyms: ['ભારે વરસાદ', 'જોરદાર વરસાદ'], register: 'Neutral · descriptive' },
+  'mate': { example: 'અરે દોસ્ત, શું ચાલે છે?', exampleEn: 'Hey mate, what is happening?', synonyms: ['મિત્ર', 'સાથી'], register: 'Informal · friendly' },
+  'brolly': { example: 'છત્રી લે, વરસાદ આવે છે.', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['છત્રી', 'છત્ર'] },
+};

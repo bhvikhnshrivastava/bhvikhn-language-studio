@@ -129,20 +129,22 @@ function openConversation(id) {
     </div>`);
 }
 
-function openPhrase(id) {
-  const p = PHRASE_MAP.get(id);
-  if (!p) return;
+function openPhrase(id, sourceId = UI.phraseSource) {
+  const base = PHRASE_MAP.get(id);
+  if (!base) return;
+  const p = phraseView(base, sourceId);
   const category = phraseCategoryLabel(p.category);
-  const related = (p.related || []).map(rid => PHRASE_MAP.get(rid)).filter(Boolean);
-  addRecent('phrase', id, state.lang);
+  const related = (p.related || []).map(rid => phraseView(PHRASE_MAP.get(rid), p.source)).filter(Boolean);
+  addRecent('phrase', id, state.lang, p.source);
   save();
   openOverlay(`
     <div class="overlay-head phrase-overlay-head">
       <div class="overlay-head-copy">
-        <div class="kicker">${esc(category)} · British English</div>
-        <h2>${esc(p.phrase)}</h2>
+        <div class="kicker">${esc(category)} · ${esc(p.sourceLabel)}</div>
+        <h2 dir="${p.dir}" lang="${esc(p.tts)}">${esc(p.phrase)}</h2>
+        ${p.roman ? `<p class="phrase-overlay-roman">${esc(p.roman)}</p>` : ''}
         <p>${esc(p.short)} · ${esc(p.register)}</p>
-        <div class="row mt8">${audioBtn(p.phrase, 'english')}<span class="pill line">${esc(category)}</span><span class="pill amber">${esc(p.register)}</span></div>
+        <div class="row mt8">${audioBtn(p.phrase, p.source)}<span class="pill line">${esc(category)}</span><span class="pill amber">${esc(p.register)}</span><span class="pill teal">${esc(p.sourceLabel)}</span></div>
       </div>
       ${overlayCloseHtml()}
     </div>
@@ -170,7 +172,7 @@ function openPhrase(id) {
           </section>
           ${related.length ? `<section class="phrase-block">
             <div class="kicker">Related phrases</div>
-            <div class="row phrase-related-row">${related.map(r => `<button class="phrase-related" type="button" data-action="open-phrase" data-id="${r.id}">${esc(r.phrase)} ${icon('arrow')}</button>`).join('')}</div>
+            <div class="row phrase-related-row">${related.map(r => `<button class="phrase-related" type="button" data-action="open-phrase" data-id="${r.id}" data-source="${r.source}"><span dir="${r.dir}" lang="${esc(r.tts)}">${esc(r.phrase)}</span> ${icon('arrow')}</button>`).join('')}</div>
           </section>` : ''}
         </div>
         <aside class="phrase-side">
@@ -183,8 +185,9 @@ function openPhrase(id) {
               const lang = LANG_MAP.get(langId);
               const eq = p.equivalents && p.equivalents[langId];
               if (!lang || !eq) return '';
-              return `<div class="phrase-eq-row">
-                <div class="phrase-eq-lang"><b>${esc(lang.name)}</b><span>${esc(lang.native)}</span></div>
+              const isSource = langId === p.source;
+              return `<div class="phrase-eq-row ${isSource ? 'phrase-eq-source' : ''}">
+                <div class="phrase-eq-lang"><b>${esc(lang.name)}</b><span>${esc(lang.native)}</span>${isSource ? '<span class="pill teal" style="margin-top:4px">Source</span>' : ''}</div>
                 <div class="phrase-eq-main">
                   <div class="phrase-eq-target ${lang.dir === 'rtl' ? 'rtl' : ''}" dir="${lang.dir}" lang="${esc(lang.tts)}">${esc(eq.text)}</div>
                   ${eq.roman ? `<div class="phrase-eq-roman">${esc(eq.roman)}</div>` : ''}
@@ -198,20 +201,84 @@ function openPhrase(id) {
       </div>
       <div class="notice info mt16">${icon('info')}<div><strong>Use the register note.</strong> A phrase that is affectionate between friends can be rude to a stranger. Listen first, then choose your moment.</div></div>
       <div class="row mt16">
-        <button class="btn btn-primary" data-action="start-phrase-quiz">${icon('quiz')} Practise the phrasebook</button>
+        <button class="btn btn-primary" data-action="start-phrase-quiz" data-source="${p.source}">${icon('quiz')} Practise the phrasebook</button>
         <button class="btn btn-secondary" data-action="close-overlay">Close</button>
       </div>
     </div>`, 'phrase-panel');
 }
 
-function openRecent(kind, id, langId) {
+function openPictureWord(id) {
+  const item = PICTURE_MAP.get(id);
+  if (!item) return;
+  const l = activeLang();
+  const entry = pictureWordEntry(item, l.id);
+  const topic = pictureTopicOf(item);
+  const domain = pictureDomainOf(item);
+  const emoji = item.emoji || '⭐';
+  addRecent('picture', id, l.id);
+  save();
+  openOverlay(`
+    <div class="overlay-head pb-overlay-head">
+      <div class="overlay-head-copy">
+        <div class="kicker">Picture dictionary · ${esc(l.name)}</div>
+        <h2>${emoji} ${esc(entry[0])}</h2>
+        ${entry[1] ? `<p class="pb-overlay-roman">${esc(entry[1])}</p>` : ''}
+        <p>${esc(item.en)} · ${esc(pictureTopicLabel(item.topic, l.id))} · ${esc(pictureDomainLabel(item.domain, l.id))}</p>
+        <div class="row mt8">${audioBtn(entry[0], l.id)}<span class="pill line">${esc(l.writing)}</span><span class="pill teal">${esc(l.name)}</span></div>
+      </div>
+      ${overlayCloseHtml()}
+    </div>
+    <div class="overlay-body">
+      <div class="pb-overlay-hero">
+        <div class="pb-overlay-emoji" aria-hidden="true">${emoji}</div>
+        <div class="pb-overlay-copy">
+          <div class="kicker">First word</div>
+          <div class="pb-overlay-word ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(entry[0])}</div>
+          ${hasRoman() && entry[1] ? `<div class="pb-overlay-roman">${esc(entry[1])}</div>` : ''}
+          <div class="pb-overlay-en">${esc(item.en)}</div>
+          <div class="row mt12">
+            <span class="pill line">${esc(pictureTopicLabel(item.topic, l.id))}</span>
+            ${pictureTopicDomains(topic).map(domainId => `<span class="pill violet">${esc(pictureDomainLabel(domainId, l.id))}</span>`).join('')}
+            <span class="tiny muted">Topic quiz covers ${topic ? topic.words.length : 8} words</span>
+          </div>
+        </div>
+      </div>
+      <div class="section-head" style="margin:22px 0 12px">
+        <div><div class="section-title" style="font-size:21px">In all ${PICTURE_LANG_IDS.length} languages</div><div class="section-sub">The same picture, with a natural word in every course language.</div></div>
+      </div>
+      <div class="pb-lang-grid">
+        ${PICTURE_LANG_IDS.map(langId => {
+          const lang = LANG_MAP.get(langId);
+          const wordEntry = pictureWordEntry(item, langId);
+          if (!lang || !wordEntry[0]) return '';
+          return `<div class="pb-lang-row ${langId === l.id ? 'is-active' : ''}">
+            <div class="pb-lang-name"><b>${esc(lang.name)}</b><span>${esc(lang.native)}</span></div>
+            <div class="pb-lang-main">
+              <div class="pb-lang-word ${lang.dir === 'rtl' ? 'rtl' : ''}" dir="${lang.dir}" lang="${esc(lang.tts)}">${esc(wordEntry[0])}</div>
+              ${wordEntry[1] ? `<div class="pb-lang-roman">${esc(wordEntry[1])}</div>` : ''}
+            </div>
+            ${audioBtn(wordEntry[0], langId)}
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="row mt16">
+        <button class="btn btn-primary" data-action="start-picture-quiz" data-topic="${esc(item.topic)}">${icon('quiz')} Quiz this topic</button>
+        <button class="btn btn-secondary" data-action="random-picture-word">${icon('sparkle')} Another picture</button>
+        <button class="btn btn-ghost" data-action="close-overlay">Done</button>
+      </div>
+      <div class="notice info mt16">${icon('info')}<div><strong>Listen, then say it.</strong> Device voices differ by browser and operating system. Treat the audio as a model, not a pronunciation score.</div></div>
+    </div>`, 'picture-panel');
+}
+
+function openRecent(kind, id, langId, source) {
   if (langId && langId !== state.lang) {
     state.lang = langId; save(); renderChrome();
   }
   if (kind === 'word') openWord(id);
   else if (kind === 'sentence') openSentence(id);
   else if (kind === 'conversation') openConversation(id);
-  else if (kind === 'phrase') openPhrase(id);
+  else if (kind === 'phrase') openPhrase(id, source || 'english');
+  else if (kind === 'picture') openPictureWord(id);
 }
 
 /* ---------- global search ---------- */
@@ -223,7 +290,7 @@ function openSearch() {
       <kbd class="search-kbd">Esc</kbd>
     </div>
     <div class="search-results" id="search-results">${searchResultsHtml('')}</div>
-    <div class="search-foot"><span>Words, sentences, British phrases and the English A1 bank are searched together.</span><span>Enter opens the first result</span></div>`, 'search-panel');
+    <div class="search-foot"><span>Words, sentences, all ${LANG_LIST.length} phrasebooks, picture words and the English A1 bank are searched together.</span><span>Enter opens the first result</span></div>`, 'search-panel');
   requestAnimationFrame(() => {
     const input = document.getElementById('global-search');
     if (input) input.focus();
@@ -233,7 +300,7 @@ function openSearch() {
 function searchResultsHtml(query) {
   const q = query.trim().toLowerCase();
   if (!q) {
-    const pages = ['dashboard', 'path', 'alphabet', 'vocabulary', 'wordbank', 'sentences', 'phrasebook', 'grammar', 'conversations', 'quizzes', 'revision', 'progress'];
+    const pages = ['dashboard', 'path', 'alphabet', 'vocabulary', 'wordbank', 'picturebook', 'sentences', 'phrasebook', 'grammar', 'conversations', 'quizzes', 'revision', 'progress'];
     return `<div class="search-group">
       <div class="search-group-label">Jump to</div>
       ${pages.map(r => `<button class="search-result" type="button" data-action="search-page" data-route="${r}">
@@ -247,9 +314,20 @@ function searchResultsHtml(query) {
         if (r.kind === 'word') { const x = WORD_MAP.get(r.id); title = x ? x.t[r.lang][0] : r.id; sub += x ? ' · ' + glossFor(x, r.lang) : ''; }
         if (r.kind === 'sentence') { const x = SENT_MAP.get(r.id); title = x ? glossFor(x, r.lang) : r.id; sub += ' · sentence'; }
         if (r.kind === 'conversation') { const x = CONV_MAP.get(r.id); title = x ? x.title : r.id; sub += ' · dialogue'; }
-        if (r.kind === 'phrase') { const x = PHRASE_MAP.get(r.id); title = x ? x.phrase : r.id; sub = 'British phrase · ' + (x ? x.short : ''); }
-        return `<button class="search-result" type="button" data-action="search-recent" data-kind="${r.kind}" data-id="${r.id}" data-lang="${r.lang}">
-          <span class="search-result-glyph">${icon(r.kind === 'word' ? 'book' : r.kind === 'sentence' ? 'message' : r.kind === 'phrase' ? 'sparkle' : 'chat')}</span>
+        if (r.kind === 'phrase') {
+          const x = PHRASE_MAP.get(r.id);
+          const v = x ? phraseView(x, r.source || 'english') : null;
+          title = v ? v.phrase : r.id;
+          sub = `${v ? v.sourceLabel : 'Phrasebook'} phrase · ${v ? v.short : ''}`;
+        }
+        if (r.kind === 'picture') {
+          const x = PICTURE_MAP.get(r.id);
+          const e = x ? pictureWordEntry(x, r.lang) : null;
+          title = e ? e[0] : r.id;
+          sub += x ? ` · ${x.en} · picture word` : ' · picture word';
+        }
+        return `<button class="search-result" type="button" data-action="search-recent" data-kind="${r.kind}" data-id="${r.id}" data-lang="${r.lang}" data-source="${r.source || ''}">
+          <span class="search-result-glyph">${icon(r.kind === 'word' ? 'book' : r.kind === 'sentence' ? 'message' : r.kind === 'phrase' ? 'sparkle' : r.kind === 'picture' ? 'star' : 'chat')}</span>
           <span class="search-result-copy"><b>${esc(title)}</b><span>${esc(sub)}</span></span>
           <span class="lang-tag">${esc(lang ? lang.name : '')}</span>
         </button>`;
@@ -308,6 +386,29 @@ function searchResultsHtml(query) {
     </button>`),
   });
 
+  const pictureResults = [];
+  const pictureLangOrder = [activeLang(), ...LANG_LIST.filter(l => l.id !== state.lang)];
+  for (const l of pictureLangOrder) {
+    for (const w of PICTURE_WORDS) {
+      const entry = pictureWordEntry(w, l.id);
+      const domainLabels = pictureTopicDomains(pictureTopicOf(w)).map(id => pictureDomainLabel(id, l.id));
+      if ([w.en, entry[0], entry[1], pictureTopicLabel(w.topic, l.id), ...domainLabels]
+        .some(v => String(v || '').toLowerCase().includes(q))) {
+        pictureResults.push({ l, w, entry });
+        if (pictureResults.length >= 8) break;
+      }
+    }
+    if (pictureResults.length >= 8) break;
+  }
+  if (pictureResults.length) groups.push({
+    label: 'Picture dictionary · all languages',
+    items: pictureResults.map(({ l, w, entry }) => `<button class="search-result" type="button" data-action="search-picture" data-id="${w.id}" data-lang="${l.id}">
+      <span class="search-result-glyph" aria-hidden="true">${w.emoji}</span>
+      <span class="search-result-copy"><b>${esc(entry[0])} <span style="font-weight:400;color:var(--muted)">· ${esc(w.en)}</span></b><span>${esc(entry[1] || '')} · ${esc(pictureTopicLabel(w.topic, l.id))}</span></span>
+      <span class="lang-tag">${esc(l.name)}</span>
+    </button>`),
+  });
+
   const bank = BANK_ENTRIES.filter(e => [e.word, e.meaning, e.topic, e.ipa].some(v => String(v || '').toLowerCase().includes(q))).slice(0, 8);
   if (bank.length) groups.push({
     label: 'English A1 word bank',
@@ -325,10 +426,32 @@ function searchResultsHtml(query) {
   }).slice(0, 6);
   if (phrases.length) groups.push({
     label: 'British phrasebook',
-    items: phrases.map(p => `<button class="search-result" type="button" data-action="search-phrase" data-id="${p.id}">
+    items: phrases.map(p => `<button class="search-result" type="button" data-action="search-phrase" data-id="${p.id}" data-source="english">
       <span class="search-result-glyph">${icon('sparkle')}</span>
       <span class="search-result-copy"><b>${esc(p.phrase)}</b><span>${esc(p.short)} · ${esc(phraseCategoryLabel(p.category))}</span></span>
       <span class="lang-tag">British phrase</span>
+    </button>`),
+  });
+
+  const nativePhrases = [];
+  for (const l of LANG_LIST) {
+    if (l.id === 'english') continue;
+    for (const p of PHRASE_LIST) {
+      const v = phraseView(p, l.id);
+      if ([v.phrase, v.roman, v.short, ...(v.synonyms || []), ...(v.examples || []).flatMap(ex => [ex.text, ex.context])]
+        .some(x => String(x || '').toLowerCase().includes(q))) {
+        nativePhrases.push(v);
+        if (nativePhrases.length >= 8) break;
+      }
+    }
+    if (nativePhrases.length >= 8) break;
+  }
+  if (nativePhrases.length) groups.push({
+    label: 'Native phrasebooks',
+    items: nativePhrases.map(v => `<button class="search-result" type="button" data-action="search-phrase" data-id="${v.id}" data-source="${v.source}">
+      <span class="search-result-glyph" dir="${(LANG_MAP.get(v.source) || {}).dir || 'ltr'}">${esc(v.phrase.slice(0, 2))}</span>
+      <span class="search-result-copy"><b>${esc(v.phrase)}</b><span>${esc(v.short)} · ${esc(phraseCategoryLabel(v.category))}</span></span>
+      <span class="lang-tag">${esc(v.sourceLabel)}</span>
     </button>`),
   });
 
@@ -383,7 +506,7 @@ function searchPick(action, dataset) {
   }
   if (action === 'search-recent') {
     closeOverlay();
-    openRecent(dataset.kind, dataset.id, dataset.lang);
+    openRecent(dataset.kind, dataset.id, dataset.lang, dataset.source);
     return;
   }
   if (action === 'search-lesson') {
@@ -421,6 +544,22 @@ function searchPick(action, dataset) {
     openConversation(dataset.id);
     return;
   }
+  if (action === 'search-picture') {
+    closeOverlay();
+    if (!document.getElementById('page')) mountShell();
+    if (dataset.lang && LANG_MAP.has(dataset.lang) && dataset.lang !== state.lang) {
+      state.lang = dataset.lang;
+      save();
+      applyTheme();
+    }
+    UI.pictureQuery = '';
+    UI.pictureDomain = 'all';
+    UI.pictureTopic = 'all';
+    if (currentRoute() !== 'picturebook') history.replaceState(null, '', '#/picturebook');
+    routePage('picturebook');
+    openPictureWord(dataset.id);
+    return;
+  }
   if (action === 'search-bank') {
     const entry = BANK_MAP.get(dataset.id);
     closeOverlay();
@@ -436,9 +575,10 @@ function searchPick(action, dataset) {
   if (action === 'search-phrase') {
     closeOverlay();
     if (!document.getElementById('page')) mountShell();
+    if (dataset.source && LANG_MAP.has(dataset.source)) UI.phraseSource = dataset.source;
     if (currentRoute() !== 'phrasebook') history.replaceState(null, '', '#/phrasebook');
     routePage('phrasebook');
-    openPhrase(dataset.id);
+    openPhrase(dataset.id, dataset.source || UI.phraseSource);
     return;
   }
 }

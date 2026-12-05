@@ -3,14 +3,16 @@
 An English-first, offline language studio for **18 languages**, packaged as one
 self-contained HTML file. It brings scripts, vocabulary, sentences, grammar,
 conversations, listening, speaking, quizzes, revision and honest progress
-together — and includes a **32-phrase British idioms and slang phrasebook** with
-meanings, register notes, examples, synonyms and natural equivalents in every
-course language.
+together — and includes **18 phrasebooks** built on a 32-phrase British idioms
+and slang collection, each with meanings, register notes, examples, synonyms and
+natural equivalents in every course language, plus a **160-word children's
+picture dictionary** localised in all 18 languages.
 
 **Live demo:** <https://bhvikhnshrivastava.github.io/bhvikhn-language-studio/>  
 **Repository:** <https://github.com/bhvikhnshrivastava/bhvikhn-language-studio>
 
 ![The British phrasebook](docs/phrasebook.png)
+![The children's picture dictionary](docs/picturebook.png)
 
 ## What is inside
 
@@ -20,16 +22,18 @@ course language.
 | Learning path | 4 stages, 12 units, 41 lessons |
 | Core language data | 91 sentences, 62 core words, 8 conversations |
 | English word bank | 698 A1 entries, organised by topic and source |
-| British phrasebook | 32 phrases, 6 categories, 96 examples, 576 equivalents |
-| Practice | Vocabulary, word bank, sentence reading, grammar, conversations, listening, speaking, quizzes, revision |
+| Phrasebooks | 18 phrasebooks, one per language: 32 shared phrases, 6 categories, 96 British examples, 576 equivalents |
+| Picture dictionary | 16 learning domains, 20 child topics, 160 words, 2,880 localised entries |
+| Practice | Vocabulary, word bank, sentence reading, picture dictionary quizzes, grammar, conversations, listening, speaking, quizzes, revision |
 | Progress | Local, answer-based records with spaced review; no invented fluency score |
 | Interface | Responsive light/dark/system themes, large-text option, keyboard search |
 | Runtime | One HTML file, no server, no account, no telemetry, no network calls |
 
-The phrasebook is described in more detail below. The rest of the studio covers
-the full course: a dashboard, a four-stage path, script and sound guides,
-vocabulary and sentence browsers, grammar notes, role-play conversations,
-listening and speaking labs, mixed quizzes, spaced revision and a progress page.
+The phrasebooks and picture dictionary are described in more detail below. The
+rest of the studio covers the full course: a dashboard, a four-stage path, script
+and sound guides, vocabulary and sentence browsers, grammar notes, role-play
+conversations, listening and speaking labs, mixed quizzes, spaced revision and a
+progress page.
 
 ## Languages
 
@@ -84,6 +88,51 @@ The equivalents are deliberately natural phrases or the closest cultural
 equivalent, not word-for-word glosses. Where a language has no exact idiom, the
 note says so.
 
+## Native phrasebooks
+
+The British collection is the concept source, but the phrasebook is not
+English-only. The language selector switches the whole page to a phrasebook in
+any of the 18 course languages. Each of the 17 non-British phrasebooks keeps the
+same 32 concepts and adds, for every phrase:
+
+- the **natural phrase in that language**, with romanisation where the script
+  needs it;
+- a short **usage note** describing tone and setting;
+- a **native example sentence** and its English translation;
+- two **native synonyms**;
+- a **register override** where the British label would mislead.
+
+That is 544 native phrase entries (17 languages × 32 phrases) on top of the
+British source. Switching the comparison language still shows all 18
+equivalents side by side, and the phrase quiz follows the selected phrasebook.
+
+## Children's picture dictionary
+
+A separate first-words area introduces younger learners to **160 words** across
+**20 child-friendly topics**, organised by **16 learning domains**:
+
+- **Topics** — animals, sea animals, fruits, vegetables, food, body, family,
+  feelings, colours, numbers, shapes, clothes, weather, vehicles, home, school,
+  jobs, toys, actions and nature.
+- **Domains** — language and literacy, numeracy, science, STEM, social studies,
+  social-emotional learning, motor skills, health, arts, approaches to learning,
+  executive function, life skills, sensory learning, diversity and inclusion,
+  digital literacy, and environmental awareness.
+
+Every word has an **emoji picture cue** and a localised headword, romanisation
+and audio in **all 18 languages** — 2,880 localised entries in total. Topics link
+to more than one curriculum domain, so all 16 domain filters return words without
+duplicating content.
+
+The page supports domain and topic filters, free-text search across every
+language, a random word, spoken audio and a word overlay that compares the same
+word in all 18 languages. Each topic can be practised with an eight-question
+quiz; a mixed picture quiz draws from the whole dictionary. Picture results and
+recently opened words also appear in the global search.
+
+Emoji are used as friendly visual cues, not as a replacement for a full
+illustrated dictionary. Speech is the device's text-to-speech voice.
+
 ## Run it
 
 Open either file in a modern browser:
@@ -114,9 +163,10 @@ The build validates the data and writes both:
 - `studio/dist/BHVIKHN_Language_Studio_v2.html`
 - `language.html` (a preview copy of the same file)
 
-It fails loudly if the language, sentence, word-bank or phrasebook counts
-regress, if IDs are duplicated, if a phrase links to a missing phrase, or if any
-phrase is missing one of the 18 equivalents.
+It fails loudly if the language, sentence, word-bank, phrasebook or picture
+dictionary counts regress, if IDs are duplicated, if a phrase links to a missing
+phrase, if any phrase is missing one of the 18 equivalents, if a picture word is
+missing a translation, or if a curriculum domain has no topic.
 
 To regenerate the course data first:
 
@@ -141,8 +191,8 @@ node studio/build.mjs
 │  ├─ src/
 │  │  ├─ app-01-core.js          # Course data, state, scheduling, audio
 │  │  ├─ app-02-shell.js         # Shell, navigation, onboarding
-│  │  ├─ app-03-pages-*.js       # Dashboard, learning pages, progress, settings
-│  │  ├─ app-04-overlays.js      # Phrase, word, sentence and search overlays
+│  │  ├─ app-03-pages-*.js       # Dashboard, learning pages, picture dictionary, settings
+│  │  ├─ app-04-overlays.js      # Phrase, picture-word, word, sentence and search overlays
 │  │  ├─ app-05-sessions-*.js    # Quizzes, listening, speaking, revision
 │  │  ├─ app-06-main.js          # Events, keyboard, boot
 │  │  ├─ styles.css              # Light/dark responsive styles
@@ -155,7 +205,8 @@ node studio/build.mjs
 │  │  ├─ enrichment.mjs          # Script, pronunciation and grammar enrichment
 │  │  ├─ new-languages.mjs       # Additional language data
 │  │  ├─ new-packs.mjs           # Additional language packs
-│  │  └─ phrasebook*.mjs         # Phrasebook data, split into three parts
+│  │  ├─ phrasebook*.mjs         # British phrasebook data and native phrasebook metadata
+│  │  └─ picturebook*.mjs        # Picture dictionary domains, topics and 160 localised words
 │  └─ dist/
 │     └─ BHVIKHN_Language_Studio_v2.html
 ├─ THIRD_PARTY_NOTICES.md
@@ -180,12 +231,22 @@ needed.
   playful or strongly informal; the register label and usage note say so.
 - Equivalents are natural phrases or closest cultural equivalents, not literal
   translations. Romanisation is approximate and aimed at English speakers.
+- Native phrasebooks keep the British concept and register note, but the native
+  phrase, example, synonyms and any register override describe how that language
+  actually expresses the idea. Some concepts have no exact idiom; the closest
+  natural equivalent and its note are shown instead.
+- The picture dictionary gives one common, child-level headword per language.
+  Everyday regional words vary, so a household may use a different word from the
+  one shown; the localised entry is a sound starting point, not the only correct
+  term.
+- Emoji are visual cues, not technical illustrations. Picture quizzes test word
+  recognition, not pronunciation or spelling.
 - Speech is device text-to-speech, not recorded audio, and the studio does not
   claim to score pronunciation.
 - Progress counts answers and completed sessions. It is not a CEFR placement
   test or a fluency rating.
-- The phrasebook is a learning reference, not a substitute for a teacher or a
-  dictionary.
+- The phrasebook and picture dictionary are learning references, not substitutes
+  for a teacher or a full dictionary.
 
 ## Third-party notices
 

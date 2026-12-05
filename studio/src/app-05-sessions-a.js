@@ -62,7 +62,8 @@ function maybeAutoPlay() {
   if (session.spokenFor === session.index) return;
   const item = session.items[session.index];
   if (!item || !item.audio) return;
-  const audible = ['listening', 'sound', 'wordListen'].includes(session.kind)
+  const audible = item.hiddenPrompt
+    || ['listening', 'sound', 'wordListen'].includes(session.kind)
     || (session.kind === 'quiz' && item.mode === 'listen')
     || (session.engine === 'dialogue' && session.role);
   if (!audible) return;
@@ -213,39 +214,45 @@ function mixedQuizQuestions(count = 10) {
   return out;
 }
 
-function phraseQuestions(count = 8) {
-  const l = activeLang();
-  const picked = sample(PHRASE_LIST, Math.min(count, PHRASE_LIST.length));
+function phraseQuestions(count = 8, sourceId = UI.phraseSource) {
+  const source = LANG_MAP.get(sourceId) || LANG_MAP.get('english');
+  const sourceLabel = sourceId === 'english' ? 'British English' : source.name;
+  const sourceViews = phraseListForSource(sourceId);
+  const courseLang = activeLang();
+  const compareId = (sourceId === 'english' || sourceId === 'english-us')
+    ? ((courseLang.id === 'english' || courseLang.id === 'english-us')
+      ? (LANG_MAP.has('hindi') ? 'hindi' : 'spanish')
+      : courseLang.id)
+    : 'english';
+  const compareLang = LANG_MAP.get(compareId) || LANG_MAP.get('english');
+  const picked = sample(sourceViews, Math.min(count, sourceViews.length));
   return picked.map((p, i) => {
-    const useEquivalent = i % 2 === 1 && PHRASE_LIST.length > 3;
+    const useEquivalent = i % 2 === 1 && sourceViews.length > 3;
     if (useEquivalent) {
-      const qlang = (l.id === 'english' || l.id === 'english-us')
-        ? (LANG_MAP.get('hindi') || l)
-        : l;
-      const eq = p.equivalents && p.equivalents[qlang.id];
+      const eq = p.equivalents && p.equivalents[compareId];
       if (eq && eq.text) {
-        const c = choiceSet(p.phrase, PHRASE_LIST.map(x => x.phrase), esc);
+        const c = choiceSet(p.phrase, sourceViews.map(x => x.phrase), x => `<span class="nature" dir="${source.dir}" lang="${esc(source.tts)}">${esc(x)}</span>`);
         return {
           phraseId: p.id, mode: 'equivalent', skill: 'quiz',
-          audio: { text: eq.text, lang: qlang.id },
-          instruct: `Which British phrase means “${eq.text}”?`,
-          promptHtml: `<div class="session-target ${qlang.dir === 'rtl' ? 'rtl' : ''}" dir="${qlang.dir}" lang="${esc(qlang.tts)}" style="font-size:clamp(26px,4.8vw,42px)">${esc(eq.text)}</div>${eq.roman ? `<div class="session-roman">${esc(eq.roman)}</div>` : ''}<div class="row" style="justify-content:center">${audioBtn(eq.text, qlang.id)}<span class="tiny muted">${esc(qlang.name)}</span></div>`,
+          audio: { text: eq.text, lang: compareId },
+          instruct: `Which ${sourceLabel} phrase means “${eq.text}”?`,
+          promptHtml: `<div class="session-target ${compareLang.dir === 'rtl' ? 'rtl' : ''}" dir="${compareLang.dir}" lang="${esc(compareLang.tts)}" style="font-size:clamp(26px,4.8vw,42px)">${esc(eq.text)}</div>${eq.roman ? `<div class="session-roman">${esc(eq.roman)}</div>` : ''}<div class="row" style="justify-content:center">${audioBtn(eq.text, compareId)}<span class="tiny muted">${esc(compareLang.name)}</span></div>`,
           hiddenPrompt: false,
           choices: c.choices, correctIndex: c.correctIndex,
-          answerHtml: `<div class="session-english" style="font-size:24px;color:var(--ink);font-family:var(--serif)">${esc(p.phrase)}</div><div class="session-english" style="font-size:15px">${esc(p.short)}</div><div class="tiny muted">${esc(p.register)} · ${esc(phraseCategoryLabel(p.category))}</div>`,
+          answerHtml: `<div class="session-english" style="font-size:24px;color:var(--ink);font-family:var(--serif)" dir="${source.dir}" lang="${esc(source.tts)}">${esc(p.phrase)}</div>${p.roman ? `<div class="session-roman">${esc(p.roman)}</div>` : ''}<div class="session-english" style="font-size:15px">${esc(p.short)}</div><div class="tiny muted">${esc(p.register)} · ${esc(phraseCategoryLabel(p.category))}</div>`,
           explain: `${p.phrase} — ${p.short}. ${p.meaning}`,
         };
       }
     }
-    const c = choiceSet(p.short, PHRASE_LIST.map(x => x.short), esc);
+    const c = choiceSet(p.short, sourceViews.map(x => x.short), esc);
     return {
       phraseId: p.id, mode: 'meaning', skill: 'quiz',
-      audio: { text: p.phrase, lang: 'english' },
-      instruct: 'What does this British phrase mean?',
-      promptHtml: `<div class="session-target" style="font-family:var(--serif);font-size:clamp(30px,5vw,48px)">${esc(p.phrase)}</div><div class="row" style="justify-content:center">${audioBtn(p.phrase, 'english')}<span class="tiny muted">British English</span></div><div class="tiny muted">${esc(p.register)}</div>`,
+      audio: { text: p.phrase, lang: source.id },
+      instruct: `What does this ${sourceLabel} phrase mean?`,
+      promptHtml: `<div class="session-target" dir="${source.dir}" lang="${esc(source.tts)}" style="font-family:var(--serif);font-size:clamp(30px,5vw,48px)">${esc(p.phrase)}</div>${p.roman ? `<div class="session-roman">${esc(p.roman)}</div>` : ''}<div class="row" style="justify-content:center">${audioBtn(p.phrase, source.id)}<span class="tiny muted">${esc(source.name)}</span></div><div class="tiny muted">${esc(p.register)}</div>`,
       hiddenPrompt: false,
       choices: c.choices, correctIndex: c.correctIndex,
-      answerHtml: `<div class="session-english" style="font-size:24px;color:var(--ink);font-family:var(--serif)">${esc(p.phrase)}</div><div class="session-english" style="font-size:15px">${esc(p.short)}</div><div class="tiny muted" style="max-width:520px">${esc(p.meaning)}</div>`,
+      answerHtml: `<div class="session-english" style="font-size:24px;color:var(--ink);font-family:var(--serif)" dir="${source.dir}" lang="${esc(source.tts)}">${esc(p.phrase)}</div><div class="session-english" style="font-size:15px">${esc(p.short)}</div><div class="tiny muted" style="max-width:520px">${esc(p.meaning)}</div>`,
       explain: `${p.phrase} — ${p.short}`,
     };
   });
@@ -409,8 +416,10 @@ function startWordQuizPractice(count = 10) {
   const qs = words.map((w, i) => i % 2 === 0 ? wordQuestion(w, 'meaning', 'quiz') : wordQuestion(w, 'target', 'quiz'));
   startMcstartsWith(qs, { kind: 'quiz', title: 'Vocabulary check', label: 'Quiz', saveResult: true });
 }
-function startPhraseQuizPractice(count = 8) {
-  startMcstartsWith(phraseQuestions(count), { kind: 'phraseQuiz', title: 'British phrasebook', label: 'Phrase check', saveResult: true });
+function startPhraseQuizPractice(count = 8, sourceId = UI.phraseSource) {
+  const source = LANG_MAP.get(sourceId) || LANG_MAP.get('english');
+  const title = `${sourceId === 'english' ? 'British English' : source.name} phrasebook`;
+  startMcstartsWith(phraseQuestions(count, sourceId), { kind: 'phraseQuiz', title, label: 'Phrase check', saveResult: true });
 }
 function startSpeakingPractice() { startSpeakingSession(sample(SENT_LIST, 6).map(s => s.id), { title: 'Guided read-aloud', label: 'Speaking' }); }
 function startSpeakOne(id) { startSpeakingSession([id], { title: 'Say one line', label: 'Speaking' }); }

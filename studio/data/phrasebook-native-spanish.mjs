@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Spanish phrasebook metadata
+   ========================================================================== */
+
+export const SPANISH_NATIVE = {
+  'jolly-good': { example: 'La comida estaba muy bien.', exampleEn: 'The food was very good.', synonyms: ['estupenda', 'excelente'] },
+  'brilliant': { example: 'Tu idea es genial.', exampleEn: 'Your idea is brilliant.', synonyms: ['estupenda', 'fantástica'] },
+  'smashing': { example: 'Su nueva película es fantástica.', exampleEn: 'Her new film is fantastic.', synonyms: ['genial', 'excelente'] },
+  'cheers': { example: '¡Gracias por la ayuda!', exampleEn: 'Thanks for the help!', synonyms: ['muchas gracias', 'te lo agradezco'], register: 'Neutral · thanks' },
+  'ta': { example: 'Aquí tienes tu café. ¡Gracias!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['muchas gracias', 'te lo agradezco'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'Vale, lo entiendo.', exampleEn: 'Fair enough, I understand.', synonyms: ['de acuerdo', 'está bien'] },
+  'chuffed': { example: 'Estoy muy contento con mi resultado.', exampleEn: 'I am very pleased with my result.', synonyms: ['feliz', 'satisfecho'] },
+  'gutted': { example: 'Estaba destrozado cuando perdimos.', exampleEn: 'I was devastated when we lost.', synonyms: ['desolado', 'muy triste'] },
+  'knackered': { example: 'Estoy hecho polvo después del trabajo.', exampleEn: 'I am exhausted after work.', synonyms: ['agotado', 'cansado'], register: 'Colloquial · tired', literal: 'Idiom: “made dust” — completely exhausted.' },
+  'peckish': { example: 'Tengo ganas de picar algo.', exampleEn: 'I feel like a snack.', synonyms: ['con hambre', 'con antojo'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: 'Hoy estoy pachucho.', exampleEn: 'I am a bit under the weather today.', synonyms: ['un poco enfermo', 'indispuesto'], register: 'Colloquial · polite' },
+  'over-the-moon': { example: 'Está en las nubes con el nuevo trabajo.', exampleEn: 'She is over the moon about the new job.', synonyms: ['muy feliz', 'encantada'], literal: 'Idiom: “in the clouds”.' },
+  'full-of-beans': { example: 'Los niños están como una moto.', exampleEn: 'The children are full of energy.', synonyms: ['llenos de energía', 'activos'], literal: 'Colloquial: “like a motorbike”, very energetic.' },
+  'dodgy': { example: 'Ese sitio web parece sospechoso.', exampleEn: 'That website looks suspicious.', synonyms: ['dudoso', 'poco fiable'], register: 'Neutral · evaluative' },
+  'naff': { example: 'Ese diseño antiguo es cutre.', exampleEn: 'That old design is tacky.', synonyms: ['hortera', 'de mal gusto'], register: 'Informal · evaluative' },
+  'cheeky': { example: 'Ese niño es muy pícaro.', exampleEn: 'That boy is very cheeky.', synonyms: ['travieso', 'astuto'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'El personal es muy espabilado.', exampleEn: 'The staff are very alert and capable.', synonyms: ['listo', 'atento'] },
+  'sorted': { example: 'Las entradas están resueltas.', exampleEn: 'The tickets are sorted.', synonyms: ['listo', 'arreglado'] },
+  'cuppa': { example: 'Vamos a tomar un té.', exampleEn: "Let's have a cup of tea.", synonyms: ['té', 'una taza de té'], register: 'Neutral · everyday' },
+  'quid': { example: 'Costó veinte libras.', exampleEn: 'It cost twenty pounds.', synonyms: ['libras', 'dinero británico'], register: 'Money · common' },
+  'loo': { example: '¿Dónde está el baño?', exampleEn: 'Where is the bathroom?', synonyms: ['aseo', 'servicio'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'El examen fue pan comido.', exampleEn: 'The test was a piece of cake.', synonyms: ['muy fácil', 'sencillo'], literal: 'Idiom: “eaten bread” — something very easy.' },
+  'cost-a-bomb': { example: 'Ese hotel costó un ojo de la cara.', exampleEn: 'That hotel cost a fortune.', synonyms: ['muy caro', 'carísimo'], literal: 'Idiom: “to cost an eye from your face”.' },
+  'bobs-your-uncle': { example: 'Ponlo en el horno y listo.', exampleEn: "Put it in the oven and that's it.", synonyms: ['ya está', 'terminado'] },
+  'not-my-cup-of-tea': { example: 'La ópera no es lo mío.', exampleEn: 'Opera is not my thing.', synonyms: ['no me gusta', 'no es mi estilo'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'La lluvia puso palos en las ruedas.', exampleEn: 'The rain got in the way of the plan.', synonyms: ['estropear los planes', 'poner obstáculos'], literal: 'Idiom: “to put sticks in the wheels”.' },
+  'take-the-mickey': { example: 'Siempre le toman el pelo.', exampleEn: 'They always tease him.', synonyms: ['bromear', 'meterse con él'], literal: 'Idiom: “to take the hair”.' },
+  'fancy': { example: 'Me apetece un té.', exampleEn: 'I feel like a cup of tea.', synonyms: ['quiero', 'tengo ganas de'], register: 'Neutral · common' },
+  'chin-up': { example: 'Ánimo, todo mejorará.', exampleEn: 'Cheer up; everything will get better.', synonyms: ['vamos', 'ten valor'], register: 'Encouraging · common' },
+  'raining-cats-and-dogs': { example: 'Está lloviendo a cántaros.', exampleEn: 'It is raining by the jugful.', synonyms: ['llueve mucho', 'diluvia'], literal: 'Idiom: “to rain by the jugful”.' },
+  'mate': { example: '¿Qué tal, colega?', exampleEn: 'How are you, mate?', synonyms: ['amigo', 'compañero'], register: 'Informal · friendly' },
+  'brolly': { example: 'Lleva un paraguas, va a llover.', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['paraguas', 'sombrilla'] },
+};

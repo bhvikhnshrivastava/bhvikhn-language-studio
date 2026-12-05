@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Chinese phrasebook metadata
+   ========================================================================== */
+
+export const CHINESE_NATIVE = {
+  'jolly-good': { example: '这顿饭太好了。', exampleEn: 'This meal was very good.', synonyms: ['太棒了', '很好'] },
+  'brilliant': { example: '你的主意太棒了。', exampleEn: 'Your idea is brilliant.', synonyms: ['真棒', '好极了'] },
+  'smashing': { example: '她的新电影好极了。', exampleEn: 'Her new film is excellent.', synonyms: ['太棒了', '精彩'] },
+  'cheers': { example: '谢谢你的帮助！', exampleEn: 'Thanks for your help!', synonyms: ['多谢', '感谢'], register: 'Neutral · thanks' },
+  'ta': { example: '这是你的咖啡。谢了！', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['谢谢', '多谢'], register: 'Casual · thanks' },
+  'fair-enough': { example: '有道理，我明白了。', exampleEn: 'Fair enough, I understand.', synonyms: ['说得通', '明白了'] },
+  'chuffed': { example: '我对成绩美滋滋的。', exampleEn: 'I am very pleased with my result.', synonyms: ['开心', '高兴'], register: 'Colloquial · warm' },
+  'gutted': { example: '输了比赛我特别失望。', exampleEn: 'I was very disappointed after losing the match.', synonyms: ['很难过', '非常失落'] },
+  'knackered': { example: '今天下班后我累死了。', exampleEn: 'I am exhausted after work today.', synonyms: ['太累了', '筋疲力尽'], register: 'Colloquial · tired' },
+  'peckish': { example: '我有点饿。', exampleEn: 'I am a little hungry.', synonyms: ['肚子饿', '想吃点东西'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: '我今天有点不舒服。', exampleEn: 'I am a little unwell today.', synonyms: ['不太舒服', '身体不适'], register: 'Polite · neutral' },
+  'over-the-moon': { example: '找到工作让我高兴坏了。', exampleEn: 'Getting the job made me overjoyed.', synonyms: ['开心极了', '乐坏了'], register: 'Colloquial · joyful' },
+  'full-of-beans': { example: '孩子们早上生龙活虎。', exampleEn: 'The children have been full of energy since morning.', synonyms: ['精力充沛', '很有活力'], literal: 'Idiom: “lively as a dragon and tiger”.' },
+  'dodgy': { example: '那个网站不靠谱。', exampleEn: 'That website is unreliable.', synonyms: ['可疑', '不可信'], register: 'Colloquial · evaluative' },
+  'naff': { example: '这个旧设计很土气。', exampleEn: 'This old design looks tacky.', synonyms: ['俗气', '老土'], register: 'Colloquial · evaluative' },
+  'cheeky': { example: '那个孩子很调皮。', exampleEn: 'That child is very mischievous.', synonyms: ['淘气', '顽皮'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: '员工办事很利落。', exampleEn: 'The staff work efficiently and capably.', synonyms: ['机灵', '干练'], register: 'Approving · common' },
+  'sorted': { example: '票已经搞定了。', exampleEn: 'The tickets are sorted.', synonyms: ['办好了', '解决了'], register: 'Colloquial · everyday' },
+  'cuppa': { example: '我们喝一杯茶吧。', exampleEn: "Let's have a cup of tea.", synonyms: ['茶', '来杯茶'], register: 'Neutral · everyday' },
+  'quid': { example: '这个花了二十英镑。', exampleEn: 'It cost twenty pounds.', synonyms: ['镑', '英国钱'], register: 'Money · common' },
+  'loo': { example: '洗手间在哪里？', exampleEn: 'Where is the washroom?', synonyms: ['厕所', '卫生间'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: '这次考试小菜一碟。', exampleEn: 'The test was a piece of cake.', synonyms: ['很容易', '简单'], literal: 'Idiom: “a small dish” — something very easy.' },
+  'cost-a-bomb': { example: '那家酒店贵得要命。', exampleEn: 'That hotel was extremely expensive.', synonyms: ['非常贵', '太贵了'] },
+  'bobs-your-uncle': { example: '放进烤箱——大功告成。', exampleEn: "Put it in the oven — and it's done.", synonyms: ['完成了', '搞定了'] },
+  'not-my-cup-of-tea': { example: '歌剧不是我的菜。', exampleEn: 'Opera is not my cup of tea.', synonyms: ['不合我口味', '我不喜欢'], literal: 'Idiom: “not my dish”.' },
+  'throw-a-spanner-in-the-works': { example: '下雨打乱了我们的计划。', exampleEn: 'The rain disrupted our plan.', synonyms: ['破坏计划', '添麻烦'] },
+  'take-the-mickey': { example: '他们总是取笑他。', exampleEn: 'They always make fun of him.', synonyms: ['嘲笑', '开玩笑'] },
+  'fancy': { example: '我想要一杯茶。', exampleEn: 'I want a cup of tea.', synonyms: ['想喝', '要'], register: 'Neutral · common' },
+  'chin-up': { example: '振作起来，一切都会好起来。', exampleEn: 'Cheer up; everything will get better.', synonyms: ['打起精神', '加油'], register: 'Encouraging · common' },
+  'raining-cats-and-dogs': { example: '外面倾盆大雨。', exampleEn: 'It is pouring outside.', synonyms: ['下大雨', '雨很大'], literal: 'Idiom: “rain like an overturned basin”.' },
+  'mate': { example: '嘿，哥们儿，怎么了？', exampleEn: 'Hey buddy, what is up?', synonyms: ['朋友', '兄弟'], register: 'Colloquial · friendly' },
+  'brolly': { example: '带把雨伞，要下雨了。', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['伞', '雨具'] },
+};

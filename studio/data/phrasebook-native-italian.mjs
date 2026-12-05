@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Italian phrasebook metadata
+   ========================================================================== */
+
+export const ITALIAN_NATIVE = {
+  'jolly-good': { example: 'Hai fatto molto bene.', exampleEn: 'You did very well.', synonyms: ['ottimo', 'bravissimo'] },
+  'brilliant': { example: 'La tua idea è fantastica.', exampleEn: 'Your idea is brilliant.', synonyms: ['ottima', 'stupenda'] },
+  'smashing': { example: 'Il suo nuovo film è stupendo.', exampleEn: 'His new film is wonderful.', synonyms: ['fantastico', 'eccellente'] },
+  'cheers': { example: "Grazie per l'aiuto!", exampleEn: 'Thanks for the help!', synonyms: ['molte grazie', 'ti ringrazio'], register: 'Neutral · thanks' },
+  'ta': { example: 'Ecco il tuo caffè. Grazie!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['molte grazie', 'ti ringrazio'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'Va bene, ho capito.', exampleEn: 'Fair enough, I understand.', synonyms: ["d'accordo", 'okay'] },
+  'chuffed': { example: 'Sono al settimo cielo per il risultato.', exampleEn: 'I am in seventh heaven about the result.', synonyms: ['felicissimo', 'contento'], literal: 'Idiom: “in seventh heaven”.' },
+  'gutted': { example: 'Ero distrutto quando abbiamo perso.', exampleEn: 'I was devastated when we lost.', synonyms: ['molto deluso', 'abbattuto'] },
+  'knackered': { example: 'Sono a pezzi dopo il lavoro.', exampleEn: 'I am in pieces after work.', synonyms: ['esausto', 'stanco'], literal: 'Idiom: “in pieces” — exhausted.' },
+  'peckish': { example: "Sono un po' affamato.", exampleEn: 'I am a little hungry.', synonyms: ['con fame', 'voglia di mangiare'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: "Oggi sono un po' giù.", exampleEn: 'I am a bit down today.', synonyms: ['un po’ malato', 'non in forma'], register: 'Colloquial · polite' },
+  'over-the-moon': { example: 'È al settimo cielo per il nuovo lavoro.', exampleEn: 'She is in seventh heaven about the new job.', synonyms: ['felicissima', 'raggiante'], literal: 'Idiom: “in seventh heaven”.' },
+  'full-of-beans': { example: 'I bambini sono pieni di energia.', exampleEn: 'The children are full of energy.', synonyms: ['vivaci', 'attivi'] },
+  'dodgy': { example: 'Quel sito sembra losco.', exampleEn: 'That website looks shady.', synonyms: ['sospetto', 'poco affidabile'], register: 'Informal · evaluative' },
+  'naff': { example: 'Questo vecchio design è pacchiano.', exampleEn: 'This old design is tacky.', synonyms: ['di cattivo gusto', 'volgare'], register: 'Informal · evaluative' },
+  'cheeky': { example: 'Quel bambino è sfacciato.', exampleEn: 'That child is cheeky.', synonyms: ['impertinente', 'birichino'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'Il personale è molto sveglio.', exampleEn: 'The staff are very sharp.', synonyms: ['attento', 'capace'] },
+  'sorted': { example: 'I biglietti sono a posto.', exampleEn: 'The tickets are sorted.', synonyms: ['risolto', 'pronto'] },
+  'cuppa': { example: 'Prendiamo un tè.', exampleEn: "Let's have a tea.", synonyms: ['tè', 'tazza di tè'], register: 'Neutral · everyday' },
+  'quid': { example: 'È costato venti sterline.', exampleEn: 'It cost twenty pounds.', synonyms: ['sterline', 'denaro britannico'], register: 'Money · common' },
+  'loo': { example: "Dov'è il bagno?", exampleEn: 'Where is the bathroom?', synonyms: ['toilette', 'servizi'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: "L'esame è stato un gioco da ragazzi.", exampleEn: 'The test was a kids’ game.', synonyms: ['molto facile', 'semplice'], literal: 'Idiom: “a kids’ game” — very easy.' },
+  'cost-a-bomb': { example: "Quell'hotel è costato un occhio della testa.", exampleEn: 'That hotel cost an eye from your head.', synonyms: ['molto caro', 'carissimo'], literal: 'Idiom: “to cost an eye from your head”.' },
+  'bobs-your-uncle': { example: 'Mettilo nel forno — ed è fatto.', exampleEn: "Put it in the oven — and it's done.", synonyms: ['fatto', 'terminato'] },
+  'not-my-cup-of-tea': { example: "L'opera non è il mio genere.", exampleEn: 'Opera is not my genre.', synonyms: ['non mi piace', 'non fa per me'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'La pioggia ha messo i bastoni tra le ruote.', exampleEn: 'The rain put sticks between the wheels.', synonyms: ['rovinare i piani', 'ostacolare'], literal: 'Idiom: “to put sticks between the wheels”.' },
+  'take-the-mickey': { example: 'Lo prendono sempre in giro.', exampleEn: 'They always tease him.', synonyms: ['scherzare', 'canzonarlo'], literal: 'Idiom: “to take for a spin”.' },
+  'fancy': { example: 'Ho voglia di un tè.', exampleEn: 'I feel like a tea.', synonyms: ['voglio', 'desidero'], register: 'Neutral · common' },
+  'chin-up': { example: 'Coraggio, andrà meglio.', exampleEn: 'Courage; it will get better.', synonyms: ['tieni duro', 'fatti forza'], register: 'Encouraging · common' },
+  'raining-cats-and-dogs': { example: 'Piove a catinelle.', exampleEn: 'It is raining by the basinful.', synonyms: ['piove forte', 'diluvia'], literal: 'Idiom: “it’s raining by the basinful”.' },
+  'mate': { example: 'Ciao, amico, come va?', exampleEn: 'Hi mate, how is it going?', synonyms: ['compagno', 'socio'], register: 'Informal · friendly' },
+  'brolly': { example: 'Prendi un ombrello, pioverà.', exampleEn: 'Take an umbrella; it will rain.', synonyms: ['ombrello', 'parasole'] },
+};

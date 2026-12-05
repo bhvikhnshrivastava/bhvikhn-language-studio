@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Brazilian Portuguese phrasebook metadata
+   ========================================================================== */
+
+export const PORTUGUESE_NATIVE = {
+  'jolly-good': { example: 'A comida estava muito boa.', exampleEn: 'The food was very good.', synonyms: ['ótima', 'excelente'] },
+  'brilliant': { example: 'Sua ideia é demais.', exampleEn: 'Your idea is brilliant.', synonyms: ['ótima', 'sensacional'], register: 'Colloquial · approving' },
+  'smashing': { example: 'O novo filme dela é sensacional.', exampleEn: 'Her new film is excellent.', synonyms: ['incrível', 'excelente'] },
+  'cheers': { example: 'Valeu pela ajuda!', exampleEn: 'Thanks for the help!', synonyms: ['obrigado', 'agradecido'], register: 'Informal · thanks' },
+  'ta': { example: 'Aqui está seu café. Valeu!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['obrigado', 'agradecido'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'Justo, eu entendo.', exampleEn: 'Fair enough, I understand.', synonyms: ['faz sentido', 'tudo bem'] },
+  'chuffed': { example: 'Estou radiante com meu resultado.', exampleEn: 'I am delighted with my result.', synonyms: ['feliz', 'contente'] },
+  'gutted': { example: 'Fiquei desolado quando perdemos.', exampleEn: 'I was devastated when we lost.', synonyms: ['muito triste', 'arrasado'] },
+  'knackered': { example: 'Estou acabado depois do trabalho.', exampleEn: 'I am worn out after work.', synonyms: ['exausto', 'cansado'], register: 'Colloquial · tired' },
+  'peckish': { example: 'Estou com um pouco de fome.', exampleEn: 'I am a little hungry.', synonyms: ['com fome', 'querendo comer'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: 'Estou meio adoentado hoje.', exampleEn: 'I am a bit unwell today.', synonyms: ['um pouco doente', 'indisposto'], register: 'Polite · neutral' },
+  'over-the-moon': { example: 'Ela está nas nuvens com o novo emprego.', exampleEn: 'She is over the moon about the new job.', synonyms: ['muito feliz', 'radiante'], literal: 'Idiom: “in the clouds”.' },
+  'full-of-beans': { example: 'As crianças estão cheias de energia.', exampleEn: 'The children are full of energy.', synonyms: ['animadas', 'ativas'] },
+  'dodgy': { example: 'Esse site parece suspeito.', exampleEn: 'That website looks suspicious.', synonyms: ['duvidoso', 'pouco confiável'], register: 'Neutral · evaluative' },
+  'naff': { example: 'Esse design antigo é brega.', exampleEn: 'This old design is tacky.', synonyms: ['cafona', 'de mau gosto'], register: 'Informal · evaluative' },
+  'cheeky': { example: 'Esse menino é atrevido.', exampleEn: 'That boy is cheeky.', synonyms: ['ousado', 'arteiro'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'A equipe é bem ligada.', exampleEn: 'The team is very alert and capable.', synonyms: ['atenta', 'esperta'], register: 'Colloquial · approving' },
+  'sorted': { example: 'Os ingressos estão resolvidos.', exampleEn: 'The tickets are sorted.', synonyms: ['pronto', 'arrumado'] },
+  'cuppa': { example: 'Vamos tomar um chá.', exampleEn: "Let's have a cup of tea.", synonyms: ['chá', 'xícara de chá'], register: 'Neutral · everyday' },
+  'quid': { example: 'Custou vinte libras.', exampleEn: 'It cost twenty pounds.', synonyms: ['libras', 'dinheiro britânico'], register: 'Money · common' },
+  'loo': { example: 'Onde fica o banheiro?', exampleEn: 'Where is the bathroom?', synonyms: ['toalete', 'sanitário'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'A prova foi mamão com açúcar.', exampleEn: 'The test was very easy.', synonyms: ['muito fácil', 'fácil'], literal: 'Idiom: “papaya with sugar” — something very easy.' },
+  'cost-a-bomb': { example: 'Aquele hotel custou os olhos da cara.', exampleEn: 'That hotel cost a fortune.', synonyms: ['muito caro', 'caríssimo'], literal: 'Idiom: “to cost the eyes of your face”.' },
+  'bobs-your-uncle': { example: 'Coloque no forno — e pronto.', exampleEn: "Put it in the oven — and it's done.", synonyms: ['pronto', 'acabou'] },
+  'not-my-cup-of-tea': { example: 'Ópera não é minha praia.', exampleEn: 'Opera is not my cup of tea.', synonyms: ['não é meu estilo', 'não gosto'], literal: 'Idiom: “not my beach”.' },
+  'throw-a-spanner-in-the-works': { example: 'A chuva atrapalhou os planos.', exampleEn: 'The rain got in the way of the plans.', synonyms: ['estragar os planos', 'criar obstáculo'] },
+  'take-the-mickey': { example: 'Eles sempre tiram sarro dele.', exampleEn: 'They always tease him.', synonyms: ['zoam', 'caçoam'], register: 'Colloquial · informal' },
+  'fancy': { example: 'Estou a fim de um chá.', exampleEn: 'I feel like a cup of tea.', synonyms: ['quero', 'tenho vontade de'], register: 'Colloquial · common' },
+  'chin-up': { example: 'Levanta a cabeça, tudo vai melhorar.', exampleEn: 'Keep your head up; everything will get better.', synonyms: ['ânimo', 'coragem'], register: 'Encouraging · common' },
+  'raining-cats-and-dogs': { example: 'Está chovendo canivetes lá fora.', exampleEn: 'It is pouring outside.', synonyms: ['chovendo muito', 'tempestade'], literal: 'Idiom: “raining penknives”.' },
+  'mate': { example: 'E aí, cara, tudo bem?', exampleEn: 'Hey mate, how are you?', synonyms: ['amigo', 'parceiro'], register: 'Colloquial · friendly' },
+  'brolly': { example: 'Leve um guarda-chuva, vai chover.', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['sombrinha', 'guarda-chuva'] },
+};

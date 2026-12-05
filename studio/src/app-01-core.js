@@ -25,6 +25,16 @@ const PHRASE_CAT_MAP = new Map(PHRASE_CATS.map(c => [c.id, c]));
 const PHRASE_LANG_IDS = Array.isArray(PHRASEBOOK.languages) && PHRASEBOOK.languages.length
   ? PHRASEBOOK.languages
   : LANG_LIST.map(l => l.id);
+const PICTUREBOOK = COURSE.picturebook || { domains: [], topics: [], words: [], languages: [], stats: {} };
+const PICTURE_DOMAINS = Array.isArray(PICTUREBOOK.domains) ? PICTUREBOOK.domains : [];
+const PICTURE_TOPICS = Array.isArray(PICTUREBOOK.topics) ? PICTUREBOOK.topics : [];
+const PICTURE_WORDS = Array.isArray(PICTUREBOOK.words) ? PICTUREBOOK.words : [];
+const PICTURE_MAP = new Map(PICTURE_WORDS.map(w => [w.id, w]));
+const PICTURE_TOPIC_MAP = new Map(PICTURE_TOPICS.map(t => [t.id, t]));
+const PICTURE_DOMAIN_MAP = new Map(PICTURE_DOMAINS.map(d => [d.id, d]));
+const PICTURE_LANG_IDS = Array.isArray(PICTUREBOOK.languages) && PICTUREBOOK.languages.length
+  ? PICTUREBOOK.languages
+  : LANG_LIST.map(l => l.id);
 
 const LESSON_LIST = [];
 const LESSON_MAP = new Map();
@@ -48,6 +58,7 @@ const ROUTES = {
   alphabet: { label: 'Alphabet & Sounds', icon: 'alphabet', group: 'Learn' },
   vocabulary: { label: 'Vocabulary', icon: 'book', group: 'Learn' },
   wordbank: { label: 'Word Bank', icon: 'layers', group: 'Learn' },
+  picturebook: { label: 'Picture Dictionary', icon: 'star', group: 'Learn' },
   sentences: { label: 'Sentences', icon: 'message', group: 'Learn' },
   phrasebook: { label: 'Phrasebook', icon: 'sparkle', group: 'Learn' },
   grammar: { label: 'Grammar', icon: 'grammar', group: 'Learn' },
@@ -61,7 +72,7 @@ const ROUTES = {
 };
 
 const NAV_GROUPS = [
-  ['Learn', ['dashboard', 'path', 'alphabet', 'vocabulary', 'wordbank', 'sentences', 'phrasebook', 'grammar']],
+  ['Learn', ['dashboard', 'path', 'alphabet', 'vocabulary', 'wordbank', 'picturebook', 'sentences', 'phrasebook', 'grammar']],
   ['Practise', ['conversations', 'listening', 'speaking', 'quizzes', 'revision']],
   ['Library', ['languages', 'progress']],
   ['Studio', ['settings']],
@@ -83,10 +94,14 @@ const UI = {
   bankSource: 'all',
   bankTopic: 'all',
   bankCount: 48,
+  pictureQuery: '',
+  pictureDomain: 'all',
+  pictureTopic: 'all',
   sentQuery: '',
   sentSituation: 'all',
   phraseQuery: '',
   phraseCategory: 'all',
+  phraseSource: 'english',
   phraseLang: null,
   revStatus: 'all',
   pendingLesson: null,
@@ -127,6 +142,75 @@ const targetInline = (langId, text, cls = '') => {
   const l = LANG_MAP.get(langId) || activeLang();
   return `<span class="${cls}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(text)}</span>`;
 };
+
+/* ---------- phrasebook views ---------- */
+const PHRASE_DEFAULT_REGISTER = {
+  approval: 'Approving · common',
+  thanks: 'Thanks · common',
+  feelings: 'Feeling · descriptive',
+  character: 'Evaluative · informal',
+  everyday: 'Everyday · common',
+  idioms: 'Idiom · informal',
+};
+
+const phraseSourceLabel = (id = UI.phraseSource) => {
+  if (id === 'english') return 'British English';
+  const l = LANG_MAP.get(id);
+  return l ? l.name : 'British English';
+};
+
+const phraseSource = () => LANG_MAP.get(UI.phraseSource) || LANG_MAP.get('english') || LANG_LIST[0];
+
+const phraseUsageForRegister = (register) => {
+  if (/polite/i.test(register)) return 'Polite and safe with people you do not know well. It keeps everyday requests and thanks smooth.';
+  if (/dated/i.test(register)) return 'Dated or playful. Use it with a light touch; some listeners may find it old-fashioned.';
+  if (/idiom/i.test(register)) return 'A fixed expression. Use it in informal conversation, not in a formal report.';
+  if (/slang/i.test(register)) return 'Slang. Use it with people you know well; slang dates quickly.';
+  if (/neutral/i.test(register)) return 'Neutral and common. It works in most everyday situations.';
+  if (/approving/i.test(register)) return 'A common way to show approval. It is safe in relaxed conversation and friendly messages.';
+  if (/thanks/i.test(register)) return 'A standard way to give thanks. It works with friends, colleagues and strangers.';
+  if (/feeling/i.test(register)) return 'Describes a feeling or physical state. Pair it with a person or a situation so the meaning is clear.';
+  if (/evaluative/i.test(register)) return 'An evaluative word. It can sound blunt, so keep the tone friendly and be careful with strangers.';
+  if (/common/i.test(register)) return 'Common and neutral. It works in most everyday situations.';
+  return 'Informal. Use it with friends, family or relaxed settings, not in formal writing.';
+};
+
+// A native phrasebook reuses the British concept (meaning, category, related
+// links) but promotes that language's natural equivalent to the headword and
+// gives it its own example and synonyms. The equivalents row is shared, so the
+// app never duplicates the 18-language matrix.
+const phraseView = (p, sourceId = UI.phraseSource) => {
+  if (!p) return null;
+  const src = LANG_MAP.get(sourceId) || LANG_MAP.get('english') || LANG_LIST[0];
+  if (sourceId === 'english') {
+    return { ...p, source: 'english', sourceLabel: 'British English', dir: 'ltr', tts: 'en-GB', equivalents: p.equivalents };
+  }
+  const eq = (p.equivalents && p.equivalents[sourceId]) || {};
+  const register = eq.register || PHRASE_DEFAULT_REGISTER[p.category] || 'Informal · common';
+  const examples = Array.isArray(eq.examples) && eq.examples.length
+    ? eq.examples
+    : (eq.example ? [{ text: eq.example, context: eq.exampleEn || 'Example' }] : p.examples);
+  const synonyms = Array.isArray(eq.synonyms) && eq.synonyms.length ? eq.synonyms : p.synonyms;
+  return {
+    ...p,
+    source: sourceId,
+    sourceLabel: phraseSourceLabel(sourceId),
+    dir: src.dir,
+    tts: src.tts,
+    phrase: eq.text || p.phrase,
+    roman: eq.roman || '',
+    register,
+    short: eq.short || p.short,
+    usage: eq.usage || phraseUsageForRegister(register),
+    literal: eq.literal || '',
+    examples,
+    synonyms,
+    equivalents: p.equivalents,
+    base: p,
+  };
+};
+
+const phraseListForSource = (sourceId = UI.phraseSource) => PHRASE_LIST.map(p => phraseView(p, sourceId));
 
 /* ---------- state ---------- */
 function freshState() {
@@ -324,9 +408,9 @@ function streakDays() {
 }
 function totalActions() { return Object.values(state.activity).reduce((a, b) => a + (Number(b) || 0), 0); }
 
-function addRecent(kind, id, langId) {
-  state.recent = [{ kind, id, lang: langId, at: Date.now() }, ...state.recent
-    .filter(r => !(r.kind === kind && r.id === id && r.lang === langId))].slice(0, 10);
+function addRecent(kind, id, langId, source = null) {
+  state.recent = [{ kind, id, lang: langId, source, at: Date.now() }, ...state.recent
+    .filter(r => !(r.kind === kind && r.id === id && r.lang === langId && (r.source || null) === source))].slice(0, 10);
 }
 function recordQuizResult(session) {
   if (!session || !session.attempts || !session.saveResult) return;

@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Marathi phrasebook metadata
+   ========================================================================== */
+
+export const MARATHI_NATIVE = {
+  'jolly-good': { example: 'खाना खूप छान होता.', exampleEn: 'The food was very good.', synonyms: ['उत्तम', 'छान'] },
+  'brilliant': { example: 'तुझी कल्पना भारी आहे.', exampleEn: 'Your idea is brilliant.', synonyms: ['छान', 'जबरदस्त'] },
+  'smashing': { example: 'त्यांचा नवा चित्रपट अप्रतिम आहे.', exampleEn: 'Their new film is smashing.', synonyms: ['अद्भुत', 'शानदार'] },
+  'cheers': { example: 'मदतीबद्दल धन्यवाद!', exampleEn: 'Cheers for the help!', synonyms: ['आभारी आहे', 'थँक्स'], register: 'Neutral · thanks' },
+  'ta': { example: 'हा तुझा कॉफी. धन्यवाद!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['आभार', 'थँक्स'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'ठीक आहे, मला समजले.', exampleEn: 'Fair enough, I understand.', synonyms: ['बरं', 'समजलं'] },
+  'chuffed': { example: 'माझ्या निकालाने मला खूप आनंद झाला.', exampleEn: 'I am very pleased with my result.', synonyms: ['हर्ष', 'प्रसन्न'] },
+  'gutted': { example: 'सामना हरल्यावर मी खूप निराश झालो.', exampleEn: 'I was very disappointed after losing the match.', synonyms: ['निराश', 'दुःखी'] },
+  'knackered': { example: 'आज कामानंतर मी दमलो.', exampleEn: 'I am worn out after work today.', synonyms: ['थकलो', 'ग्लानी'], register: 'Informal · tired' },
+  'peckish': { example: 'मला थोडी भूक लागली आहे.', exampleEn: 'I am a little hungry.', synonyms: ['भूक लागली', 'खाण्याची इच्छा'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: 'आज माझी प्रकृती ठीक नाही.', exampleEn: 'I am not feeling well today.', synonyms: ['आजारी', 'अस्वस्थ'], register: 'Polite · neutral' },
+  'over-the-moon': { example: 'नोकरी मिळाल्यावर मी खूप खुश आहे.', exampleEn: 'I am very happy about getting the job.', synonyms: ['आनंदी', 'प्रसन्न'] },
+  'full-of-beans': { example: 'मुले सकाळपासून फुरफुरीत आहेत.', exampleEn: 'The children have been full of energy since morning.', synonyms: ['उत्साही', 'चैतन्यमय'] },
+  'dodgy': { example: 'ते दुकान थोडे संशयास्पद वाटले.', exampleEn: 'That shop seemed a bit suspicious.', synonyms: ['अविश्वसनीय', 'संशयित'], register: 'Neutral · descriptive' },
+  'naff': { example: 'ही जुनी रचना फालतू वाटते.', exampleEn: 'This old design looks tacky.', synonyms: ['निकृष्ट', 'बेकार'] },
+  'cheeky': { example: 'तो मुलगा खूप खोडकर आहे.', exampleEn: 'That boy is very mischievous.', synonyms: ['चावट', 'शरारती'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'कर्मचारी खूप हुशार आहेत.', exampleEn: 'The staff are very alert and capable.', synonyms: ['चतुर', 'सावध'] },
+  'sorted': { example: 'तिकिटांची व्यवस्था झाली आहे.', exampleEn: 'The tickets are sorted.', synonyms: ['पूर्ण', 'तयार'] },
+  'cuppa': { example: 'चला, एक कप चहा घेऊ.', exampleEn: "Let's have a cup of tea.", synonyms: ['चहा', 'कपभर चहा'], register: 'Neutral · everyday' },
+  'quid': { example: 'याची किंमत वीस पाउंड होती.', exampleEn: 'It cost twenty pounds.', synonyms: ['पौंड', 'ब्रिटिश पैसे'], register: 'Money · common' },
+  'loo': { example: 'टॉयलेट कुठे आहे?', exampleEn: 'Where is the toilet?', synonyms: ['स्वच्छतागृह', 'बाथरूम'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'ही परीक्षा डाव्या हाताचा खेळ होती.', exampleEn: 'The test was very easy.', synonyms: ['अगदी सोपे', 'सहज'], literal: 'Idiom: “a game for the left hand” — something very easy.' },
+  'cost-a-bomb': { example: 'ते हॉटेल खूप महाग होते.', exampleEn: 'That hotel was very expensive.', synonyms: ['महाग', 'किंमती'] },
+  'bobs-your-uncle': { example: 'हे ओव्हनमध्ये ठेवा — बस, झाले.', exampleEn: "Put it in the oven — and that's it, done.", synonyms: ['झाले', 'पूर्ण'] },
+  'not-my-cup-of-tea': { example: 'मला ऑपेरा आवडत नाही.', exampleEn: 'I do not like opera.', synonyms: ['माझी आवड नाही', 'मला पसंत नाही'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'पावसाने आमच्या योजनेत पाणी फिरवले.', exampleEn: 'The rain spoiled our plan.', synonyms: ['योजना बिघडवणे', 'अडथळा आणणे'], literal: 'Idiom: “to turn the water” — to spoil a plan.' },
+  'take-the-mickey': { example: 'ते नेहमी त्याला चिडवतात.', exampleEn: 'They always tease him.', synonyms: ['थट्टा करणे', 'मस्करी करणे'] },
+  'fancy': { example: 'मला चहा प्यायचा मन करत आहे.', exampleEn: 'I feel like a cup of tea.', synonyms: ['इच्छा होणे', 'आवडणे'] },
+  'chin-up': { example: 'हिम्मत ठेव, सगळं ठीक होईल.', exampleEn: 'Keep your courage up; everything will be fine.', synonyms: ['धीर ठेव', 'साहस ठेव'], register: 'Informal · encouraging' },
+  'raining-cats-and-dogs': { example: 'बाहेर मुसळधार पाऊस पडत आहे.', exampleEn: 'It is raining heavily outside.', synonyms: ['जोरदार पाऊस', 'मुसळधार'], register: 'Neutral · descriptive' },
+  'mate': { example: 'अरे दोस्त, काय चाललंय?', exampleEn: 'Hey mate, what is going on?', synonyms: ['मित्र', 'यार'], register: 'Informal · friendly' },
+  'brolly': { example: 'छत्री घे, पाऊस येणार आहे.', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['छत्र', 'छतरी'] },
+};

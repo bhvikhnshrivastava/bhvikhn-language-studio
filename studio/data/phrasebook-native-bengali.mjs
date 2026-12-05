@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Bengali phrasebook metadata
+   ========================================================================== */
+
+export const BENGALI_NATIVE = {
+  'jolly-good': { example: 'খাবারটা দারুণ ছিল।', exampleEn: 'The food was very good.', synonyms: ['চমৎকার', 'খুব ভালো'] },
+  'brilliant': { example: 'তোমার আইডিয়াটা দারুণ।', exampleEn: 'Your idea is brilliant.', synonyms: ['দুর্দান্ত', 'বাহ্'] },
+  'smashing': { example: 'তাঁর নতুন ছবিটা চমৎকার।', exampleEn: 'Her new film is smashing.', synonyms: ['অসাধারণ', 'দুর্দান্ত'] },
+  'cheers': { example: 'সাহায্যের জন্য ধন্যবাদ!', exampleEn: 'Cheers for the help!', synonyms: ['কৃতজ্ঞ', 'থ্যাংকস'], register: 'Neutral · thanks' },
+  'ta': { example: 'এই তোমার কফি। ধন্যবাদ!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['ধন্যবাদ', 'থ্যাংকস'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'ঠিক আছে, আমি বুঝেছি।', exampleEn: 'Fair enough, I understand.', synonyms: ['বুঝেছি', 'সমস্যা নেই'] },
+  'chuffed': { example: 'ফলাফলে আমি খুব খুশি।', exampleEn: 'I am very pleased with the result.', synonyms: ['আনন্দিত', 'প্রসন্ন'] },
+  'gutted': { example: 'ম্যাচ হেরে আমি খুব হতাশ।', exampleEn: 'I am very disappointed after losing the match.', synonyms: ['নিরাশ', 'দুঃখিত'] },
+  'knackered': { example: 'আজ কাজের পরে হাঁপিয়ে গেছি।', exampleEn: 'I am worn out after work today.', synonyms: ['ক্লান্ত', 'পরিশ্রান্ত'], register: 'Informal · tired' },
+  'peckish': { example: 'আমার একটু খিদে পেয়েছে।', exampleEn: 'I am a little hungry.', synonyms: ['খিদে', 'ক্ষুধার্ত'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: 'আজ শরীরটা ভালো নেই।', exampleEn: 'I am not feeling well today.', synonyms: ['অসুস্থ', 'শরীর খারাপ'], register: 'Polite · neutral' },
+  'over-the-moon': { example: 'চাকরি পেয়ে আমি আনন্দে আত্মহারা।', exampleEn: 'I am overjoyed about getting the job.', synonyms: ['আনন্দিত', 'খুব খুশি'] },
+  'full-of-beans': { example: 'বাচ্চারা সকাল থেকে চনমনে।', exampleEn: 'The children have been lively since morning.', synonyms: ['প্রাণবন্ত', 'উত্সাহী'] },
+  'dodgy': { example: 'দোকানটা একটু সন্দেহজনক লাগল।', exampleEn: 'The shop seemed a bit suspicious.', synonyms: ['অবিশ্বাস্য', 'সংশয়জনক'], register: 'Neutral · descriptive' },
+  'naff': { example: 'এই পুরোনো ডিজাইনটা ফালতু লাগে।', exampleEn: 'This old design looks tacky.', synonyms: ['নিম্নমানের', 'বাজে'] },
+  'cheeky': { example: 'ছেলেটা খুব দুষ্টু।', exampleEn: 'The boy is very mischievous.', synonyms: ['দুরন্ত', 'শরারত'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'কর্মীরা খুব চটপটে।', exampleEn: 'The staff are very quick and alert.', synonyms: ['তীক্ষ্ণ', 'সতর্ক'] },
+  'sorted': { example: 'টিকিটের ব্যবস্থা হয়ে গেছে।', exampleEn: 'The tickets are sorted.', synonyms: ['সম্পন্ন', 'ঠিক'] },
+  'cuppa': { example: 'চলো, এক কাপ চা খাই।', exampleEn: "Let's have a cup of tea.", synonyms: ['চা', 'এক কাপ চা'], register: 'Neutral · everyday' },
+  'quid': { example: 'এর দাম বিশ পাউন্ড ছিল।', exampleEn: 'It cost twenty pounds.', synonyms: ['পাউন্ড', 'ব্রিটিশ টাকা'], register: 'Money · common' },
+  'loo': { example: 'টয়লেট কোথায়?', exampleEn: 'Where is the toilet?', synonyms: ['শৌচাগার', 'বাথরুম'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'পরীক্ষাটা জলভাত ছিল।', exampleEn: 'The test was very easy.', synonyms: ['খুব সহজ', 'সহজ'], literal: 'Idiom: “water rice” — something very easy.' },
+  'cost-a-bomb': { example: 'হোটেলটা খুব দামি ছিল।', exampleEn: 'The hotel was very expensive.', synonyms: ['দামি', 'মহঙা'] },
+  'bobs-your-uncle': { example: 'এটা ওভেনে দাও — ব্যস, হয়ে গেল।', exampleEn: "Put it in the oven — and that's it, done.", synonyms: ['হয়ে গেল', 'শেষ'] },
+  'not-my-cup-of-tea': { example: 'আমার অপেরা পছন্দ নয়।', exampleEn: 'I do not like opera.', synonyms: ['পছন্দ না', 'আমার ধরন না'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'বৃষ্টি আমাদের পরিকল্পনা নষ্ট করে দিল।', exampleEn: 'The rain spoiled our plan.', synonyms: ['পরিকল্পনা নষ্ট করা', 'বাধা দেওয়া'], literal: 'Idiom: “to muddy the water” — to spoil a plan.' },
+  'take-the-mickey': { example: 'তারা সবসময় তাকে ঠাট্টা করে।', exampleEn: 'They always tease him.', synonyms: ['মশকরা করা', 'খ্যাপানো'] },
+  'fancy': { example: 'আমার চা খেতে ইচ্ছা করছে।', exampleEn: 'I feel like a cup of tea.', synonyms: ['মন চাওয়া', 'চাওয়া'] },
+  'chin-up': { example: 'সাহস রাখো, সব ঠিক হয়ে যাবে।', exampleEn: 'Keep your courage up; everything will be fine.', synonyms: ['মনোবল রাখো', 'ধৈর্য রাখো'], register: 'Informal · encouraging' },
+  'raining-cats-and-dogs': { example: 'বাইরে মুষলধারে বৃষ্টি হচ্ছে।', exampleEn: 'It is raining heavily outside.', synonyms: ['ভারী বৃষ্টি', 'প্রচণ্ড বৃষ্টি'], register: 'Neutral · descriptive' },
+  'mate': { example: 'এই দোস্ত, কী হচ্ছে?', exampleEn: 'Hey mate, what is happening?', synonyms: ['বন্ধু', 'সাথী'], register: 'Informal · friendly' },
+  'brolly': { example: 'ছাতা নাও, বৃষ্টি আসছে।', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['ছাতা', 'ছত্রী'] },
+};

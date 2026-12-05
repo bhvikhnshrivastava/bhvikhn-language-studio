@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Russian phrasebook metadata
+   ========================================================================== */
+
+export const RUSSIAN_NATIVE = {
+  'jolly-good': { example: 'Ужин прошёл очень хорошо.', exampleEn: 'The dinner went very well.', synonyms: ['отлично', 'прекрасно'] },
+  'brilliant': { example: 'Твоя идея звучит здорово.', exampleEn: 'Your idea sounds brilliant.', synonyms: ['отлично', 'классно'], register: 'Colloquial · approving' },
+  'smashing': { example: 'Его новый фильм великолепен.', exampleEn: 'His new film is magnificent.', synonyms: ['превосходно', 'замечательно'] },
+  'cheers': { example: 'Спасибо за помощь!', exampleEn: 'Thanks for the help!', synonyms: ['благодарю', 'спасибо большое'], register: 'Neutral · thanks' },
+  'ta': { example: 'Вот твой кофе. Спасибки!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['спасибо', 'благодарю'], register: 'Casual · thanks' },
+  'fair-enough': { example: 'Ладно, я понял.', exampleEn: 'All right, I understand.', synonyms: ['хорошо', 'понятно'] },
+  'chuffed': { example: 'Я очень рад своему результату.', exampleEn: 'I am very glad about my result.', synonyms: ['доволен', 'счастлив'] },
+  'gutted': { example: 'Я был убит, когда мы проиграли.', exampleEn: 'I was crushed when we lost.', synonyms: ['очень расстроен', 'раздавлен'], register: 'Colloquial · disappointed' },
+  'knackered': { example: 'После работы я без сил.', exampleEn: 'After work I have no strength left.', synonyms: ['истощён', 'устал'], register: 'Colloquial · tired' },
+  'peckish': { example: 'Мне охота перекусить.', exampleEn: 'I feel like a snack.', synonyms: ['хочу есть', 'проголодался'], register: 'Colloquial · descriptive' },
+  'under-the-weather': { example: 'Я немного приболел.', exampleEn: 'I am a little under the weather.', synonyms: ['нездоров', 'простужен'], register: 'Polite · neutral' },
+  'over-the-moon': { example: 'Она на седьмом небе из-за новой работы.', exampleEn: 'She is in seventh heaven about the new job.', synonyms: ['очень счастлива', 'в восторге'], literal: 'Idiom: “in seventh heaven”.' },
+  'full-of-beans': { example: 'Дети полны энергии.', exampleEn: 'The children are full of energy.', synonyms: ['энергичные', 'бодрые'] },
+  'dodgy': { example: 'Этот сайт выглядит мутным.', exampleEn: 'That website looks shady.', synonyms: ['подозрительный', 'ненадёжный'], register: 'Slang · evaluative' },
+  'naff': { example: 'Этот старый дизайн безвкусный.', exampleEn: 'This old design is tasteless.', synonyms: ['пошлый', 'устаревший'], register: 'Informal · evaluative' },
+  'cheeky': { example: 'Этот ребёнок дерзкий.', exampleEn: 'That child is cheeky.', synonyms: ['нахальный', 'озорной'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'Сотрудники очень сообразительные.', exampleEn: 'The staff are very quick-witted.', synonyms: ['внимательные', 'смышлёные'] },
+  'sorted': { example: 'Билеты — решено.', exampleEn: 'The tickets are sorted.', synonyms: ['готово', 'улажено'] },
+  'cuppa': { example: 'Давайте выпьем чашку чая.', exampleEn: "Let's have a cup of tea.", synonyms: ['чай', 'чашка чаю'], register: 'Neutral · everyday' },
+  'quid': { example: 'Это стоило двадцать фунтов.', exampleEn: 'It cost twenty pounds.', synonyms: ['фунты', 'британские деньги'], register: 'Money · common' },
+  'loo': { example: 'Где туалет?', exampleEn: 'Where is the toilet?', synonyms: ['уборная', 'санузел'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'Экзамен был проще простого.', exampleEn: 'The exam was simpler than simple.', synonyms: ['очень легко', 'просто'], literal: 'Idiom: “simpler than simple”.' },
+  'cost-a-bomb': { example: 'Этот отель стоил бешеных денег.', exampleEn: 'That hotel cost crazy money.', synonyms: ['очень дорого', 'дорого'], literal: 'Idiom: “to cost crazy money”.' },
+  'bobs-your-uncle': { example: 'Поставь в духовку — и готово.', exampleEn: "Put it in the oven — and it's done.", synonyms: ['готово', 'сделано'] },
+  'not-my-cup-of-tea': { example: 'Опера — не моё.', exampleEn: 'Opera is not my thing.', synonyms: ['не по мне', 'не люблю'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'Дождь вставил палки в колёса.', exampleEn: 'The rain put sticks in the wheels.', synonyms: ['испортить планы', 'помешать'], literal: 'Idiom: “to put sticks in the wheels”.' },
+  'take-the-mickey': { example: 'Они всегда над ним прикалываются.', exampleEn: 'They always tease him.', synonyms: ['подшучивать', 'смеяться'], register: 'Slang · informal' },
+  'fancy': { example: 'Мне хочется чаю.', exampleEn: 'I feel like a tea.', synonyms: ['хочу', 'есть желание'], register: 'Neutral · common' },
+  'chin-up': { example: 'Не унывай, всё будет хорошо.', exampleEn: 'Do not lose heart; everything will be fine.', synonyms: ['держись', 'не падай духом'], register: 'Encouraging · common' },
+  'raining-cats-and-dogs': { example: 'На улице льёт как из ведра.', exampleEn: 'It is pouring as if from a bucket.', synonyms: ['сильный дождь', 'ливень'], literal: 'Idiom: “it’s pouring as if from a bucket”.' },
+  'mate': { example: 'Привет, друг, как дела?', exampleEn: 'Hi mate, how are you?', synonyms: ['приятель', 'товарищ'], register: 'Informal · friendly' },
+  'brolly': { example: 'Возьми зонт, будет дождь.', exampleEn: 'Take an umbrella; it will rain.', synonyms: ['зонтик', 'зонт от дождя'] },
+};

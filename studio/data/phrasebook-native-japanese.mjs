@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Japanese phrasebook metadata
+   ========================================================================== */
+
+export const JAPANESE_NATIVE = {
+  'jolly-good': { example: 'この料理はいいね。', exampleEn: 'This food is good.', synonyms: ['いい感じ', '素敵'], register: 'Casual · approving' },
+  'brilliant': { example: '君のアイデアはすごい。', exampleEn: 'Your idea is brilliant.', synonyms: ['素晴らしい', '最高'], register: 'Casual · approving' },
+  'smashing': { example: '彼女の新作映画は素晴らしい。', exampleEn: 'Her new film is wonderful.', synonyms: ['すごい', '見事'] },
+  'cheers': { example: '手伝ってくれてありがとう。', exampleEn: 'Thanks for helping.', synonyms: ['感謝します', 'どうも'], register: 'Neutral · thanks' },
+  'ta': { example: 'はい、コーヒー。どうも！', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['ありがとう', '感謝'], register: 'Casual · thanks' },
+  'fair-enough': { example: 'なるほどね、わかりました。', exampleEn: 'I see, that makes sense.', synonyms: ['理解した', 'そうか'] },
+  'chuffed': { example: '結果が良くてすごく嬉しい。', exampleEn: 'I am very happy with the result.', synonyms: ['とても嬉しい', '最高の気分'], register: 'Casual · warm' },
+  'gutted': { example: '試合に負けてショックだ。', exampleEn: 'I am shocked that we lost the match.', synonyms: ['がっかり', '悲しい'], register: 'Casual · disappointed' },
+  'knackered': { example: '仕事の後はへとへとだ。', exampleEn: 'I am exhausted after work.', synonyms: ['疲れた', 'くたくた'], register: 'Colloquial · tired' },
+  'peckish': { example: 'ちょっと小腹が空いた。', exampleEn: 'I am a little hungry.', synonyms: ['お腹が空いた', '何か食べたい'], register: 'Casual · descriptive' },
+  'under-the-weather': { example: '今日は体調が悪い。', exampleEn: 'I am unwell today.', synonyms: ['具合が悪い', '少し風邪気味'], register: 'Neutral · polite' },
+  'over-the-moon': { example: '新しい仕事が決まって天にも昇る気持ちだ。', exampleEn: 'I feel like rising to heaven because I got the new job.', synonyms: ['とても幸せ', '有頂天'], literal: 'Idiom: “a feeling of rising to heaven”.' },
+  'full-of-beans': { example: '子どもたちは元気いっぱいだ。', exampleEn: 'The children are full of energy.', synonyms: ['活発', 'エネルギー満点'] },
+  'dodgy': { example: 'あのサイトは怪しい。', exampleEn: 'That website is suspicious.', synonyms: ['疑わしい', '信用できない'], register: 'Informal · evaluative' },
+  'naff': { example: 'この古いデザインはダサい。', exampleEn: 'This old design is uncool.', synonyms: ['格好悪い', '古臭い'], register: 'Colloquial · evaluative' },
+  'cheeky': { example: 'あの子は小生意気だ。', exampleEn: 'That child is a little cheeky.', synonyms: ['生意気', 'いたずら好き'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'スタッフはよく気がつく。', exampleEn: 'The staff notice things quickly.', synonyms: ['気配り上手', '機敏'] },
+  'sorted': { example: 'チケットは解決済みだ。', exampleEn: 'The tickets are already sorted.', synonyms: ['もう大丈夫', '手配済み'] },
+  'cuppa': { example: 'お茶一杯飲もう。', exampleEn: "Let's have a cup of tea.", synonyms: ['お茶', '一杯のお茶'], register: 'Neutral · everyday' },
+  'quid': { example: '二十ポンドかかった。', exampleEn: 'It cost twenty pounds.', synonyms: ['英ポンド', '英国のお金'], register: 'Money · common' },
+  'loo': { example: 'トイレはどこですか？', exampleEn: 'Where is the toilet?', synonyms: ['お手洗い', '化粧室'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: '試験は朝飯前だった。', exampleEn: 'The test was before breakfast — very easy.', synonyms: ['とても簡単', '楽勝'], literal: 'Idiom: “before breakfast” — very easy.' },
+  'cost-a-bomb': { example: 'あのホテルはめちゃくちゃ高い。', exampleEn: 'That hotel is outrageously expensive.', synonyms: ['非常に高い', '高すぎる'] },
+  'bobs-your-uncle': { example: 'オーブンに入れれば、これでおしまい。', exampleEn: "Put it in the oven, and that's the end.", synonyms: ['完成', '終わり'] },
+  'not-my-cup-of-tea': { example: 'オペラは好みじゃない。', exampleEn: 'Opera is not to my taste.', synonyms: ['好きじゃない', '趣味じゃない'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: '雨が計画に水を差した。', exampleEn: 'The rain poured water on the plan.', synonyms: ['計画を台無しにする', '邪魔する'], literal: 'Idiom: “to pour water on a plan”.' },
+  'take-the-mickey': { example: '彼らはいつも彼をからかう。', exampleEn: 'They always tease him.', synonyms: ['冷やかす', 'いじる'], register: 'Informal · informal' },
+  'fancy': { example: 'お茶が飲みたい。', exampleEn: 'I want to drink tea.', synonyms: ['欲しい', 'したい'], register: 'Neutral · common' },
+  'chin-up': { example: '元気を出して、きっと良くなる。', exampleEn: 'Cheer up; it will surely get better.', synonyms: ['頑張って', '大丈夫'], register: 'Encouraging · common' },
+  'raining-cats-and-dogs': { example: '外は土砂降りだ。', exampleEn: 'It is raining heavily outside.', synonyms: ['大雨', '激しい雨'] },
+  'mate': { example: 'やあ友達、どうしたの？', exampleEn: 'Hey friend, what is up?', synonyms: ['友人', '仲間'], register: 'Casual · friendly' },
+  'brolly': { example: '傘を持って行って、雨が降るよ。', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['雨傘', '傘'] },
+};

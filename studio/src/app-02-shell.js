@@ -194,7 +194,7 @@ function shellHtml() {
       </header>
       <div id="page" class="page"></div>
       <footer class="site-foot">
-        <span>BHVIKHN Language Studio · ${LANG_LIST.length} languages · ${COURSE.sentences.length} core sentences · ${PHRASE_LIST.length} British phrases · ${COURSE.curriculum.lessonCount} lessons · ${BANK_ENTRIES.length} A1 bank entries</span>
+        <span>BHVIKHN Language Studio · ${LANG_LIST.length} languages · ${COURSE.sentences.length} core sentences · ${LANG_LIST.length} phrasebooks · ${COURSE.curriculum.lessonCount} lessons · ${BANK_ENTRIES.length} A1 bank entries</span>
         <span>${icon('info')} Progress stays in this browser. Audio is the device’s own speech engine.</span>
       </footer>
     </main>

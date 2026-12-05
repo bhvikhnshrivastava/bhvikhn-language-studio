@@ -1,0 +1,38 @@
+/* ==========================================================================
+   Native Arabic phrasebook metadata
+   ========================================================================== */
+
+export const ARABIC_NATIVE = {
+  'jolly-good': { example: 'كان الطعام ممتازًا.', exampleEn: 'The food was excellent.', synonyms: ['رائع', 'جيد جدًا'] },
+  'brilliant': { example: 'فكرتك رائعة.', exampleEn: 'Your idea is brilliant.', synonyms: ['ممتاز', 'عظيم'] },
+  'smashing': { example: 'فيلمها الجديد بديع.', exampleEn: 'Her new film is wonderful.', synonyms: ['رائع', 'مذهل'] },
+  'cheers': { example: 'شكرًا على المساعدة!', exampleEn: 'Thanks for the help!', synonyms: ['مشكور', 'أشكرك'], register: 'Neutral · thanks' },
+  'ta': { example: 'هذا قهوتك. مشكور!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['شكرًا', 'أشكرك'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'معقول، لقد فهمت.', exampleEn: 'Fair enough, I understand.', synonyms: ['مفهوم', 'حسنًا'] },
+  'chuffed': { example: 'أنا فرحان بنتيجتي.', exampleEn: 'I am pleased with my result.', synonyms: ['سعيد', 'مسرور'], register: 'Informal · warm' },
+  'gutted': { example: 'أنا زعلان لأننا خسرنا المباراة.', exampleEn: 'I am upset because we lost the match.', synonyms: ['محبط', 'حزين'], register: 'Colloquial · disappointed' },
+  'knackered': { example: 'أنا تعبان بعد العمل اليوم.', exampleEn: 'I am exhausted after work today.', synonyms: ['مرهق', 'متعب'], register: 'Colloquial · tired' },
+  'peckish': { example: 'أنا جوعان شوية.', exampleEn: 'I am a little hungry.', synonyms: ['جائع قليلًا', 'أحتاج للأكل'], register: 'Colloquial · descriptive' },
+  'under-the-weather': { example: 'أنا تعبان شوية اليوم.', exampleEn: 'I am a bit unwell today.', synonyms: ['لست بخير', 'متوعك'], register: 'Colloquial · polite' },
+  'over-the-moon': { example: 'أنا طاير من الفرح بسبب الوظيفة الجديدة.', exampleEn: 'I am overjoyed about the new job.', synonyms: ['فرح جدًا', 'سعيد جدًا'], literal: 'Idiom: “flying from joy”.' },
+  'full-of-beans': { example: 'الأطفال مليانين حيوية من الصباح.', exampleEn: 'The children have been full of energy since morning.', synonyms: ['نشيط', 'مفعم بالطاقة'], register: 'Colloquial · descriptive' },
+  'dodgy': { example: 'هذا الموقع يبدو مشبوهًا.', exampleEn: 'That website looks suspicious.', synonyms: ['مريب', 'غير موثوق'], register: 'Neutral · evaluative' },
+  'naff': { example: 'هذا التصميم القديم يبدو رخيصًا.', exampleEn: 'This old design looks tacky.', synonyms: ['ركيك', 'غير أنيق'], register: 'Informal · evaluative' },
+  'cheeky': { example: 'هذا الطفل مشاغب جدًا.', exampleEn: 'That child is very mischievous.', synonyms: ['شقي', 'مرح'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'الموظفون شاطرون جدًا.', exampleEn: 'The staff are very capable and alert.', synonyms: ['ذكي', 'متنبه'], register: 'Colloquial · approving' },
+  'sorted': { example: 'تم، الترتيب كله جاهز.', exampleEn: "Done — everything is arranged.", synonyms: ['انتهى', 'جاهز'] },
+  'cuppa': { example: 'هيا نشرب كوب شاي.', exampleEn: "Let's have a cup of tea.", synonyms: ['شاي', 'كأس شاي'], register: 'Neutral · everyday' },
+  'quid': { example: 'كان سعره عشرين باوند.', exampleEn: 'It cost twenty pounds.', synonyms: ['جنيه إسترليني', 'عملة بريطانية'], register: 'Money · common' },
+  'loo': { example: 'أين الحمام؟', exampleEn: 'Where is the bathroom?', synonyms: ['دورة المياه', 'مرحاض'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'كان الاختبار سهلًا جدًا.', exampleEn: 'The test was very easy.', synonyms: ['بسيط', 'يسير'], register: 'Neutral · descriptive' },
+  'cost-a-bomb': { example: 'كان ذلك الفندق غاليًا جدًا.', exampleEn: 'That hotel was very expensive.', synonyms: ['مكلف', 'ثمين'], register: 'Neutral · descriptive' },
+  'bobs-your-uncle': { example: 'ضعه في الفرن — خلاص، تم.', exampleEn: "Put it in the oven — and that's it, done.", synonyms: ['انتهى', 'اكتمل'] },
+  'not-my-cup-of-tea': { example: 'الأوبرا مش من ذوقي.', exampleEn: 'Opera is not my taste.', synonyms: ['لا يعجبني', 'ليس نوعي'], register: 'Colloquial · polite' },
+  'throw-a-spanner-in-the-works': { example: 'المطر خرّب خطتنا.', exampleEn: 'The rain spoiled our plan.', synonyms: ['يعطل الخطة', 'يعرقل'], register: 'Colloquial · descriptive' },
+  'take-the-mickey': { example: 'هم دائمًا يضحكون عليه.', exampleEn: 'They always make fun of him.', synonyms: ['يسخر منه', 'يمازحه'], register: 'Colloquial · informal' },
+  'fancy': { example: 'أشتهي كوب شاي.', exampleEn: 'I feel like a cup of tea.', synonyms: ['يريد', 'يرغب في'], register: 'Neutral · common' },
+  'chin-up': { example: 'شد حيلك، كل شيء سيكون بخير.', exampleEn: 'Keep your spirits up; everything will be fine.', synonyms: ['تشجع', 'اصبر'], register: 'Colloquial · encouraging' },
+  'raining-cats-and-dogs': { example: 'تمطر بغزارة في الخارج.', exampleEn: 'It is raining heavily outside.', synonyms: ['مطر شديد', 'أمطار غزيرة'], register: 'Neutral · descriptive' },
+  'mate': { example: 'يا صاحبي، ماذا يحدث؟', exampleEn: 'Hey mate, what is happening?', synonyms: ['صديقي', 'رفيقي'], register: 'Colloquial · friendly' },
+  'brolly': { example: 'خذ شمسية، ستمطر.', exampleEn: 'Take an umbrella; it will rain.', synonyms: ['مظلة', 'شمسية'] },
+};

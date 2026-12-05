@@ -6,6 +6,7 @@
 import { PHRASE_CATEGORIES, PHRASES_A } from './phrasebook-a.mjs';
 import { PHRASES_B } from './phrasebook-b.mjs';
 import { PHRASES_C } from './phrasebook-c.mjs';
+import { NATIVE_BY_LANG, NATIVE_LANGS } from './phrasebook-native.mjs';
 
 export const PHRASE_LANGS = [
   'english', 'english-us', 'hindi', 'marathi', 'bengali', 'telugu', 'odia', 'arabic',
@@ -14,9 +15,25 @@ export const PHRASE_LANGS = [
 
 export const PHRASES = [...PHRASES_A, ...PHRASES_B, ...PHRASES_C];
 
+// Merge the native example and synonym metadata into each language equivalent.
+// The British phrase (source language "english") keeps its own examples and
+// synonyms; every other language can be viewed as a phrasebook in its own right.
+for (const [langId, byPhrase] of Object.entries(NATIVE_BY_LANG)) {
+  for (const p of PHRASES) {
+    const native = byPhrase[p.id];
+    if (native) Object.assign(p.equivalents[langId], native);
+  }
+}
+
 export function validatePhrasebook() {
   if (!Array.isArray(PHRASES) || PHRASES.length < 24) {
     throw new Error(`Expected at least 24 British phrases, found ${PHRASES && PHRASES.length}`);
+  }
+  const expectedNative = PHRASE_LANGS.filter(id => id !== 'english');
+  for (const langId of expectedNative) {
+    if (!NATIVE_BY_LANG[langId]) {
+      throw new Error(`Native phrasebook metadata is missing for “${langId}”.`);
+    }
   }
   const categoryIds = new Set(PHRASE_CATEGORIES.map(c => c.id));
   const phraseIds = new Set(PHRASES.map(p => p.id));
@@ -53,6 +70,19 @@ export function validatePhrasebook() {
       }
     }
   }
+  for (const langId of NATIVE_LANGS) {
+    const byPhrase = NATIVE_BY_LANG[langId];
+    for (const p of PHRASES) {
+      const native = byPhrase[p.id];
+      if (!native) throw new Error(`Native ${langId} phrasebook is missing “${p.id}”.`);
+      if (!native.example || !native.exampleEn) {
+        throw new Error(`Native ${langId} phrase “${p.id}” needs an example and an English translation.`);
+      }
+      if (!Array.isArray(native.synonyms) || native.synonyms.length < 2) {
+        throw new Error(`Native ${langId} phrase “${p.id}” needs at least two synonyms.`);
+      }
+    }
+  }
   const ids = new Set();
   for (const p of PHRASES) {
     if (ids.has(p.id)) throw new Error(`Duplicate phrase id: ${p.id}`);
@@ -62,8 +92,11 @@ export function validatePhrasebook() {
     phrases: PHRASES.length,
     categories: PHRASE_CATEGORIES.length,
     languages: PHRASE_LANGS.length,
+    phrasebooks: PHRASE_LANGS.length,
     examples: PHRASES.reduce((n, p) => n + p.examples.length, 0),
     equivalents: PHRASES.length * PHRASE_LANGS.length,
+    nativeLanguages: NATIVE_LANGS.length,
+    nativePhrases: PHRASES.length * NATIVE_LANGS.length,
   };
 }
 
@@ -71,5 +104,6 @@ export const PHRASEBOOK = {
   phrases: PHRASES,
   categories: PHRASE_CATEGORIES,
   languages: PHRASE_LANGS,
+  nativeLanguages: NATIVE_LANGS,
   stats: validatePhrasebook(),
 };

@@ -152,7 +152,7 @@ function languageFlagChips(langId) {
 function renderRoutePage(route, pageEl) {
   const map = {
     dashboard: pageDashboard, languages: pageLanguages, path: pagePath,
-    alphabet: pageAlphabet, vocabulary: pageVocabulary, wordbank: pageWordBank, sentences: pageSentences,
+    alphabet: pageAlphabet, vocabulary: pageVocabulary, wordbank: pageWordBank, picturebook: pagePicturebook, sentences: pageSentences,
     phrasebook: pagePhrasebook,
     grammar: pageGrammar, conversations: pageConversations, listening: pageListening,
     speaking: pageSpeaking, quizzes: pageQuizzes, revision: pageRevision,
@@ -336,8 +336,13 @@ function pageDashboard(page) {
           if (r.kind === 'word') { const x = WORD_MAP.get(r.id); title = x ? x.t[r.lang][0] : r.id; sub += x ? ' · ' + glossFor(x, r.lang) : ''; }
           else if (r.kind === 'sentence') { const x = SENT_MAP.get(r.id); title = x ? glossFor(x, r.lang) : r.id; sub += ' · sentence'; }
           else if (r.kind === 'conversation') { const x = CONV_MAP.get(r.id); title = x ? x.title : r.id; sub += ' · dialogue'; }
-          else if (r.kind === 'phrase') { const x = PHRASE_MAP.get(r.id); title = x ? x.phrase : r.id; sub = 'British phrase · ' + (x ? x.short : ''); }
-          return `<button class="recent-row" style="border-left:0;border-right:0;border-top:0;background:transparent;width:100%;text-align:left" type="button" data-action="open-recent" data-kind="${r.kind}" data-id="${r.id}" data-lang="${r.lang}">
+          else if (r.kind === 'phrase') {
+            const x = PHRASE_MAP.get(r.id);
+            const v = x ? phraseView(x, r.source || 'english') : null;
+            title = v ? v.phrase : r.id;
+            sub = `${v ? v.sourceLabel : 'Phrasebook'} phrase · ${v ? v.short : ''}`;
+          }
+          return `<button class="recent-row" style="border-left:0;border-right:0;border-top:0;background:transparent;width:100%;text-align:left" type="button" data-action="open-recent" data-kind="${r.kind}" data-id="${r.id}" data-lang="${r.lang}" data-source="${r.source || ''}">
             <span class="recent-icon">${icon(r.kind === 'word' ? 'book' : r.kind === 'sentence' ? 'message' : r.kind === 'phrase' ? 'sparkle' : 'chat')}</span>
             <span class="recent-copy"><b>${esc(title)}</b><span>${esc(sub)}</span></span>
             ${icon('chevron')}
@@ -346,9 +351,9 @@ function pageDashboard(page) {
       </div>
 
       <div class="card flat phrase-dash-card">
-        <div class="kicker amber">${icon('sparkle')} British phrasebook</div>
+        <div class="kicker amber">${icon('sparkle')} ${LANG_LIST.length} phrasebooks</div>
         <h3 class="serif" style="font-size:21px;line-height:1.15;margin-bottom:7px">Jolly good, mate.</h3>
-        <p class="small muted">${PHRASE_LIST.length} idioms and slang phrases with meaning, register, examples and equivalents in all ${LANG_LIST.length} languages.</p>
+        <p class="small muted">${PHRASE_LIST.length} idioms and slang phrases in every course language, each with meaning, register, examples and equivalents in all ${LANG_LIST.length} languages.</p>
         <div class="row mt12">
           <button class="btn btn-soft btn-sm" data-action="go" data-route="phrasebook">Open phrasebook ${icon('arrow')}</button>
           <button class="btn btn-ghost btn-sm" data-action="start-phrase-quiz">Quick quiz</button>
