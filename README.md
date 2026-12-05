@@ -7,6 +7,9 @@ together — and includes a **32-phrase British idioms and slang phrasebook** wi
 meanings, register notes, examples, synonyms and natural equivalents in every
 course language.
 
+**Live demo:** <https://bhvikhnshrivastava.github.io/bhvikhn-language-studio/>  
+**Repository:** <https://github.com/bhvikhnshrivastava/bhvikhn-language-studio>
+
 ![The British phrasebook](docs/phrasebook.png)
 
 ## What is inside
@@ -165,10 +168,11 @@ backups are deliberately kept out of the repository. The checked-in
 
 ## GitHub Pages
 
+The live demo is <https://bhvikhnshrivastava.github.io/bhvikhn-language-studio/>.
 The repository root contains `index.html`, a small redirect to `language.html`,
-so the studio can be published as a static site. In the repository settings,
-choose **Pages → Build and deployment → Deploy from a branch**, select the
-default branch and the **/(root)** folder. No build action or server is needed.
+so the studio is published as a static site. Pages is configured to deploy from
+the `main` branch and the **/(root)** folder. No build action or server is
+needed.
 
 ## Accuracy and scope
 
