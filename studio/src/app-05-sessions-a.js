@@ -403,8 +403,8 @@ function startDialogueSession(id) {
   });
 }
 
-function startVocabPractice() { startVocabSession(sample(WORD_LIST, 10), { title: 'Ten words', label: 'Vocabulary practice' }); }
-function startReaderPractice() { startReaderSession(sample(SENT_LIST, 8).map(s => s.id), { title: 'Guided reading', label: 'Reading practice' }); }
+function startVocabPractice(count = 10) { startVocabSession(sample(WORD_LIST, count), { title: `${count} words`, label: 'Vocabulary practice' }); }
+function startReaderPractice(count = 8) { startReaderSession(sample(SENT_LIST, count).map(s => s.id), { title: 'Guided reading', label: 'Reading practice' }); }
 function startBuilderPractice(count = 5) { startBuilderSession(builderIds(sample(SENT_LIST, 12).map(s => s.id), count), { title: 'Sentence builder', label: 'Builder' }); }
 function startSentenceQuizPractice(count = 8) { startMcstartsWith(sentenceQuestionsFrom(sample(SENT_LIST, 20).map(s => s.id), count, 'meaning'), { kind: 'sentenceQuiz', title: 'Sentence meanings', label: 'Meaning check', saveResult: true }); }
 function startListeningPractice(count = 8) { startMcstartsWith(sentenceQuestionsFrom(sample(SENT_LIST, 20).map(s => s.id), count, 'listen'), { kind: 'listening', title: 'Listening practice', label: 'Listening', saveResult: true }); }
@@ -421,7 +421,7 @@ function startPhraseQuizPractice(count = 8, sourceId = UI.phraseSource) {
   const title = `${sourceId === 'english' ? 'British English' : source.name} phrasebook`;
   startMcstartsWith(phraseQuestions(count, sourceId), { kind: 'phraseQuiz', title, label: 'Phrase check', saveResult: true });
 }
-function startSpeakingPractice() { startSpeakingSession(sample(SENT_LIST, 6).map(s => s.id), { title: 'Guided read-aloud', label: 'Speaking' }); }
+function startSpeakingPractice(count = 6) { startSpeakingSession(sample(SENT_LIST, count).map(s => s.id), { title: 'Guided read-aloud', label: 'Speaking' }); }
 function startSpeakOne(id) { startSpeakingSession([id], { title: 'Say one line', label: 'Speaking' }); }
 function startReaderOne(id) { startReaderSession([id], { title: 'Reading card', label: 'Reading' }); }
 function startBuildOne(id) { startBuilderSession(builderIds([id], 1), { title: 'Build one line', label: 'Builder' }); }

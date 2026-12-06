@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Canadian French phrasebook
+   Quebec-centred equivalents for the 32 British concepts, plus one native
+   example and two synonyms per concept. The British phrasebook stays the
+   concept source; this module makes Canadian French a phrasebook of its own.
+   ========================================================================== */
+
+const E = (text, roman, note) => ({ text, roman, note });
+
+export const CANADIAN_FRENCH_PHRASE_EQUIVALENTS = {
+  "jolly-good": E("très bien", "treh BYAN", "Natural approval; in Quebec, “c’est correct” is also common."),
+  "brilliant": E("génial", "zhay-NYAL", "Very common praise."),
+  "smashing": E("formidable", "for-mee-DAH-bluh", "Strong praise; not old-fashioned."),
+  "cheers": E("merci", "mehr-SEE", "For thanks. For a toast, “santé” (sahn-TAY)."),
+  "ta": E("merci", "mehr-SEE", "Standard thanks; French has no exact one-syllable equivalent."),
+  "fair-enough": E("c’est correct", "say koh-REKT", "Quebec: that’s fine, fair enough."),
+  "chuffed": E("ben content", "ban kohn-TAHN", "Quebec colloquial: very pleased."),
+  "gutted": E("dévasté", "day-vahs-TAY", "Strong disappointment."),
+  "knackered": E("épuisé", "ay-PWEE-zay", "Standard; “mort” is stronger slang."),
+  "peckish": E("avoir un petit creux", "ah-VWAHR uhn pee-TEE KRUH", "Idiom: “to have a little hollow”, a bit peckish."),
+  "under-the-weather": E("pas dans mon assiette", "pah dahn mohn nah-SYET", "Idiom: “not in my plate”, off colour."),
+  "over-the-moon": E("aux anges", "oh ZAHNZH", "Idiom: “among the angels”."),
+  "full-of-beans": E("plein d’énergie", "plan day-nayr-ZHEE", "Full of energy and enthusiasm."),
+  "dodgy": E("louche", "loosh", "Shady or suspicious."),
+  "naff": E("quétaine", "kay-TEN", "Quebec: tacky or uncool."),
+  "cheeky": E("espiègle", "ehs-PYEGL", "Playfully mischievous; often affectionate."),
+  "on-the-ball": E("débrouillard", "day-broo-YAR", "Resourceful and capable."),
+  "sorted": E("c’est réglé", "say ray-GLAY", "“It’s sorted.”"),
+  "cuppa": E("un thé", "uhn tay", "A tea; casual."),
+  "quid": E("piastre", "pyastr", "Quebec slang for a dollar; the British pound is une livre."),
+  "loo": E("toilettes", "twah-LET", "Toilet; plural in French."),
+  "piece-of-cake": E("un jeu d’enfant", "uhn zhuh dahn-FAHN", "Idiom: “a child’s game”, very easy."),
+  "cost-a-bomb": E("coûter les yeux de la tête", "koo-TAY lay zyuh duh lah tet", "Idiom: “to cost the eyes of your head”."),
+  "bobs-your-uncle": E("et voilà", "ay vwah-LAH", "“And there you go.”"),
+  "not-my-cup-of-tea": E("pas mon genre", "pah mohn ZHANR", "Quebec: not my kind of thing."),
+  "throw-a-spanner-in-the-works": E("mettre des bâtons dans les roues", "meh-truh day bah-TOHN dahn lay ROO", "Idiom: “to put sticks in the wheels”."),
+  "take-the-mickey": E("se moquer de quelqu’un", "suh mwah-KAY duh kel-KAN", "Tease or make fun of someone."),
+  "fancy": E("avoir envie de", "ah-VWAHR ahn-VEE duh", "“To feel like” something."),
+  "chin-up": E("courage", "koo-RAHZH", "“Courage”; used to encourage."),
+  "raining-cats-and-dogs": E("il pleut à boire debout", "eel pluh ah bwar duh-BOO", "Quebec idiom: it is raining so hard you could drink standing up."),
+  "mate": E("mon chum / mon ami", "mohn shum / mohn ah-MEE", "Quebec: chum is a close friend or partner."),
+  "brolly": E("parapluie", "pah-rah-PLWEE", "Umbrella; neutral."),
+};
+
+export const CANADIAN_FRENCH_NATIVE = {
+  "jolly-good": {"example":"Le repas était très bien.","exampleEn":"The meal was very good.","synonyms":["excellent","délicieux"]},
+  "brilliant": {"example":"Ton idée est géniale.","exampleEn":"Your idea is brilliant.","synonyms":["excellente","formidable"]},
+  "smashing": {"example":"Son nouveau film est formidable.","exampleEn":"His new film is wonderful.","synonyms":["génial","excellent"]},
+  "cheers": {"example":"Merci pour l'aide !","exampleEn":"Thanks for the help!","synonyms":["merci beaucoup","je te remercie"],"register":"Neutral · thanks"},
+  "ta": {"example":"Voici ton café. Merci !","exampleEn":"Here is your coffee. Thanks!","synonyms":["merci beaucoup","je te remercie"],"register":"Informal · thanks"},
+  "fair-enough": {"example":"C’est correct, je comprends.","exampleEn":"Fair enough, I understand.","synonyms":["correct","d’accord"]},
+  "chuffed": {"example":"Je suis ben content de mon résultat.","exampleEn":"I am very pleased with my result.","synonyms":["content","heureux"]},
+  "gutted": {"example":"J'étais dévasté quand nous avons perdu.","exampleEn":"I was devastated when we lost.","synonyms":["désolé","très triste"]},
+  "knackered": {"example":"Je suis épuisé après le travail.","exampleEn":"I am exhausted after work.","synonyms":["crevé","fatigué"]},
+  "peckish": {"example":"J'ai un petit creux.","exampleEn":"I am a little hungry.","synonyms":["faim","envie de manger"],"register":"Neutral · descriptive","literal":"Idiom: “I have a little hollow”."},
+  "under-the-weather": {"example":"Je ne suis pas dans mon assiette aujourd'hui.","exampleEn":"I am not feeling quite right today.","synonyms":["un peu malade","pas en forme"],"register":"Polite · neutral","literal":"Idiom: “not in my plate”."},
+  "over-the-moon": {"example":"Elle est aux anges avec son nouveau travail.","exampleEn":"She is over the moon about her new job.","synonyms":["très heureuse","ravie"],"literal":"Idiom: “among the angels”."},
+  "full-of-beans": {"example":"Les enfants sont en pleine forme.","exampleEn":"The children are full of energy.","synonyms":["pleins d'énergie","dynamiques"]},
+  "dodgy": {"example":"Ce site a l'air louche.","exampleEn":"That website looks shady.","synonyms":["suspect","douteux"],"register":"Informal · evaluative"},
+  "naff": {"example":"Ce vieux design est quétaine.","exampleEn":"This old design is tacky.","synonyms":["quétaine","démodé"]},
+  "cheeky": {"example":"Cet enfant est espiègle.","exampleEn":"That child is mischievous.","synonyms":["malicieux","farceur"],"register":"Informal · affectionate"},
+  "on-the-ball": {"example":"Le personnel est très débrouillard.","exampleEn":"The staff are very resourceful and capable.","synonyms":["habile","attentif"]},
+  "sorted": {"example":"Les billets, c'est réglé.","exampleEn":"The tickets are sorted.","synonyms":["réglé","prêt"]},
+  "cuppa": {"example":"Prenons un thé.","exampleEn":"Let's have a tea.","synonyms":["thé","tasse de thé"],"register":"Neutral · everyday"},
+  "quid": {"example":"Ça a coûté vingt piastres.","exampleEn":"It cost twenty dollars.","synonyms":["piastre","dollar"]},
+  "loo": {"example":"Où sont les toilettes ?","exampleEn":"Where is the toilet?","synonyms":["WC","petit coin"],"register":"Neutral · polite"},
+  "piece-of-cake": {"example":"L'examen était un jeu d'enfant.","exampleEn":"The test was a child’s game.","synonyms":["très facile","simple"],"literal":"Idiom: “a child’s game” — something very easy."},
+  "cost-a-bomb": {"example":"Cet hôtel a coûté les yeux de la tête.","exampleEn":"That hotel cost the eyes of your head.","synonyms":["très cher","hors de prix"],"literal":"Idiom: “to cost the eyes of your head”."},
+  "bobs-your-uncle": {"example":"Mets-le au four — et voilà.","exampleEn":"Put it in the oven — and there you go.","synonyms":["terminé","c'est fait"]},
+  "not-my-cup-of-tea": {"example":"L’opéra, c’est pas mon genre.","exampleEn":"Opera is not my kind of thing.","synonyms":["pas mon truc","je n’aime pas"]},
+  "throw-a-spanner-in-the-works": {"example":"La pluie a mis des bâtons dans les roues.","exampleEn":"The rain put sticks in the wheels.","synonyms":["contrarier les plans","faire obstacle"],"literal":"Idiom: “to put sticks in the wheels”."},
+  "take-the-mickey": {"example":"Ils le chambrent toujours.","exampleEn":"They always tease him.","synonyms":["taquiner","se moquer de lui"],"register":"Colloquial · informal"},
+  "fancy": {"example":"J'ai envie d'un thé.","exampleEn":"I feel like a tea.","synonyms":["je veux","j'ai le désir de"],"register":"Neutral · common"},
+  "chin-up": {"example":"Courage, tout ira mieux.","exampleEn":"Courage; everything will be better.","synonyms":["tiens bon","garde espoir"],"register":"Encouraging · common"},
+  "raining-cats-and-dogs": {"example":"Il pleut à boire debout.","exampleEn":"It is raining very hard.","synonyms":["il pleut très fort","averse"]},
+  "mate": {"example":"Salut, mon chum, ça va ?","exampleEn":"Hey mate, how are you?","synonyms":["ami","copain"]},
+  "brolly": {"example":"Prends un parapluie, il va pleuvoir.","exampleEn":"Take an umbrella; it is going to rain.","synonyms":["parapluie","ombrelle"]},
+};

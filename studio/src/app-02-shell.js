@@ -10,16 +10,37 @@ function loadVoices() {
 }
 loadVoices();
 
+const voiceNorm = v => String(v.lang || '').toLowerCase().replace('_', '-');
 function voiceFor(langId) {
   if (!voiceCache.length) loadVoices();
   const l = LANG_MAP.get(langId) || activeLang();
   const wanted = String(l.tts || '').toLowerCase().replace('_', '-');
   const base = wanted.split('-')[0];
-  const norm = v => String(v.lang || '').toLowerCase().replace('_', '-');
-  return voiceCache.find(v => norm(v) === wanted)
-    || voiceCache.find(v => norm(v).startsWith(base + '-'))
-    || voiceCache.find(v => norm(v) === base)
+  return voiceCache.find(v => voiceNorm(v) === wanted)
+    || voiceCache.find(v => voiceNorm(v).startsWith(base + '-'))
+    || voiceCache.find(v => voiceNorm(v) === base)
     || null;
+}
+function speechVoiceFor(langId) {
+  if (!voiceCache.length) loadVoices();
+  const l = LANG_MAP.get(langId) || activeLang();
+  const wanted = String(l.tts || '').toLowerCase().replace('_', '-');
+  const exact = voiceCache.find(v => voiceNorm(v) === wanted);
+  if (exact) return { voice: exact, fallback: false };
+  // Canadian French can fall back to a French voice; the spelling is shared.
+  if (langId === 'canadian-french') {
+    const french = voiceCache.find(v => /^fr(-|$)/.test(voiceNorm(v)));
+    if (french) return { voice: french, fallback: true, fallbackLabel: 'French' };
+  }
+  // Sanskrit and Punjabi rarely ship as device voices. Hindi shares most of
+  // their sound inventory and is the closest widely installed fallback.
+  if (langId === 'sanskrit' || langId === 'punjabi') {
+    const hindi = voiceCache.find(v => /^hi(-|$)/.test(voiceNorm(v)));
+    if (hindi) return { voice: hindi, fallback: true, fallbackLabel: 'Hindi' };
+  }
+  const direct = voiceFor(langId);
+  if (direct) return { voice: direct, fallback: false };
+  return { voice: null, fallback: false };
 }
 function voicesFor(langId) {
   if (!voiceCache.length) loadVoices();
@@ -40,18 +61,21 @@ function speak(text, langId, opts = {}) {
     if (!opts.queue) window.speechSynthesis.cancel();
     const l = LANG_MAP.get(langId) || activeLang();
     const u = new SpeechSynthesisUtterance(String(text));
-    const v = voiceFor(langId);
+    const { voice: v, fallback, fallbackLabel } = speechVoiceFor(langId);
     if (v) u.voice = v;
-    u.lang = l.tts || 'en-US';
+    u.lang = v ? voiceNorm(v) : (l.tts || 'en-US');
     u.rate = clamp(Number(opts.rate || state.settings.rate || 0.9), 0.5, 1.4);
     u.pitch = opts.pitch == null ? 1 : opts.pitch;
     u.onerror = (event) => {
       if (event && event.error === 'not-allowed') toast('Tap the audio button again to allow sound.');
     };
     window.speechSynthesis.speak(u);
-    if (!v && lastMissingVoice !== langId) {
+    if (fallback && lastMissingVoice !== `fallback:${langId}`) {
+      lastMissingVoice = `fallback:${langId}`;
+      toast(`No ${l.name} device voice found - the ${fallbackLabel || 'closest'} voice is being used as a fallback.`, 5200);
+    } else if (!v && lastMissingVoice !== langId) {
       lastMissingVoice = langId;
-      toast(`No ${l.name} device voice found — the browser default was used.`, 4200);
+      toast(`No ${l.name} device voice found - the browser default was used.`, 4200);
     }
   } catch (err) {
     toast('Audio could not start on this device.');
@@ -62,12 +86,12 @@ function speakSequence(items, langId) {
   try {
     window.speechSynthesis.cancel();
     const l = LANG_MAP.get(langId) || activeLang();
-    const v = voiceFor(langId);
+    const { voice: v } = speechVoiceFor(langId);
     for (const text of items) {
       if (!text) continue;
       const u = new SpeechSynthesisUtterance(String(text));
       if (v) u.voice = v;
-      u.lang = l.tts || 'en-US';
+      u.lang = v ? voiceNorm(v) : (l.tts || 'en-US');
       u.rate = clamp(Number(state.settings.rate || 0.9), 0.5, 1.4);
       window.speechSynthesis.speak(u);
     }
@@ -81,10 +105,10 @@ function audioBtn(text, langId, cls = '', label = 'Play device audio') {
 }
 function voiceStatus(langId = state.lang) {
   if (!ttsAvailable()) return { ok: false, text: 'Speech synthesis unavailable' };
-  const v = voiceFor(langId);
-  return v
-    ? { ok: true, text: `Device voice · ${v.name}` }
-    : { ok: false, text: 'No dedicated device voice · default used' };
+  const { voice: v, fallback, fallbackLabel } = speechVoiceFor(langId);
+  if (fallback) return { ok: true, text: `${fallbackLabel || 'Fallback'} fallback voice · ${v.name}` };
+  if (v) return { ok: true, text: `Device voice · ${v.name}` };
+  return { ok: false, text: 'No dedicated device voice · default used' };
 }
 
 /* ---------- theme ---------- */

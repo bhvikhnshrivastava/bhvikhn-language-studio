@@ -16,8 +16,8 @@ const read = (...parts) => fs.readFileSync(path.join(root, ...parts), 'utf8');
 
 const courseText = read('data', 'course.json');
 const course = JSON.parse(courseText);
-if (!Array.isArray(course.languages) || course.languages.length !== 18) {
-  throw new Error(`Expected 18 languages, found ${course.languages && course.languages.length}`);
+if (!Array.isArray(course.languages) || course.languages.length !== 21) {
+  throw new Error(`Expected 21 languages, found ${course.languages && course.languages.length}`);
 }
 if (!Array.isArray(course.sentences) || course.sentences.length < 70) {
   throw new Error(`Expected at least 70 sentences, found ${course.sentences && course.sentences.length}`);

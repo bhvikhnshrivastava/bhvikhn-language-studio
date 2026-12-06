@@ -259,3 +259,183 @@ function startPictureQuiz(topicId = null) {
       : 'First-words picture quiz';
   startMcstartsWith(questions, { kind: 'pictureQuiz', title, label: 'Picture quiz', saveResult: true });
 }
+
+/* ==========================================================================
+   03e pages: Simple Start
+   One focus language, a ten-minute daily loop, and a starter week that uses
+   the real core lessons rather than invented content.
+   ========================================================================== */
+
+function simpleStarterDays() {
+  return [
+    { day: 1, lesson: 'u1l1', task: 'Open the script chart, read one row aloud, then finish the study card.' },
+    { day: 2, lesson: 'u1l2', task: 'Listen to the focus sounds and repeat each one before you answer.' },
+    { day: 3, lesson: 'u1l3', task: 'Test the sounds without looking back. A wrong answer is useful information.' },
+    { day: 4, lesson: 'u2l1', task: 'Meet the courtesy words. Say each one out loud before revealing its meaning.' },
+    { day: 5, lesson: 'u2l2', task: 'The food words. Picture the object, say the word, then check yourself.' },
+    { day: 6, lesson: 'u2l3', task: 'Read the first phrases with the audio. Read every line aloud once.' },
+    { day: 7, action: 'review', task: 'Clear the review queue, then try one phrase from the phrasebook. Stop at ten minutes.' },
+  ];
+}
+
+function pageSimpleStart(page) {
+  const l = activeLang();
+  const s = langStats(l.id);
+  const due = s.due;
+  const today = todayActions();
+  const goal = Math.max(1, Number(state.settings.goal) || 20);
+  const next = nextLesson(l.id);
+  const days = simpleStarterDays();
+  const starterLessons = days.filter(d => d.lesson).map(d => d.lesson);
+  const starterDone = starterLessons.filter(id => lessonDone(l.id, id)).length;
+  const nextStarter = days.find(d => d.lesson && !lessonDone(l.id, d.lesson)) || null;
+  const sanskrit = LANG_MAP.get('sanskrit');
+  const firstLine = SENT_MAP.get('s01');
+  const sanskritLine = sanskrit && firstLine ? firstLine.t.sanskrit : null;
+  const sanskritActive = l.id === 'sanskrit';
+  const sanskritNext = sanskrit ? nextLesson('sanskrit') : null;
+
+  const startButton = next
+    ? `<button class="btn btn-primary" data-action="start-lesson" data-lesson="${next.lesson.id}">${icon('play')} Continue ${esc(l.name)}</button>`
+    : `<button class="btn btn-primary" data-action="start-review">${icon('refresh')} Review what is due</button>`;
+
+  const steps = [
+    {
+      time: '2 min', title: 'Warm up the sounds',
+      text: 'Read one row of the script chart aloud, then check six focus sounds.',
+      action: 'start-sound', count: 6, cta: 'Sound check',
+      extra: `<button class="btn btn-ghost btn-sm" data-action="go" data-route="alphabet">Read the chart</button>`,
+    },
+    {
+      time: '3 min', title: 'Meet five words',
+      text: 'Look, listen, say it, then reveal the meaning. Only count what you recalled honestly.',
+      action: 'start-vocab', count: 5, cta: 'Five words',
+    },
+    {
+      time: '3 min', title: 'Read three sentences',
+      text: 'Hear each line, read it aloud, then check the English. Meaning before perfection.',
+      action: 'start-reader', count: 3, cta: 'Three lines',
+    },
+    {
+      time: '2 min', title: 'Say two lines',
+      text: 'Use the microphone if your browser has one. Otherwise read aloud and mark it honestly.',
+      action: 'start-speaking', count: 2, cta: 'Say two lines',
+    },
+  ];
+
+  page.innerHTML = `
+  ${pageHead({
+    kicker: `Simple Start · ${esc(l.name)}`,
+    title: 'Ten minutes a day. One language.',
+    sub: `You do not have to study all ${LANG_LIST.length} languages at once. Choose one, give it ten quiet minutes a day, and let the studio keep the records. Today’s loop is ready below.`,
+    actions: `${startButton}
+      <button class="btn btn-ghost" data-action="go" data-route="progress">${icon('target')} Progress</button>`,
+  })}
+
+  <div class="simple-rule">
+    <div class="simple-rule-num" aria-hidden="true">1</div>
+    <div class="simple-rule-copy">
+      <div class="kicker">The one-language rule</div>
+      <h2>Stay with one language for thirty days.</h2>
+      <p>You are learning <b>${esc(l.native)}</b> now. The studio keeps a separate record for every language, so waiting loses nothing. Switching every day is what makes ${LANG_LIST.length} languages feel impossible.</p>
+    </div>
+    <div class="simple-focus">
+      <span class="glyph-tile" aria-hidden="true">${esc(l.glyph)}</span>
+      <div class="simple-focus-copy"><b>${esc(l.name)}</b><span>${esc(l.writing)} · ${esc(l.region)}</span></div>
+      <button class="btn btn-secondary btn-sm" data-action="go" data-route="languages">See all ${LANG_LIST.length}</button>
+    </div>
+  </div>
+
+  <div class="section-head">
+    <div>
+      <div class="kicker teal">Today’s ten minutes</div>
+      <h2 class="section-title">Four small steps, in this order.</h2>
+    </div>
+    <span class="pill ${today >= goal ? 'teal' : 'line'}">${today} / ${goal} answers today</span>
+  </div>
+  <div class="simple-loop">
+    ${steps.map((step, i) => `<article class="simple-step">
+      <div class="simple-step-top"><span class="simple-step-n">${i + 1}</span><span class="pill line">${step.time}</span></div>
+      <h3>${step.title}</h3>
+      <p>${step.text}</p>
+      <div class="simple-step-actions">
+        <button class="btn btn-primary btn-sm" data-action="${step.action}" data-count="${step.count}">${icon('play')} ${step.cta}</button>
+        ${step.extra || ''}
+      </div>
+    </article>`).join('')}
+  </div>
+  <div class="simple-stop">${icon('clock')}<span>When the four steps are done, stop. Closing the app is part of the method.</span></div>
+
+  <div class="simple-lower">
+    <section class="simple-week-card">
+      <div class="spread mb12">
+        <div>
+          <div class="kicker amber">Your first week</div>
+          <h2 class="section-title">A menu, not a deadline.</h2>
+        </div>
+        <span class="pill ${starterDone === starterLessons.length ? 'teal' : 'line'}">${starterDone} / ${starterLessons.length} starter lessons</span>
+      </div>
+      <div class="simple-week">
+        ${days.map(d => {
+          const done = d.lesson ? lessonDone(l.id, d.lesson) : false;
+          const isNext = Boolean(nextStarter && d.lesson === nextStarter.lesson);
+          const title = d.lesson ? ((LESSON_MAP.get(d.lesson) || {}).lesson || {}).title || 'Starter lesson' : 'Review and one phrase';
+          return `<div class="simple-day ${done ? 'done' : ''} ${isNext ? 'next' : ''}">
+            <span class="simple-day-n" aria-hidden="true">${done ? icon('check') : d.day}</span>
+            <div class="simple-day-copy">
+              <div class="simple-day-head"><b>${esc(title)}</b>${isNext ? '<span class="pill violet">Up next</span>' : done ? '<span class="pill teal">Done</span>' : ''}</div>
+              <p>${esc(d.task)}</p>
+            </div>
+            ${d.lesson
+              ? `<button class="btn btn-soft btn-sm" data-action="start-lesson" data-lesson="${d.lesson}">${done ? 'Repeat' : 'Start'} ${icon('arrow')}</button>`
+              : `<button class="btn btn-soft btn-sm" data-action="start-review">Review ${icon('arrow')}</button>`}
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="progress-note">The starter week follows the real core path: ${esc(l.name)} uses the same forty-one lessons as every course.</div>
+    </section>
+
+    <div class="stack">
+      <section class="simple-side-card simple-sanskrit">
+        <div class="spread">
+          <span class="glyph-tile lg" aria-hidden="true">${sanskrit ? esc(sanskrit.glyph) : 'सं'}</span>
+          <span class="pill ${sanskritActive ? 'teal' : 'line'}">${sanskritActive ? 'Your focus' : 'Course 19'}</span>
+        </div>
+        <h3>${sanskritActive ? 'Sanskrit is your focus.' : 'Sanskrit is ready when you are.'}</h3>
+        <p>${sanskritActive
+          ? 'Devanagari, IAST romanisation, simple modern sentences, a native phrasebook and a first dictionary. Keep the same ten-minute loop.'
+          : 'The nineteenth course is complete: 91 sentences, 62 core words, eight dialogues, a native phrasebook and 160 picture words. Devanagari with IAST romanisation and simple modern Sanskrit.'}</p>
+        ${sanskritLine ? `<div class="simple-phrase">
+          <div class="target" dir="ltr">${esc(sanskritLine[0])}</div>
+          <div class="roman">${esc(sanskritLine[1])}</div>
+          <div class="row"><span class="tiny muted">Hello, how are you?</span>${audioBtn(sanskritLine[0], 'sanskrit')}</div>
+        </div>` : ''}
+        <div class="row mt12">
+          ${sanskritActive
+            ? (sanskritNext
+              ? `<button class="btn btn-primary btn-sm" data-action="start-lesson" data-lesson="${sanskritNext.lesson.id}">Continue Sanskrit ${icon('arrow')}</button>`
+              : `<button class="btn btn-primary btn-sm" data-action="start-review">Review Sanskrit ${icon('arrow')}</button>`)
+            : `<button class="btn btn-primary btn-sm" data-action="set-lang" data-lang="sanskrit" data-route="start">${icon('sparkle')} Make it my focus</button>`}
+          <button class="btn btn-ghost btn-sm" data-action="${sanskritActive ? 'go' : 'set-lang'}" ${sanskritActive ? 'data-route="dashboard"' : 'data-lang="sanskrit" data-route="dashboard"'}>Open Sanskrit</button>
+        </div>
+      </section>
+
+      <section class="simple-side-card">
+        <div class="kicker teal">Three habits</div>
+        <h3>Keep it small and honest.</h3>
+        <ol class="simple-rules">
+          <li><b>Same time.</b> Attach ten minutes to something you already do every day.</li>
+          <li><b>Out loud.</b> Silent reading feels easy and teaches much less.</li>
+          <li><b>Stop at ten.</b> A finished short session beats an abandoned long one.</li>
+        </ol>
+        <div class="divider"></div>
+        <div class="simple-mini-stats">
+          <span><b>${streakDays()}</b> day streak</span>
+          <span><b>${s.lessonsDone}</b> lessons</span>
+          <span><b>${due}</b> due</span>
+        </div>
+        <button class="btn btn-secondary btn-sm mt12" data-action="go" data-route="progress">See the honest record ${icon('arrow')}</button>
+      </section>
+    </div>
+  </div>`;
+}

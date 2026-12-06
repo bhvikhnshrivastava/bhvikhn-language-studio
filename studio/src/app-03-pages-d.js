@@ -117,10 +117,11 @@ function pageProgress(page) {
 
 function voiceCheckRows() {
   return LANG_LIST.map(l => {
-    const v = voiceFor(l.id);
+    const { voice: v, fallback, fallbackLabel } = speechVoiceFor(l.id);
+    const label = v ? `${fallback ? `${fallbackLabel || 'Fallback'} fallback - ` : ''}${v.name}` : 'No dedicated voice';
     return `<tr>
       <td><b>${esc(l.name)}</b><br><span class="tiny muted">${esc(l.tts)}</span></td>
-      <td style="text-align:right"><span class="${v ? 'ok' : 'off'}">${v ? esc(v.name) : 'No dedicated voice'}</span></td>
+      <td style="text-align:right"><span class="${v ? 'ok' : 'off'}">${esc(label)}</span></td>
       <td style="width:38px;text-align:right">${audioBtn(WORD_MAP.get('w01').t[l.id][0], l.id)}</td>
     </tr>`;
   }).join('');

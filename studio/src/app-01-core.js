@@ -52,6 +52,7 @@ const STORE_KEY = 'bhvikhn.language.studio.v3';
 const DAY_MS = 86400000;
 
 const ROUTES = {
+  start: { label: 'Simple Start', icon: 'sparkle', group: 'Learn' },
   dashboard: { label: 'Dashboard', icon: 'dashboard', group: 'Learn' },
   languages: { label: 'My Languages', icon: 'globe', group: 'Library' },
   path: { label: 'Learning Path', icon: 'path', group: 'Learn' },
@@ -72,7 +73,7 @@ const ROUTES = {
 };
 
 const NAV_GROUPS = [
-  ['Learn', ['dashboard', 'path', 'alphabet', 'vocabulary', 'wordbank', 'picturebook', 'sentences', 'phrasebook', 'grammar']],
+  ['Learn', ['start', 'dashboard', 'path', 'alphabet', 'vocabulary', 'wordbank', 'picturebook', 'sentences', 'phrasebook', 'grammar']],
   ['Practise', ['conversations', 'listening', 'speaking', 'quizzes', 'revision']],
   ['Library', ['languages', 'progress']],
   ['Studio', ['settings']],
@@ -178,7 +179,7 @@ const phraseUsageForRegister = (register) => {
 // A native phrasebook reuses the British concept (meaning, category, related
 // links) but promotes that language's natural equivalent to the headword and
 // gives it its own example and synonyms. The equivalents row is shared, so the
-// app never duplicates the 18-language matrix.
+// app never duplicates the full language matrix.
 const phraseView = (p, sourceId = UI.phraseSource) => {
   if (!p) return null;
   const src = LANG_MAP.get(sourceId) || LANG_MAP.get('english') || LANG_LIST[0];

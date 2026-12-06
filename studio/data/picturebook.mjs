@@ -10,10 +10,26 @@ import { FOOD_AND_BODY_WORDS } from './picturebook-words-food-body.mjs';
 import { PEOPLE_AND_CONCEPT_WORDS } from './picturebook-words-people.mjs';
 import { WORLD_WORDS } from './picturebook-words-world.mjs';
 import { DAILY_WORDS } from './picturebook-words-daily.mjs';
+import {
+  SANSKRIT_PICTURE_WORDS,
+  SANSKRIT_PICTURE_DOMAIN_LABELS,
+  SANSKRIT_PICTURE_TOPIC_LABELS,
+} from './picturebook-sanskrit.mjs';
+import {
+  PUNJABI_PICTURE_WORDS,
+  PUNJABI_PICTURE_DOMAIN_LABELS,
+  PUNJABI_PICTURE_TOPIC_LABELS,
+} from './picturebook-punjabi.mjs';
+import {
+  CANADIAN_FRENCH_PICTURE_WORDS,
+  CANADIAN_FRENCH_PICTURE_DOMAIN_LABELS,
+  CANADIAN_FRENCH_PICTURE_TOPIC_LABELS,
+} from './picturebook-canadian-french.mjs';
 
 export const PICTURE_LANGS = [
   'english', 'english-us', 'hindi', 'marathi', 'bengali', 'telugu', 'odia', 'arabic',
   'chinese', 'portuguese', 'spanish', 'french', 'german', 'russian', 'japanese', 'korean', 'italian', 'gujarati',
+  'sanskrit', 'punjabi', 'canadian-french',
 ];
 
 const WORD_MODULES = {
@@ -36,6 +52,33 @@ for (const [moduleName, map] of Object.entries(WORD_MODULES)) {
 
 const DOMAIN_BY_ID = new Map(PICTURE_DOMAINS.map(d => [d.id, d]));
 const TOPIC_BY_ID = new Map(PICTURE_TOPICS.map(t => [t.id, t]));
+
+// The new courses keep their translations in separate modules: one entry per
+// word and one label per domain/topic, merged here before the cards are built.
+const NEW_PICTUREBOOKS = [
+  { id: 'sanskrit', name: 'Sanskrit', words: SANSKRIT_PICTURE_WORDS, domains: SANSKRIT_PICTURE_DOMAIN_LABELS, topics: SANSKRIT_PICTURE_TOPIC_LABELS },
+  { id: 'punjabi', name: 'Punjabi', words: PUNJABI_PICTURE_WORDS, domains: PUNJABI_PICTURE_DOMAIN_LABELS, topics: PUNJABI_PICTURE_TOPIC_LABELS },
+  { id: 'canadian-french', name: 'Canadian French', words: CANADIAN_FRENCH_PICTURE_WORDS, domains: CANADIAN_FRENCH_PICTURE_DOMAIN_LABELS, topics: CANADIAN_FRENCH_PICTURE_TOPIC_LABELS },
+];
+for (const pack of NEW_PICTUREBOOKS) {
+  for (const domain of PICTURE_DOMAINS) {
+    const label = pack.domains[domain.id];
+    if (!label) throw new Error(`${pack.name} picture dictionary is missing the ${domain.id} domain label.`);
+    domain.labels[pack.id] = label;
+  }
+  for (const topic of PICTURE_TOPICS) {
+    const label = pack.topics[topic.id];
+    if (!label) throw new Error(`${pack.name} picture dictionary is missing the ${topic.id} topic label.`);
+    topic.labels[pack.id] = label;
+  }
+  for (const [id, entry] of Object.entries(WORDS_BY_KEY)) {
+    const translation = pack.words[id];
+    if (!Array.isArray(translation) || !translation[0]) {
+      throw new Error(`${pack.name} picture dictionary is missing "${id}".`);
+    }
+    entry.t[pack.id] = translation;
+  }
+}
 
 /* A topic keeps one primary domain for its cards, but the curriculum
    taxonomy is deliberately multi-domain: a classroom topic also teaches

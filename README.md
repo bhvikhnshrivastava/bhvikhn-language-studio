@@ -1,12 +1,14 @@
 # BHVIKHN Language Studio
 
-An English-first, offline language studio for **18 languages**, packaged as one
+An English-first, offline language studio for **21 languages**, packaged as one
 self-contained HTML file. It brings scripts, vocabulary, sentences, grammar,
 conversations, listening, speaking, quizzes, revision and honest progress
-together — and includes **18 phrasebooks** built on a 32-phrase British idioms
+together — and includes **21 phrasebooks** built on a 32-phrase British idioms
 and slang collection, each with meanings, register notes, examples, synonyms and
 natural equivalents in every course language, plus a **160-word children's
-picture dictionary** localised in all 18 languages.
+picture dictionary** localised in all 21 languages. A **Simple Start** page turns
+the same material into a ten-minute daily loop for anyone who does not know where
+to begin.
 
 **Live demo:** <https://bhvikhnshrivastava.github.io/bhvikhn-language-studio/>  
 **Repository:** <https://github.com/bhvikhnshrivastava/bhvikhn-language-studio>
@@ -18,12 +20,13 @@ picture dictionary** localised in all 18 languages.
 
 | Area | Content |
 | --- | --- |
-| Languages | 18 courses, including English (UK), American English and 16 further languages |
+| Languages | 21 courses, including English (UK), American English, Canadian French and 18 further languages |
+| Simple Start | A ten-minute daily loop: 6 sounds, 5 words, 3 lines and 2 spoken lines |
 | Learning path | 4 stages, 12 units, 41 lessons |
 | Core language data | 91 sentences, 62 core words, 8 conversations |
 | English word bank | 698 A1 entries, organised by topic and source |
-| Phrasebooks | 18 phrasebooks, one per language: 32 shared phrases, 6 categories, 96 British examples, 576 equivalents |
-| Picture dictionary | 16 learning domains, 20 child topics, 160 words, 2,880 localised entries |
+| Phrasebooks | 21 phrasebooks, one per language: 32 shared phrases, 6 categories, 96 British examples, 672 equivalents |
+| Picture dictionary | 16 learning domains, 20 child topics, 160 words, 3,360 localised entries |
 | Practice | Vocabulary, word bank, sentence reading, picture dictionary quizzes, grammar, conversations, listening, speaking, quizzes, revision |
 | Progress | Local, answer-based records with spaced review; no invented fluency score |
 | Interface | Responsive light/dark/system themes, large-text option, keyboard search |
@@ -57,9 +60,35 @@ progress page.
 | Korean | 한국어 | LTR | South & North Korea |
 | Italian | Italiano | LTR | Italy & Switzerland |
 | Gujarati | ગુજરાતી | LTR | Gujarat, India |
+| Sanskrit | संस्कृतम् | LTR | India (simple modern Sanskrit) |
+| Punjabi | ਪੰਜਾਬੀ | LTR | Punjab, India & Pakistan |
+| Canadian French | Français canadien | LTR | Canada (Quebec-centred) |
 
 Arabic is rendered right-to-left. The other target scripts are left-to-right.
 Romanisation can be shown or hidden in Settings.
+
+If a device has no Sanskrit or Punjabi voice, the studio uses the Hindi voice as
+the closest fallback. Canadian French asks for `fr-CA` and falls back to a French
+voice when no Canadian voice is installed. The interface says when a fallback is
+in use.
+
+## Simple Start
+
+Simple Start is the answer to “which language should I study first?” Its rule is
+to **stay with one language for thirty days**. The page then gives a ten-minute
+loop built from real course material, not a separate beginner syllabus:
+
+1. **Six sounds** — a short focus-sound check drawn from the active script.
+2. **Five words** — look, listen, say, then reveal the meaning.
+3. **Three sentences** — hear each line, read it aloud, check the English.
+4. **Two spoken lines** — use the microphone where available, or read aloud and
+   mark it honestly.
+
+After the four steps the page says to stop. A seven-day starter menu links to the
+real 41-lesson path, with review on the seventh day. Every course, including
+Sanskrit, Punjabi and Canadian French, uses the same loop and the same core
+lessons. Progress stays separate per language, so changing focus later loses
+nothing.
 
 ## The British phrasebook
 
@@ -75,7 +104,7 @@ Each of the 32 phrases includes:
 - a **usage** note explaining tone, setting and when to avoid it;
 - three worked **examples** with context;
 - **synonyms** and links to related phrases;
-- a **natural equivalent in all 18 course languages**, each with target text,
+- a **natural equivalent in all 21 course languages**, each with target text,
   romanisation and a short note.
 
 The page supports free-text search, category filters, a comparison-language
@@ -92,7 +121,7 @@ note says so.
 
 The British collection is the concept source, but the phrasebook is not
 English-only. The language selector switches the whole page to a phrasebook in
-any of the 18 course languages. Each of the 17 non-British phrasebooks keeps the
+any of the 21 course languages. Each of the 20 non-British phrasebooks keeps the
 same 32 concepts and adds, for every phrase:
 
 - the **natural phrase in that language**, with romanisation where the script
@@ -102,8 +131,8 @@ same 32 concepts and adds, for every phrase:
 - two **native synonyms**;
 - a **register override** where the British label would mislead.
 
-That is 544 native phrase entries (17 languages × 32 phrases) on top of the
-British source. Switching the comparison language still shows all 18
+That is 640 native phrase entries (20 languages × 32 phrases) on top of the
+British source. Switching the comparison language still shows all 21
 equivalents side by side, and the phrase quiz follows the selected phrasebook.
 
 ## Children's picture dictionary
@@ -120,13 +149,13 @@ A separate first-words area introduces younger learners to **160 words** across
   digital literacy, and environmental awareness.
 
 Every word has an **emoji picture cue** and a localised headword, romanisation
-and audio in **all 18 languages** — 2,880 localised entries in total. Topics link
+and audio in **all 21 languages** — 3,360 localised entries in total. Topics link
 to more than one curriculum domain, so all 16 domain filters return words without
 duplicating content.
 
 The page supports domain and topic filters, free-text search across every
 language, a random word, spoken audio and a word overlay that compares the same
-word in all 18 languages. Each topic can be practised with an eight-question
+word in all 21 languages. Each topic can be practised with an eight-question
 quiz; a mixed picture quiz draws from the whole dictionary. Picture results and
 recently opened words also appear in the global search.
 
@@ -144,7 +173,9 @@ No installation, build step, server or network connection is needed. The app
 stores progress in the browser's `localStorage`; clearing site data resets it.
 Speech uses the browser's built-in `speechSynthesis` voices. Voice availability
 and quality vary by operating system and browser, and some smaller languages may
-have no installed voice.
+have no installed voice. Sanskrit and Punjabi fall back to a Hindi voice;
+Canadian French falls back to a French voice. The app labels these fallbacks in
+the voice status and in the settings voice check.
 
 On first run the studio asks for a language and a daily goal. After that, the
 dashboard is home. Clicking the **Language Studio** logo always returns to the
@@ -165,7 +196,7 @@ The build validates the data and writes both:
 
 It fails loudly if the language, sentence, word-bank, phrasebook or picture
 dictionary counts regress, if IDs are duplicated, if a phrase links to a missing
-phrase, if any phrase is missing one of the 18 equivalents, if a picture word is
+phrase, if any phrase is missing one of the 21 equivalents, if a picture word is
 missing a translation, or if a curriculum domain has no topic.
 
 To regenerate the course data first:
@@ -239,6 +270,13 @@ needed.
   Everyday regional words vary, so a household may use a different word from the
   one shown; the localised entry is a sound starting point, not the only correct
   term.
+- Sanskrit is taught as simple modern Sanskrit with spaces between words and
+  polite भवान् forms; classical sandhi and the dual number are introduced later.
+  Punjabi uses standard Majhi Punjabi and polite ਤੁਸੀਂ forms, and its three tones
+  are explained rather than reduced to spelling. Canadian French is centred on
+  Quebec usage and is a separate course from French, not a relabelled copy.
+  Regional accents and vocabulary still vary beyond what any single course can
+  show.
 - Emoji are visual cues, not technical illustrations. Picture quizzes test word
   recognition, not pronunciation or spelling.
 - Speech is device text-to-speech, not recorded audio, and the studio does not

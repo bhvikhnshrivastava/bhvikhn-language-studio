@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Punjabi phrasebook
+   Natural Punjabi equivalents for the 32 British concepts, plus one native
+   example and two synonyms per concept. The British phrasebook stays the
+   concept source; this module makes Punjabi a phrasebook in its own right.
+   ========================================================================== */
+
+const E = (text, roman, note) => ({ text, roman, note });
+
+export const PUNJABI_PHRASE_EQUIVALENTS = {
+  'jolly-good': E('ਬਹੁਤ ਵਧੀਆ', 'bahut vadhīā', 'Warm, everyday approval.'),
+  brilliant: E('ਸ਼ਾਨਦਾਰ', 'śāndār', 'Strong praise for something excellent.'),
+  smashing: E('ਕਮਾਲ ਦਾ', 'kamāl dā', 'Wonderful or marvellous; strong praise.'),
+  cheers: E('ਧੰਨਵਾਦ / ਸ਼ੁਭਕਾਮਨਾਵਾਂ', 'dhannvād / śubhkāmnāvāṁ', 'Thanks in everyday use; ਸ਼ੁਭਕਾਮਨਾਵਾਂ works as a toast or good wish.'),
+  ta: E('ਧੰਨਵਾਦ', 'dhannvād', 'The ordinary word for thanks; tone makes it casual.'),
+  'fair-enough': E('ਠੀਕ ਹੈ', 'ṭhīk hai', 'That is reasonable; I accept it.'),
+  chuffed: E('ਬਹੁਤ ਖੁਸ਼', 'bahut khuś', 'Very pleased.'),
+  gutted: E('ਬਹੁਤ ਦੁਖੀ', 'bahut dukhī', 'Very disappointed or sad.'),
+  knackered: E('ਬਹੁਤ ਥੱਕਿਆ', 'bahut thakkiā', 'Extremely tired. Use ਥੱਕੀ for a woman.'),
+  peckish: E('ਥੋੜ੍ਹੀ ਭੁੱਖ', 'thoṛhī bhukkh', 'A little hungry.'),
+  'under-the-weather': E('ਤਬੀਅਤ ਠੀਕ ਨਹੀਂ', 'tabīat ṭhīk nahīṁ', 'Slightly unwell; not your usual self.'),
+  'over-the-moon': E('ਖੁਸ਼ੀ ਨਾਲ ਭਰਪੂਰ', 'khuśī nāl bharpūr', 'Extremely happy and excited.'),
+  'full-of-beans': E('ਊਰਜਾ ਨਾਲ ਭਰਿਆ', 'ūrjā nāl bhriā', 'Lively and energetic. Use ਭਰੀ for a woman.'),
+  dodgy: E('ਸ਼ੱਕੀ', 'śakkī', 'Suspicious or unreliable.'),
+  naff: E('ਘਟੀਆ', 'ghaṭīā', 'Unfashionable or in poor taste.'),
+  cheeky: E('ਸ਼ਰਾਰਤੀ', 'śarārtī', 'Playfully bold or mischievous; the tone decides whether it is affectionate.'),
+  'on-the-ball': E('ਚੁਸਤ', 'chust', 'Alert and competent.'),
+  sorted: E('ਸਭ ਕੁਝ ਤੈਅ', 'sabh kujh tai', 'Arranged, organised or solved.'),
+  cuppa: E('ਇੱਕ ਕੱਪ ਚਾਹ', 'ikk kapp chāh', 'A cup of tea.'),
+  quid: E('ਪੌਂਡ', 'pauṇḍ', 'A pound sterling; ਬ੍ਰਿਟਿਸ਼ ਪੌਂਡ makes the currency explicit.'),
+  loo: E('ਪਖਾਨਾ', 'pakhānā', 'Toilet; neutral and polite.'),
+  'piece-of-cake': E('ਬਹੁਤ ਆਸਾਨ', 'bahut āsān', 'Very easy.'),
+  'cost-a-bomb': E('ਬਹੁਤ ਮਹਿੰਗਾ', 'bahut mahingā', 'A very high price.'),
+  'bobs-your-uncle': E('ਬੱਸ ਕੰਮ ਹੋ ਗਿਆ', 'bass kamm ho giā', 'And the job is done; there you have it.'),
+  'not-my-cup-of-tea': E('ਮੇਰੀ ਪਸੰਦ ਨਹੀਂ', 'merī pasand nahīṁ', 'It is not to my taste.'),
+  'throw-a-spanner-in-the-works': E('ਕੰਮ ਵਿੱਚ ਰੁਕਾਵਟ ਪਾਉਣਾ', 'kamm vich rukāvaṭ pāuṇā', 'To cause an obstacle in a plan.'),
+  'take-the-mickey': E('ਮਜ਼ਾਕ ਉਡਾਉਣਾ', 'mazāk uḍāuṇā', 'To tease or make fun of someone.'),
+  fancy: E('ਚਾਹੁਣਾ / ਮਨ ਕਰਨਾ', 'chāhuṇā / man karnā', 'To want something or feel like doing it.'),
+  'chin-up': E('ਹੌਸਲਾ ਰੱਖੋ', 'hauslā rakkho', 'Keep courage; stay positive.'),
+  'raining-cats-and-dogs': E('ਮੂਸਲਾਧਾਰ ਮੀਂਹ ਪੈ ਰਿਹਾ ਹੈ', 'mūslādhār mīṁh pai rihā hai', 'It is raining very heavily.'),
+  mate: E('ਦੋਸਤ / ਯਾਰ', 'dost / yār', 'Friend; ਯਾਰ is the casual, friendly address.'),
+  brolly: E('ਛਤਰੀ', 'chatrī', 'An umbrella.'),
+};
+
+export const PUNJABI_NATIVE = {
+  'jolly-good': { example: 'ਖਾਣਾ ਬਹੁਤ ਵਧੀਆ ਸੀ।', exampleEn: 'The food was very good.', synonyms: ['ਵਧੀਆ', 'ਸ਼ਾਨਦਾਰ'] },
+  brilliant: { example: 'ਤੁਹਾਡਾ ਵਿਚਾਰ ਸ਼ਾਨਦਾਰ ਹੈ।', exampleEn: 'Your idea is excellent.', synonyms: ['ਵਧੀਆ', 'ਕਮਾਲ ਦਾ'] },
+  smashing: { example: 'ਉਸਦੀ ਨਵੀਂ ਫ਼ਿਲਮ ਕਮਾਲ ਦੀ ਹੈ।', exampleEn: 'His new film is wonderful.', synonyms: ['ਸ਼ਾਨਦਾਰ', 'ਵਧੀਆ'] },
+  cheers: { example: 'ਮਦਦ ਲਈ ਧੰਨਵਾਦ!', exampleEn: 'Thanks for the help!', synonyms: ['ਧੰਨਵਾਦ', 'ਬਹੁਤ ਧੰਨਵਾਦ'], register: 'Neutral · thanks' },
+  ta: { example: 'ਇਹ ਤੁਹਾਡੀ ਕੌਫੀ। ਧੰਨਵਾਦ!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['ਧੰਨਵਾਦ', 'ਸ਼ੁਕਰੀਆ'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'ਠੀਕ ਹੈ, ਮੈਂ ਸਮਝਦਾ ਹਾਂ।', exampleEn: 'Fair enough, I understand.', synonyms: ['ਠੀਕ ਹੈ', 'ਚੰਗਾ'] },
+  chuffed: { example: 'ਮੈਂ ਆਪਣੇ ਨਤੀਜੇ ਤੋਂ ਬਹੁਤ ਖੁਸ਼ ਹਾਂ।', exampleEn: 'I am very pleased with my result.', synonyms: ['ਖੁਸ਼', 'ਪ੍ਰਸੰਨ'] },
+  gutted: { example: 'ਮੈਚ ਹਾਰ ਕੇ ਮੈਂ ਬਹੁਤ ਦੁਖੀ ਹਾਂ।', exampleEn: 'I am very sad after losing the match.', synonyms: ['ਦੁਖੀ', 'ਨਿਰਾਸ਼'] },
+  knackered: { example: 'ਅੱਜ ਕੰਮ ਤੋਂ ਬਾਅਦ ਮੈਂ ਬਹੁਤ ਥੱਕਿਆ ਹਾਂ।', exampleEn: 'I am very tired after work today.', synonyms: ['ਥੱਕਿਆ', 'ਕਲਾਮ'], register: 'Informal · tired' },
+  peckish: { example: 'ਮੈਨੂੰ ਥੋੜ੍ਹੀ ਭੁੱਖ ਲੱਗੀ ਹੈ।', exampleEn: 'I am a little hungry.', synonyms: ['ਭੁੱਖਾ', 'ਥੋੜ੍ਹੀ ਭੁੱਖ'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: 'ਅੱਜ ਮੇਰੀ ਤਬੀਅਤ ਠੀਕ ਨਹੀਂ।', exampleEn: 'I am not well today.', synonyms: ['ਬਿਮਾਰ', 'ਅਸੁਵਿਧਾ'], register: 'Polite · neutral' },
+  'over-the-moon': { example: 'ਨਵੀਂ ਨੌਕਰੀ ਮਿਲਣ ’ਤੇ ਮੈਂ ਖੁਸ਼ੀ ਨਾਲ ਭਰਪੂਰ ਹਾਂ।', exampleEn: 'I am delighted to have got the new job.', synonyms: ['ਬਹੁਤ ਖੁਸ਼', 'ਪ੍ਰਸੰਨ'] },
+  'full-of-beans': { example: 'ਬੱਚੇ ਸਵੇਰ ਤੋਂ ਊਰਜਾ ਨਾਲ ਭਰੇ ਹੋਏ ਹਨ।', exampleEn: 'The children have been full of energy since morning.', synonyms: ['ਊਰਜਾਵਾਨ', 'ਚੁਸਤ'] },
+  dodgy: { example: 'ਉਹ ਦੁਕਾਨ ਥੋੜ੍ਹੀ ਸ਼ੱਕੀ ਲੱਗੀ।', exampleEn: 'That shop seemed a little suspicious.', synonyms: ['ਸ਼ੱਕੀ', 'ਭਰੋਸੇਯੋਗ ਨਹੀਂ'], register: 'Neutral · descriptive' },
+  naff: { example: 'ਇਹ ਪੁਰਾਣਾ ਡਿਜ਼ਾਈਨ ਘਟੀਆ ਲੱਗਦਾ ਹੈ।', exampleEn: 'This old design looks unattractive.', synonyms: ['ਘਟੀਆ', 'ਬੇਸੁਆਦ'] },
+  cheeky: { example: 'ਉਹ ਬੱਚਾ ਬਹੁਤ ਸ਼ਰਾਰਤੀ ਹੈ।', exampleEn: 'That child is very mischievous.', synonyms: ['ਸ਼ਰਾਰਤੀ', 'ਚੰਚਲ'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'ਕਰਮਚਾਰੀ ਬਹੁਤ ਚੁਸਤ ਹਨ।', exampleEn: 'The staff are very alert.', synonyms: ['ਚੁਸਤ', 'ਸੁਚੇਤ'] },
+  sorted: { example: 'ਟਿਕਟਾਂ ਦਾ ਪ੍ਰਬੰਧ ਸਭ ਤੈਅ ਹੈ।', exampleEn: 'The tickets are all arranged.', synonyms: ['ਤੈਅ', 'ਪੂਰਾ'] },
+  cuppa: { example: 'ਆਓ, ਇੱਕ ਕੱਪ ਚਾਹ ਪੀਈਏ।', exampleEn: 'Come, let us have a cup of tea.', synonyms: ['ਚਾਹ', 'ਕੱਪ ਚਾਹ'], register: 'Neutral · everyday' },
+  quid: { example: 'ਇਸਦੀ ਕੀਮਤ ਵੀਹ ਪੌਂਡ ਸੀ।', exampleEn: 'It cost twenty pounds.', synonyms: ['ਪੌਂਡ', 'ਬ੍ਰਿਟਿਸ਼ ਪੈਸਾ'], register: 'Money · common' },
+  loo: { example: 'ਪਖਾਨਾ ਕਿੱਥੇ ਹੈ?', exampleEn: 'Where is the toilet?', synonyms: ['ਪਖਾਨਾ', 'ਟਾਇਲਟ'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'ਇਮਤਿਹਾਨ ਬਹੁਤ ਆਸਾਨ ਸੀ।', exampleEn: 'The exam was very easy.', synonyms: ['ਆਸਾਨ', 'ਸੌਖਾ'], literal: '“Very easy” — no cake is involved.' },
+  'cost-a-bomb': { example: 'ਉਹ ਹੋਟਲ ਬਹੁਤ ਮਹਿੰਗਾ ਸੀ।', exampleEn: 'That hotel was very expensive.', synonyms: ['ਮਹਿੰਗਾ', 'ਬਹੁਤ ਮਹਿੰਗਾ'] },
+  'bobs-your-uncle': { example: 'ਇਸਨੂੰ ਓਵਨ ਵਿੱਚ ਰੱਖੋ — ਬੱਸ ਕੰਮ ਹੋ ਗਿਆ।', exampleEn: 'Put it in the oven — and the job is done.', synonyms: ['ਕੰਮ ਹੋ ਗਿਆ', 'ਤਿਆਰ'] },
+  'not-my-cup-of-tea': { example: 'ਮੈਨੂੰ ਓਪੇਰਾ ਪਸੰਦ ਨਹੀਂ।', exampleEn: 'I do not like opera.', synonyms: ['ਪਸੰਦ ਨਹੀਂ', 'ਰੁਚੀ ਨਹੀਂ'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'ਮੀਂਹ ਨੇ ਸਾਡੀ ਯੋਜਨਾ ਵਿੱਚ ਰੁਕਾਵਟ ਪਾਈ।', exampleEn: 'The rain disrupted our plan.', synonyms: ['ਰੁਕਾਵਟ', 'ਬਾਧਾ'] },
+  'take-the-mickey': { example: 'ਉਹ ਹਮੇਸ਼ਾ ਉਸਦਾ ਮਜ਼ਾਕ ਉਡਾਉਂਦੇ ਹਨ।', exampleEn: 'They always make fun of him.', synonyms: ['ਮਜ਼ਾਕ', 'ਹਾਸੀ'] },
+  fancy: { example: 'ਮੈਨੂੰ ਇਹ ਗੀਤ ਪਸੰਦ ਹੈ।', exampleEn: 'I like this song.', synonyms: ['ਪਸੰਦ', 'ਚਾਹੁਣਾ'], register: 'Neutral · common' },
+  'chin-up': { example: 'ਹੌਸਲਾ ਰੱਖੋ, ਸਭ ਠੀਕ ਹੋ ਜਾਵੇਗਾ।', exampleEn: 'Keep courage; everything will be well.', synonyms: ['ਹੌਸਲਾ', 'ਧੀਰਜ'], register: 'Informal · encouraging' },
+  'raining-cats-and-dogs': { example: 'ਬਾਹਰ ਮੂਸਲਾਧਾਰ ਮੀਂਹ ਪੈ ਰਿਹਾ ਹੈ।', exampleEn: 'It is raining very heavily outside.', synonyms: ['ਭਾਰੀ ਮੀਂਹ', 'ਮੂਸਲਾਧਾਰ'], register: 'Neutral · descriptive' },
+  mate: { example: 'ਯਾਰ, ਕੀ ਚੱਲ ਰਿਹਾ ਹੈ?', exampleEn: 'Hey mate, what is happening?', synonyms: ['ਦੋਸਤ', 'ਯਾਰ'], register: 'Informal · friendly' },
+  brolly: { example: 'ਛਤਰੀ ਲੈ ਲਓ, ਮੀਂਹ ਪੈਣਾ ਹੈ।', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['ਛਤਰੀ', 'ਛਾਂਵਾਂ'] },
+};

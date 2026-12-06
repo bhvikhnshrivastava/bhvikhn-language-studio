@@ -9,6 +9,19 @@ import {
 } from './new-packs.mjs';
 import { PHRASEBOOK } from './phrasebook.mjs';
 import { PICTUREBOOK } from './picturebook.mjs';
+import {
+  SANSKRIT_META, SANSKRIT_SCRIPT, SANSKRIT_FOCUS, SANSKRIT_PRON,
+  SANSKRIT_GRAMMAR, SANSKRIT_NUMBERS, SANSKRIT_SENTENCES, SANSKRIT_VOCAB,
+} from './sanskrit.mjs';
+import {
+  PUNJABI_META, PUNJABI_SCRIPT, PUNJABI_FOCUS, PUNJABI_PRON,
+  PUNJABI_GRAMMAR, PUNJABI_VARIANT, PUNJABI_NUMBERS, PUNJABI_SENTENCES, PUNJABI_VOCAB,
+} from './punjabi.mjs';
+import {
+  CANADIAN_FRENCH_META, CANADIAN_FRENCH_SCRIPT, CANADIAN_FRENCH_FOCUS,
+  CANADIAN_FRENCH_PRON, CANADIAN_FRENCH_GRAMMAR, CANADIAN_FRENCH_VARIANT,
+  CANADIAN_FRENCH_NUMBERS, CANADIAN_FRENCH_SENTENCES, CANADIAN_FRENCH_VOCAB,
+} from './canadian-french.mjs';
 
 const dataDir = path.dirname(fileURLToPath(import.meta.url));
 const base = JSON.parse(fs.readFileSync(path.join(dataDir, 'base.json'), 'utf8'));
@@ -16,6 +29,7 @@ const base = JSON.parse(fs.readFileSync(path.join(dataDir, 'base.json'), 'utf8')
 const ORDER = [
   'english', 'english-us', 'hindi', 'marathi', 'bengali', 'telugu', 'odia', 'arabic',
   'chinese', 'portuguese', 'spanish', 'french', 'german', 'russian', 'japanese', 'korean', 'italian', 'gujarati',
+  'sanskrit', 'punjabi', 'canadian-french',
 ];
 
 const META = {
@@ -110,17 +124,41 @@ const META = {
     note: 'Italian spelling is highly regular. Double consonants are held longer and change meaning, and most words are stressed on the second-to-last syllable.',
   },
   ...PACK_META,
+  sanskrit: SANSKRIT_META,
+  punjabi: PUNJABI_META,
+  'canadian-french': CANADIAN_FRENCH_META,
 };
 
-const newIds = ['chinese', 'portuguese', 'italian', 'odia', 'english-us', 'gujarati'];
+const newIds = ['chinese', 'portuguese', 'italian', 'odia', 'english-us', 'gujarati', 'sanskrit', 'punjabi', 'canadian-french'];
 
-const SENTENCE_SOURCE = { ...NEW_SENTENCES, ...PACK_SENTENCES };
-const VOCAB_SOURCE = { ...NEW_VOCAB, ...PACK_VOCAB };
-const SCRIPT_SOURCE = { ...SCRIPT_NEW, ...PACK_SCRIPT };
-const FOCUS_SOURCE = { ...FOCUS, ...PACK_FOCUS };
-const PRON_SOURCE = { ...PRON, ...PACK_PRON };
-const GRAMMAR_SOURCE = { ...GRAMMAR, ...PACK_GRAMMAR };
-const VARIANT_SOURCE = { ...VARIANT_NOTES, ...PACK_VARIANT };
+const SENTENCE_SOURCE = {
+  ...NEW_SENTENCES, ...PACK_SENTENCES,
+  sanskrit: SANSKRIT_SENTENCES, punjabi: PUNJABI_SENTENCES, 'canadian-french': CANADIAN_FRENCH_SENTENCES,
+};
+const VOCAB_SOURCE = {
+  ...NEW_VOCAB, ...PACK_VOCAB,
+  sanskrit: SANSKRIT_VOCAB, punjabi: PUNJABI_VOCAB, 'canadian-french': CANADIAN_FRENCH_VOCAB,
+};
+const SCRIPT_SOURCE = {
+  ...SCRIPT_NEW, ...PACK_SCRIPT,
+  sanskrit: SANSKRIT_SCRIPT, punjabi: PUNJABI_SCRIPT, 'canadian-french': CANADIAN_FRENCH_SCRIPT,
+};
+const FOCUS_SOURCE = {
+  ...FOCUS, ...PACK_FOCUS,
+  sanskrit: SANSKRIT_FOCUS, punjabi: PUNJABI_FOCUS, 'canadian-french': CANADIAN_FRENCH_FOCUS,
+};
+const PRON_SOURCE = {
+  ...PRON, ...PACK_PRON,
+  sanskrit: SANSKRIT_PRON, punjabi: PUNJABI_PRON, 'canadian-french': CANADIAN_FRENCH_PRON,
+};
+const GRAMMAR_SOURCE = {
+  ...GRAMMAR, ...PACK_GRAMMAR,
+  sanskrit: SANSKRIT_GRAMMAR, punjabi: PUNJABI_GRAMMAR, 'canadian-french': CANADIAN_FRENCH_GRAMMAR,
+};
+const VARIANT_SOURCE = {
+  ...VARIANT_NOTES, ...PACK_VARIANT,
+  punjabi: PUNJABI_VARIANT, 'canadian-french': CANADIAN_FRENCH_VARIANT,
+};
 
 const NUMBERS_NEW = {
   chinese: [['一', 'yī'], ['二', 'èr'], ['三', 'sān'], ['四', 'sì'], ['五', 'wǔ'], ['六', 'liù'], ['七', 'qī'], ['八', 'bā'], ['九', 'jiǔ'], ['十', 'shí'], ['十一', 'shíyī'], ['十二', 'shí’èr'], ['十三', 'shísān'], ['十四', 'shísì'], ['十五', 'shíwǔ'], ['十六', 'shíliù'], ['十七', 'shíqī'], ['十八', 'shíbā'], ['十九', 'shíjiǔ'], ['二十', 'èrshí']],
@@ -128,7 +166,10 @@ const NUMBERS_NEW = {
   italian: [['uno', 'OO-noh'], ['due', 'DOO-eh'], ['tre', 'treh'], ['quattro', 'KWAH-troh'], ['cinque', 'CHEEN-kweh'], ['sei', 'say'], ['sette', 'SET-teh'], ['otto', 'OT-toh'], ['nove', 'NOH-veh'], ['dieci', 'DYEH-chee'], ['undici', 'OON-dee-chee'], ['dodici', 'DOH-dee-chee'], ['tredici', 'TREH-dee-chee'], ['quattordici', 'kwaht-TOR-dee-chee'], ['quindici', 'KWEEN-dee-chee'], ['sedici', 'SEH-dee-chee'], ['diciassette', 'dee-chahs-SET-teh'], ['diciotto', 'dee-CHOT-toh'], ['diciannove', 'dee-chahn-NOH-veh'], ['venti', 'VEN-tee']],
 };
 
-const NUMBERS_SOURCE = { ...NUMBERS_NEW, ...PACK_NUMBERS };
+const NUMBERS_SOURCE = {
+  ...NUMBERS_NEW, ...PACK_NUMBERS,
+  sanskrit: SANSKRIT_NUMBERS, punjabi: PUNJABI_NUMBERS, 'canadian-french': CANADIAN_FRENCH_NUMBERS,
+};
 
 const SENTENCE_FIX = {
   hindi: {
@@ -711,7 +752,7 @@ const course = {
   version: 3,
   built: new Date().toISOString(),
   title: 'BHVIKHN Language Studio',
-  subtitle: 'An English-first studio for eighteen languages',
+  subtitle: 'An English-first studio for twenty-one languages',
   languageOrder: ORDER,
   languages,
   sentences,

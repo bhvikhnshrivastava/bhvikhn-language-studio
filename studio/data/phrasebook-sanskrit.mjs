@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Sanskrit phrasebook
+   Natural Sanskrit equivalents for the 32 British concepts, plus one native
+   example and two synonyms per concept. The British phrasebook stays the
+   concept source; this module makes Sanskrit a phrasebook in its own right.
+   ========================================================================== */
+
+const E = (text, roman, note) => ({ text, roman, note });
+
+export const SANSKRIT_PHRASE_EQUIVALENTS = {
+  'jolly-good': E('अति उत्तमम्', 'ati uttamam', 'Warm, slightly emphatic approval.'),
+  brilliant: E('श्रेष्ठम्', 'śreṣṭham', 'Strong praise for something excellent.'),
+  smashing: E('अद्भुतम्', 'adbhutam', 'Wonderful or marvellous; strong praise.'),
+  cheers: E('धन्यवादः / स्वस्ति', 'dhanyavādaḥ / svasti', 'Thanks in everyday use; स्वस्ति also works as a toast or farewell.'),
+  ta: E('धन्यवादः', 'dhanyavādaḥ', 'The ordinary word for thanks; tone makes it casual.'),
+  'fair-enough': E('युक्तम् एव', 'yuktam eva', 'That is reasonable; I accept it.'),
+  chuffed: E('अत्यन्तं प्रसन्नः', 'atyantaṁ prasannaḥ', 'Very pleased. Use प्रसन्ना for a woman.'),
+  gutted: E('अत्यन्तं दुःखी', 'atyantaṁ duḥkhī', 'Very disappointed or sad.'),
+  knackered: E('अत्यन्तं श्रान्तः', 'atyantaṁ śrāntaḥ', 'Extremely tired. Use श्रान्ता for a woman.'),
+  peckish: E('ईषद् बुभुक्षितः', 'īṣad bubhukṣitaḥ', 'A little hungry. Use बुभुक्षिता for a woman.'),
+  'under-the-weather': E('अस्वस्थः', 'asvasthaḥ', 'Slightly unwell. Use अस्वस्था for a woman.'),
+  'over-the-moon': E('आनन्दमग्नः', 'ānandamagnaḥ', 'Immersed in joy; delighted.'),
+  'full-of-beans': E('उत्साहपूर्णः', 'utsāhapūrṇaḥ', 'Full of energy and enthusiasm.'),
+  dodgy: E('संदिग्धः', 'sandigdhaḥ', 'Suspicious or unreliable.'),
+  naff: E('अरुचिकरः', 'arucikaraḥ', 'Unattractive or in poor taste.'),
+  cheeky: E('धृष्टः', 'dhṛṣṭaḥ', 'Bold or playfully rude; the tone decides whether it is affectionate.'),
+  'on-the-ball': E('सजगः कुशलः च', 'sajagaḥ kuśalaḥ ca', 'Alert and competent.'),
+  sorted: E('व्यवस्थितम्', 'vyavasthitam', 'Arranged, organised or solved.'),
+  cuppa: E('चायचषकः', 'cāyacaṣakaḥ', 'A cup of tea.'),
+  quid: E('पाउण्डः', 'pāuṇḍaḥ', 'A pound sterling; ब्रिटिशमुद्रा makes the currency explicit.'),
+  loo: E('शौचालयः', 'śaucālayaḥ', 'Toilet; neutral and polite.'),
+  'piece-of-cake': E('अत्यन्तं सरलम्', 'atyantaṁ saralam', 'Very easy.'),
+  'cost-a-bomb': E('अत्यधिकं मूल्यम्', 'atyadhikaṁ mūlyam', 'A very high price.'),
+  'bobs-your-uncle': E('एवं कार्यं सिद्धम्', 'evaṁ kāryaṁ siddham', 'And the job is done; there you have it.'),
+  'not-my-cup-of-tea': E('मम रुचिः नास्ति', 'mama ruciḥ nāsti', 'It is not to my taste.'),
+  'throw-a-spanner-in-the-works': E('कार्ये विघ्नं जनयति', 'kārye vighnaṁ janayati', 'Causes an obstacle in the work.'),
+  'take-the-mickey': E('उपहासं करोति', 'upahāsaṁ karoti', 'Teases or makes fun of someone.'),
+  fancy: E('रोचते', 'rocate', 'It pleases me; I like it. इच्छामि is the direct “I want”.'),
+  'chin-up': E('धैर्यं धारय', 'dhairyaṁ dhāraya', 'Keep courage; stay positive.'),
+  'raining-cats-and-dogs': E('अतिवृष्टिः भवति', 'ativṛṣṭiḥ bhavati', 'It is raining very heavily.'),
+  mate: E('मित्र / सखे', 'mitra / sakhe', 'Friend; सखे is the friendly vocative.'),
+  brolly: E('छत्रम्', 'chatram', 'An umbrella.'),
+};
+
+export const SANSKRIT_NATIVE = {
+  'jolly-good': { example: 'भोजनम् अति उत्तमम् आसीत्।', exampleEn: 'The food was very good.', synonyms: ['उत्तमम्', 'सुन्दरम्'] },
+  brilliant: { example: 'तव विचारः श्रेष्ठः अस्ति।', exampleEn: 'Your idea is excellent.', synonyms: ['उत्तमम्', 'शानदारम्'] },
+  smashing: { example: 'तस्य नवीनं चलच्चित्रम् अद्भुतम् अस्ति।', exampleEn: 'His new film is wonderful.', synonyms: ['विलक्षणम्', 'सुन्दरम्'] },
+  cheers: { example: 'साहाय्यार्थं धन्यवादः!', exampleEn: 'Thanks for the help!', synonyms: ['आभारः', 'कृतज्ञता'], register: 'Neutral · thanks' },
+  ta: { example: 'इदं तव काफी। धन्यवादः!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['आभारः', 'धन्यवादः'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'युक्तम्, अहं अवगच्छामि।', exampleEn: 'Fair enough, I understand.', synonyms: ['ठीकम्', 'समीचीनम्'] },
+  chuffed: { example: 'मम परिणामेन अहं अत्यन्तं प्रसन्नः अस्मि।', exampleEn: 'I am very pleased with my result.', synonyms: ['हृष्टः', 'आनन्दितः'] },
+  gutted: { example: 'क्रीडायां पराजयेन अहं अत्यन्तं दुःखी अस्मि।', exampleEn: 'I am very sad after losing the game.', synonyms: ['निराशः', 'विषण्णः'] },
+  knackered: { example: 'अद्य कार्यानन्तरम् अहं श्रान्तः अस्मि।', exampleEn: 'I am tired after work today.', synonyms: ['परिश्रान्तः', 'क्लान्तः'], register: 'Informal · tired' },
+  peckish: { example: 'मम ईषत् बुभुक्षा अस्ति।', exampleEn: 'I am a little hungry.', synonyms: ['क्षुधितः', 'बुभुक्षितः'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: 'अद्य अहं अस्वस्थः अस्मि।', exampleEn: 'I am unwell today.', synonyms: ['अस्वस्थः', 'अशक्तः'], register: 'Polite · neutral' },
+  'over-the-moon': { example: 'नवीनं कार्यं प्राप्य अहं आनन्दमग्नः अस्मि।', exampleEn: 'I am delighted to have got the new job.', synonyms: ['अत्यन्तं प्रसन्नः', 'हृष्टः'] },
+  'full-of-beans': { example: 'बालकाः प्रभृति उत्साहपूर्णाः सन्ति।', exampleEn: 'The children have been full of energy since morning.', synonyms: ['उत्साही', 'सजीवः'] },
+  dodgy: { example: 'सः आपणः किञ्चित् संदिग्धः प्रतीतः।', exampleEn: 'That shop seemed a little suspicious.', synonyms: ['अविश्वसनीयः', 'संदिग्धः'], register: 'Neutral · descriptive' },
+  naff: { example: 'अयं पुरातनः विन्यासः अरुचिकरः दृश्यते।', exampleEn: 'This old design looks unattractive.', synonyms: ['नीरसः', 'अरुचिकरः'] },
+  cheeky: { example: 'सः बालकः अत्यन्तं चञ्चलः अस्ति।', exampleEn: 'That child is very playful.', synonyms: ['धृष्टः', 'चञ्चलः'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'कर्मचारिणः अत्यन्तं सजगाः सन्ति।', exampleEn: 'The staff are very alert.', synonyms: ['कुशलः', 'सावधानः'] },
+  sorted: { example: 'टिकटस्य व्यवस्था सिद्धा अस्ति।', exampleEn: 'The tickets are arranged.', synonyms: ['व्यवस्थितम्', 'सिद्धम्'] },
+  cuppa: { example: 'चल, एकं चायचषकं पिबामः।', exampleEn: 'Come, let us have a cup of tea.', synonyms: ['चायः', 'चायचषकः'], register: 'Neutral · everyday' },
+  quid: { example: 'तस्य मूल्यं विंशतिः पाउण्डाः आसीत्।', exampleEn: 'It cost twenty pounds.', synonyms: ['पाउण्डः', 'ब्रिटिशमुद्रा'], register: 'Money · common' },
+  loo: { example: 'शौचालयः कुत्र अस्ति?', exampleEn: 'Where is the toilet?', synonyms: ['शौचालयः', 'स्नानगृहम्'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'परीक्षा अत्यन्तं सरला आसीत्।', exampleEn: 'The exam was very easy.', synonyms: ['सरलम्', 'सुकरम्'], literal: '“Very easy” — no cake is involved.' },
+  'cost-a-bomb': { example: 'सः होटलः अत्यधिकमूल्यः आसीत्।', exampleEn: 'That hotel was very expensive.', synonyms: ['महार्घम्', 'अत्यधिकमूल्यम्'] },
+  'bobs-your-uncle': { example: 'तत् ओवने स्थापय — एवं कार्यं सिद्धम्।', exampleEn: 'Put it in the oven — and the job is done.', synonyms: ['सिद्धम्', 'सम्पन्नम्'] },
+  'not-my-cup-of-tea': { example: 'मम ओपेरा न रोचते।', exampleEn: 'I do not like opera.', synonyms: ['न रोचते', 'रुचिः नास्ति'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'वृष्ट्या अस्माकं योजना विघ्निता।', exampleEn: 'The rain disrupted our plan.', synonyms: ['विघ्नः', 'बाधा'] },
+  'take-the-mickey': { example: 'ते सर्वदा तस्य उपहासं कुर्वन्ति।', exampleEn: 'They always make fun of him.', synonyms: ['उपहासः', 'परिहासः'] },
+  fancy: { example: 'मम इदं गीतं रोचते।', exampleEn: 'I like this song.', synonyms: ['रोचते', 'इष्यते'], register: 'Neutral · common' },
+  'chin-up': { example: 'धैर्यं धारय, सर्वं सम्यक् भविष्यति।', exampleEn: 'Keep courage; everything will be well.', synonyms: ['धैर्यम्', 'उत्साहः'], register: 'Informal · encouraging' },
+  'raining-cats-and-dogs': { example: 'बहिः अतिवृष्टिः भवति।', exampleEn: 'It is raining very heavily outside.', synonyms: ['अतिवृष्टिः', 'महावृष्टिः'], register: 'Neutral · descriptive' },
+  mate: { example: 'अरे मित्र, किं चलति?', exampleEn: 'Hey mate, what is happening?', synonyms: ['मित्रम्', 'सखा'], register: 'Informal · friendly' },
+  brolly: { example: 'छत्रं गृहाण, वृष्टिः आगच्छति।', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['छत्रम्', 'आतपत्रम्'] },
+};

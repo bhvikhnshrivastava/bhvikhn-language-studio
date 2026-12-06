@@ -114,10 +114,10 @@ function handleAppAction(action, el) {
       routePage('alphabet');
       return true;
     case 'start-vocab':
-      startVocabPractice();
+      startVocabPractice(Number(data.count) || 10);
       return true;
     case 'start-reader':
-      startReaderPractice();
+      startReaderPractice(Number(data.count) || 8);
       return true;
     case 'start-builder':
       startBuilderPractice(Number(data.count) || 5);
@@ -167,7 +167,7 @@ function handleAppAction(action, el) {
       return true;
     }
     case 'start-speaking':
-      startSpeakingPractice();
+      startSpeakingPractice(Number(data.count) || 6);
       return true;
     case 'start-review':
       startReviewSession(12);

@@ -7,13 +7,32 @@ import { PHRASE_CATEGORIES, PHRASES_A } from './phrasebook-a.mjs';
 import { PHRASES_B } from './phrasebook-b.mjs';
 import { PHRASES_C } from './phrasebook-c.mjs';
 import { NATIVE_BY_LANG, NATIVE_LANGS } from './phrasebook-native.mjs';
+import { SANSKRIT_PHRASE_EQUIVALENTS } from './phrasebook-sanskrit.mjs';
+import { PUNJABI_PHRASE_EQUIVALENTS } from './phrasebook-punjabi.mjs';
+import { CANADIAN_FRENCH_PHRASE_EQUIVALENTS } from './phrasebook-canadian-french.mjs';
 
 export const PHRASE_LANGS = [
   'english', 'english-us', 'hindi', 'marathi', 'bengali', 'telugu', 'odia', 'arabic',
   'chinese', 'portuguese', 'spanish', 'french', 'german', 'russian', 'japanese', 'korean', 'italian', 'gujarati',
+  'sanskrit', 'punjabi', 'canadian-french',
 ];
 
 export const PHRASES = [...PHRASES_A, ...PHRASES_B, ...PHRASES_C];
+
+// New courses live in their own modules so the British source phrases stay
+// readable. Attach each equivalent before the native example metadata is
+// merged below.
+for (const p of PHRASES) {
+  const sanskrit = SANSKRIT_PHRASE_EQUIVALENTS[p.id];
+  if (!sanskrit) throw new Error(`Sanskrit phrasebook is missing "${p.id}".`);
+  p.equivalents.sanskrit = { ...sanskrit };
+  const punjabi = PUNJABI_PHRASE_EQUIVALENTS[p.id];
+  if (!punjabi) throw new Error(`Punjabi phrasebook is missing "${p.id}".`);
+  p.equivalents.punjabi = { ...punjabi };
+  const canadianFrench = CANADIAN_FRENCH_PHRASE_EQUIVALENTS[p.id];
+  if (!canadianFrench) throw new Error(`Canadian French phrasebook is missing "${p.id}".`);
+  p.equivalents['canadian-french'] = { ...canadianFrench };
+}
 
 // Merge the native example and synonym metadata into each language equivalent.
 // The British phrase (source language "english") keeps its own examples and

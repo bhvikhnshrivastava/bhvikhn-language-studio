@@ -11,11 +11,14 @@ const LANGUAGE_FLAGS = {
   telugu: { flags: [['🇮🇳', 'India']], palette: ['#ff9933', '#ffffff', '#138808', '#000080'], origin: 'india' },
   odia: { flags: [['🇮🇳', 'India']], palette: ['#ff9933', '#ffffff', '#138808', '#000080'], origin: 'india' },
   gujarati: { flags: [['🇮🇳', 'India']], palette: ['#ff9933', '#ffffff', '#138808', '#000080'], origin: 'india' },
+  sanskrit: { flags: [['🇮🇳', 'India']], palette: ['#ff9933', '#ffffff', '#138808', '#000080'], origin: 'india' },
+  punjabi: { flags: [['🇮🇳', 'India']], palette: ['#ff9933', '#ffffff', '#138808', '#000080'], origin: 'india' },
   arabic: { flags: [['🇪🇬', 'Egypt'], ['🇸🇦', 'Saudi Arabia'], ['🇲🇦', 'Morocco']], palette: ['#ce1126', '#ffffff', '#000000'], origin: 'egypt' },
   chinese: { flags: [['🇨🇳', 'China'], ['🇸🇬', 'Singapore']], palette: ['#de2910', '#ffde00'], origin: 'china' },
   portuguese: { flags: [['🇧🇷', 'Brazil'], ['🇵🇹', 'Portugal']], palette: ['#009c3b', '#ffdf00', '#002776'], origin: 'brazil' },
   spanish: { flags: [['🇪🇸', 'Spain'], ['🇲🇽', 'Mexico'], ['🇦🇷', 'Argentina']], palette: ['#aa151b', '#f1bf00'], origin: 'spain' },
   french: { flags: [['🇫🇷', 'France'], ['🇨🇦', 'Canada'], ['🇸🇳', 'Senegal']], palette: ['#0055a4', '#ffffff', '#ef4135'], origin: 'france' },
+  'canadian-french': { flags: [['🇨🇦', 'Canada']], palette: ['#d80621', '#ffffff', '#d80621'], origin: 'canada' },
   german: { flags: [['🇩🇪', 'Germany'], ['🇦🇹', 'Austria'], ['🇨🇭', 'Switzerland']], palette: ['#000000', '#dd0000', '#ffce00'], origin: 'germany' },
   russian: { flags: [['🇷🇺', 'Russia'], ['🇰🇿', 'Kazakhstan']], palette: ['#0039a6', '#ffffff', '#d52b1e'], origin: 'russia' },
   japanese: { flags: [['🇯🇵', 'Japan']], palette: ['#bc002d', '#ffffff'], origin: 'japan' },
@@ -25,14 +28,15 @@ const LANGUAGE_FLAGS = {
 
 const LANGUAGE_ORIGIN_LABELS = {
   english: 'United Kingdom', 'english-us': 'United States', hindi: 'India', marathi: 'India',
-  bengali: 'India', telugu: 'India', odia: 'India', gujarati: 'India', arabic: 'Egypt', chinese: 'China',
-  portuguese: 'Brazil', spanish: 'Spain', french: 'France', german: 'Germany', russian: 'Russia',
+  bengali: 'India', telugu: 'India', odia: 'India', gujarati: 'India', sanskrit: 'India', punjabi: 'India',
+  arabic: 'Egypt', chinese: 'China',
+  portuguese: 'Brazil', spanish: 'Spain', french: 'France', 'canadian-french': 'Canada', german: 'Germany', russian: 'Russia',
   japanese: 'Japan', korean: 'South Korea', italian: 'Italy',
 };
 
 const ORIGIN_CODES = {
   'United Kingdom': 'GB', 'United States': 'US', India: 'IN', Bangladesh: 'BD', Egypt: 'EG',
-  China: 'CN', Brazil: 'BR', Spain: 'ES', France: 'FR', Germany: 'DE', Russia: 'RU',
+  China: 'CN', Brazil: 'BR', Spain: 'ES', France: 'FR', Canada: 'CA', Germany: 'DE', Russia: 'RU',
   Japan: 'JP', 'South Korea': 'KR', Italy: 'IT',
 };
 
@@ -46,6 +50,7 @@ const ORIGIN_FLAG_SVGS = {
   BR: '<rect width="48" height="24" fill="#009c3b"/><path d="M24 3L43 12 24 21 5 12z" fill="#ffdf00"/><circle cx="24" cy="12" r="6" fill="#002776"/><path d="M18.5 10.5q5-2 11 1" fill="none" stroke="#fff" stroke-width=".8"/>',
   ES: '<rect width="48" height="6" fill="#aa151b"/><rect y="6" width="48" height="12" fill="#f1bf00"/><rect y="18" width="48" height="6" fill="#aa151b"/>',
   FR: '<rect width="16" height="24" fill="#0055a4"/><rect x="16" width="16" height="24" fill="#fff"/><rect x="32" width="16" height="24" fill="#ef4135"/>',
+  CA: '<rect width="48" height="24" fill="#d80621"/><rect x="12" width="24" height="24" fill="#fff"/><path d="M24 4.4l1.5 3.9 3.6-1.1-1.6 3.9 3.9.9-2.8 3.1 2.2 2.9-4.2-.4.3 4.3-2.9-2.4-2.9 2.4.3-4.3-4.2.4 2.2-2.9-2.8-3.1 3.9-.9-1.6-3.9 3.6 1.1z" fill="#d80621"/>',
   DE: '<rect width="48" height="8"/><rect y="8" width="48" height="8" fill="#dd0000"/><rect y="16" width="48" height="8" fill="#ffce00"/>',
   RU: '<rect width="48" height="8" fill="#fff"/><rect y="8" width="48" height="8" fill="#0039a6"/><rect y="16" width="48" height="8" fill="#d52b1e"/>',
   JP: '<rect width="48" height="24" fill="#fff"/><circle cx="24" cy="12" r="6.5" fill="#bc002d"/>',
@@ -120,6 +125,7 @@ const LANGUAGE_FLAG_DESIGNS = {
   brazil: 'radial-gradient(circle at 50% 50%,#002776 0 12%,transparent 13%),linear-gradient(32deg,transparent 34%,#ffdf00 34% 66%,transparent 66%)',
   spain: 'linear-gradient(to bottom,#aa151b 0 25%,#f1bf00 25% 75%,#aa151b 75%)',
   france: 'linear-gradient(90deg,#0055a4 0 33.33%,#ffffff 33.33% 66.66%,#ef4135 66.66%)',
+  canada: 'linear-gradient(90deg,#d80621 0 25%,#ffffff 25% 75%,#d80621 75%)',
   germany: 'linear-gradient(to bottom,#000000 0 33.33%,#dd0000 33.33% 66.66%,#ffce00 66.66%)',
   russia: 'linear-gradient(to bottom,#ffffff 0 33.33%,#0039a6 33.33% 66.66%,#d52b1e 66.66%)',
   japan: 'radial-gradient(circle at 50% 50%,#bc002d 0 18%,transparent 19%)',
@@ -152,6 +158,7 @@ function languageFlagChips(langId) {
 function renderRoutePage(route, pageEl) {
   const map = {
     dashboard: pageDashboard, languages: pageLanguages, path: pagePath,
+    start: pageSimpleStart,
     alphabet: pageAlphabet, vocabulary: pageVocabulary, wordbank: pageWordBank, picturebook: pagePicturebook, sentences: pageSentences,
     phrasebook: pagePhrasebook,
     grammar: pageGrammar, conversations: pageConversations, listening: pageListening,
@@ -229,6 +236,15 @@ function pageDashboard(page) {
     actions: `${due ? `<button class="btn btn-secondary" data-action="start-review">${icon('refresh')} Review ${due} due</button>` : ''}
       <button class="btn btn-ghost" data-action="open-search">${icon('search')} Find anything</button>`,
   })}
+  <a class="simple-banner" href="#/start">
+    <span class="simple-banner-num" aria-hidden="true">10</span>
+    <span class="simple-banner-copy">
+      <span class="kicker">Simple Start</span>
+      <b>Ten minutes. One language. That is the whole plan.</b>
+      <span>Sounds, five words, three lines, two spoken lines — then stop. Your ${esc(l.name)} loop is ready.</span>
+    </span>
+    <span class="simple-banner-go">Open ${icon('arrow')}</span>
+  </a>
   <div class="hero">
     <div class="hero-grid">
       <div>
