@@ -25,7 +25,7 @@ function vocabGridHtml() {
     const st = wordState(l.id, w.id);
     return `<div class="word-tile" role="button" tabindex="0" data-action="open-word" data-id="${w.id}" aria-label="${esc(glossFor(w, l.id))} in ${esc(l.name)}">
       <div class="spread"><span class="pill line">${esc(w.category)}</span>${statusPill(st)}</div>
-      <div class="word-target ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}">${esc(entry[0])}</div>
+      <div class="word-target ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(entry[0])}</div>
       ${hasRoman() ? `<div class="word-roman">${esc(entry[1])}</div>` : ''}
       <div class="word-en">${esc(glossFor(w, l.id))}</div>
       <div class="word-tile-foot">${audioBtn(entry[0], l.id)}<span class="tiny muted">${esc(w.level)}</span><span class="pill line">${esc(dueLabel(st))}</span></div>
@@ -185,7 +185,7 @@ function sentenceGridHtml() {
     const entry = s.t[l.id];
     return `<article class="sentence-card" role="button" tabindex="0" data-action="open-sentence" data-id="${s.id}" aria-label="Open sentence: ${esc(glossFor(s, l.id))}">
       <div class="spread"><span class="pill line">${esc(s.situation)}</span><span class="tiny muted">${esc(s.level)}</span></div>
-      <div class="sentence-native ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}">${esc(entry[0])}</div>
+      <div class="sentence-native ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(entry[0])}</div>
       ${hasRoman() ? `<div class="sentence-roman">${esc(entry[1])}</div>` : ''}
       <div class="sentence-en">${esc(glossFor(s, l.id))}</div>
       <div class="sentence-meta">
@@ -363,7 +363,7 @@ function pageGrammar(page) {
     ${has(g.pronouns) ? `<div class="card grammar-card">
       <h3>Pronouns</h3><p>English meaning, target form, and the romanisation used in this studio.</p>
       <table class="mini-table"><thead><tr><th>English</th><th>${esc(l.name)}</th><th>Say it</th><th></th></tr></thead><tbody>
-        ${g.pronouns.map(p => `<tr><td>${esc(p[0])}</td><td class="native" dir="${l.dir}">${esc(p[1])}</td><td class="roman">${esc(p[2] || '')}</td><td>${audioBtn(p[1], l.id)}</td></tr>`).join('')}
+        ${g.pronouns.map(p => `<tr><td>${esc(p[0])}</td><td class="native" dir="${l.dir}" lang="${esc(l.tts)}">${esc(p[1])}</td><td class="roman">${esc(p[2] || '')}</td><td>${audioBtn(p[1], l.id)}</td></tr>`).join('')}
       </tbody></table>
     </div>` : ''}
 
@@ -378,7 +378,7 @@ function pageGrammar(page) {
       <h3>Question words</h3><p>Tap any form to hear it. The question word often takes the place of the answer in ${esc(l.name)}.</p>
       <div class="qword-grid">
         ${g.qwords.map(q => `<button class="qword" type="button" data-action="speak" data-text="${esc(q[1])}" data-lang="${l.id}">
-          <b dir="${l.dir}">${esc(q[1])}</b><span>${esc(q[0])} · ${esc(q[2] || '')}</span>
+          <b dir="${l.dir}" lang="${esc(l.tts)}">${esc(q[1])}</b><span>${esc(q[0])} · ${esc(q[2] || '')}</span>
         </button>`).join('')}
       </div>
     </div>` : ''}

@@ -37,7 +37,7 @@ function openWord(id, langId = state.lang) {
       <div class="row mt12">${audioBtn(entry[0], l.id, 'lg')}<span class="tiny muted">Device TTS · ${esc(l.tts)}</span>${statusPill(st)}</div>
       ${ex ? `<div class="example-box">
         <div class="kicker" style="margin-bottom:6px">In a sentence</div>
-        <div class="native ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}">${esc(ex.t[l.id][0])}</div>
+        <div class="native ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(ex.t[l.id][0])}</div>
         ${hasRoman() ? `<div class="roman">${esc(ex.t[l.id][1])}</div>` : ''}
         <div class="en">${esc(glossFor(ex, l.id))}</div>
         <div class="row mt8">${audioBtn(ex.t[l.id][0], l.id)}<button class="link-btn" data-action="open-sentence" data-id="${ex.id}">Open the full sentence</button></div>
@@ -93,7 +93,7 @@ function conversationLinesHtml(c, l) {
     return `<div class="dialogue-line ${line.who === 'B' ? 'b' : ''}">
       <span class="dialogue-who">${esc(line.who)}</span>
       <div class="dialogue-bubble">
-        <div class="dialogue-native ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}">${esc(entry[0])}</div>
+        <div class="dialogue-native ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(entry[0])}</div>
         ${hasRoman() ? `<div class="dialogue-roman">${esc(entry[1])}</div>` : ''}
         <div class="dialogue-en">${esc(glossFor(s, l.id))}</div>
         <div class="dialogue-controls">${audioBtn(entry[0], l.id)}<span class="tiny muted">${esc(s.situation)}</span></div>
@@ -221,9 +221,9 @@ function openPictureWord(id) {
     <div class="overlay-head pb-overlay-head">
       <div class="overlay-head-copy">
         <div class="kicker">Picture dictionary · ${esc(l.name)}</div>
-        <h2>${emoji} ${esc(entry[0])}</h2>
+        <h2><span lang="${esc(l.tts)}" dir="${esc(l.dir)}">${emoji} ${esc(entry[0])}</span></h2>
         ${entry[1] ? `<p class="pb-overlay-roman">${esc(entry[1])}</p>` : ''}
-        <p>${esc(item.en)} · ${esc(pictureTopicLabel(item.topic, l.id))} · ${esc(pictureDomainLabel(item.domain, l.id))}</p>
+        <p>${esc(item.en)} · <span lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(pictureTopicLabel(item.topic, l.id))}</span> · <span lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(pictureDomainLabel(item.domain, l.id))}</span></p>
         <div class="row mt8">${audioBtn(entry[0], l.id)}<span class="pill line">${esc(l.writing)}</span><span class="pill teal">${esc(l.name)}</span></div>
       </div>
       ${overlayCloseHtml()}
@@ -237,8 +237,8 @@ function openPictureWord(id) {
           ${hasRoman() && entry[1] ? `<div class="pb-overlay-roman">${esc(entry[1])}</div>` : ''}
           <div class="pb-overlay-en">${esc(item.en)}</div>
           <div class="row mt12">
-            <span class="pill line">${esc(pictureTopicLabel(item.topic, l.id))}</span>
-            ${pictureTopicDomains(topic).map(domainId => `<span class="pill violet">${esc(pictureDomainLabel(domainId, l.id))}</span>`).join('')}
+            <span class="pill line" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(pictureTopicLabel(item.topic, l.id))}</span>
+            ${pictureTopicDomains(topic).map(domainId => `<span class="pill violet" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(pictureDomainLabel(domainId, l.id))}</span>`).join('')}
             <span class="tiny muted">Topic quiz covers ${topic ? topic.words.length : 8} words</span>
           </div>
         </div>

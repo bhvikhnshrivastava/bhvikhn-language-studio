@@ -5,6 +5,7 @@
 
 const COURSE = JSON.parse(document.getElementById('course-data').textContent);
 const LANG_LIST = COURSE.languages;
+const NEWEST_LANG_ID = LANG_LIST.length ? LANG_LIST[LANG_LIST.length - 1].id : '';
 const LANG_MAP = new Map(LANG_LIST.map(l => [l.id, l]));
 const WORD_LIST = COURSE.words;
 const WORD_MAP = new Map(WORD_LIST.map(w => [w.id, w]));

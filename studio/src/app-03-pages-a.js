@@ -24,6 +24,8 @@ const LANGUAGE_FLAGS = {
   japanese: { flags: [['🇯🇵', 'Japan']], palette: ['#bc002d', '#ffffff'], origin: 'japan' },
   korean: { flags: [['🇰🇷', 'South Korea'], ['🇰🇵', 'North Korea']], palette: ['#cd2e3a', '#0047a0', '#ffffff', '#000000'], origin: 'south-korea' },
   italian: { flags: [['🇮🇹', 'Italy'], ['🇨🇭', 'Switzerland']], palette: ['#009246', '#ffffff', '#ce2b37'], origin: 'italy' },
+  mongolian: { flags: [['🇲🇳', 'Mongolia']], palette: ['#c4272f', '#015197', '#f9cf02'], origin: 'mongolia' },
+  urdu: { flags: [['🇵🇰', 'Pakistan'], ['🇮🇳', 'India']], palette: ['#01411c', '#ffffff', '#01411c'], origin: 'pakistan' },
 };
 
 const LANGUAGE_ORIGIN_LABELS = {
@@ -31,13 +33,14 @@ const LANGUAGE_ORIGIN_LABELS = {
   bengali: 'India', telugu: 'India', odia: 'India', gujarati: 'India', sanskrit: 'India', punjabi: 'India',
   arabic: 'Egypt', chinese: 'China',
   portuguese: 'Brazil', spanish: 'Spain', french: 'France', 'canadian-french': 'Canada', german: 'Germany', russian: 'Russia',
-  japanese: 'Japan', korean: 'South Korea', italian: 'Italy',
+  japanese: 'Japan', korean: 'South Korea', italian: 'Italy', mongolian: 'Mongolia',
+  urdu: 'Pakistan',
 };
 
 const ORIGIN_CODES = {
   'United Kingdom': 'GB', 'United States': 'US', India: 'IN', Bangladesh: 'BD', Egypt: 'EG',
   China: 'CN', Brazil: 'BR', Spain: 'ES', France: 'FR', Canada: 'CA', Germany: 'DE', Russia: 'RU',
-  Japan: 'JP', 'South Korea': 'KR', Italy: 'IT',
+  Japan: 'JP', 'South Korea': 'KR', Italy: 'IT', Mongolia: 'MN', Pakistan: 'PK',
 };
 
 const ORIGIN_FLAG_SVGS = {
@@ -56,6 +59,8 @@ const ORIGIN_FLAG_SVGS = {
   JP: '<rect width="48" height="24" fill="#fff"/><circle cx="24" cy="12" r="6.5" fill="#bc002d"/>',
   KR: '<rect width="48" height="24" fill="#fff"/><path d="M18 12a6 6 0 0 1 12 0 3 3 0 0 1-6 0 3 3 0 0 0-6 0" fill="#cd2e3a"/><path d="M30 12a6 6 0 0 1-12 0 3 3 0 0 1 6 0 3 3 0 0 0 6 0" fill="#0047a0"/><g stroke="#111" stroke-width="1.4"><path d="M6 5h7m-7 2h7m-7 2h7M35 15h7m-7 2h7m-7 2h7"/></g>',
   IT: '<rect width="16" height="24" fill="#009246"/><rect x="16" width="16" height="24" fill="#fff"/><rect x="32" width="16" height="24" fill="#ce2b37"/>',
+  MN: '<rect width="48" height="24" fill="#c4272f"/><rect x="16" width="16" height="24" fill="#015197"/><g fill="#f9cf02"><circle cx="8" cy="4.2" r="1.6"/><path d="M6.6 7.2h2.8v1H6.6zm0 2h2.8v1H6.6zm.4 2.2h2v1.4h-2zm.4 2.4h1.2v1.6H7.4zm-.6 2.2h2.4v.9H6.8z"/><path d="M7.4 16.4h1.2v2.2H7.4zm2.4 0h1.2v2.2H9.8z"/></g>',
+  PK: '<rect width="48" height="24" fill="#01411c"/><rect width="12" height="24" fill="#fff"/><path d="M33.4 6.4a7.6 7.6 0 1 0 5.6 12.6 6.2 6.2 0 1 1-5.6-12.6z" fill="#fff"/><g fill="#fff"><path d="M36.2 7.2l.8 1.9 2 .2-1.5 1.4.4 2-1.7-1.1-1.8 1.1.4-2-1.5-1.4 2-.2z"/></g>',
 };
 
 function originFlagEmoji(country) {
@@ -131,6 +136,8 @@ const LANGUAGE_FLAG_DESIGNS = {
   japan: 'radial-gradient(circle at 50% 50%,#bc002d 0 18%,transparent 19%)',
   'south-korea': 'radial-gradient(ellipse at 50% 43%,#cd2e3a 0 14%,transparent 15%),radial-gradient(ellipse at 50% 57%,#0047a0 0 14%,transparent 15%)',
   italy: 'linear-gradient(90deg,#009246 0 33.33%,#ffffff 33.33% 66.66%,#ce2b37 66.66%)',
+  mongolia: 'radial-gradient(circle at 16.6% 17%,#f9cf02 0 4%,transparent 4.5%),radial-gradient(circle at 16.6% 45%,#f9cf02 0 3%,transparent 3.5%),linear-gradient(90deg,#c4272f 0 33.33%,#015197 33.33% 66.66%,#c4272f 66.66%)',
+  pakistan: 'radial-gradient(circle at 64% 42%,#ffffff 0 13%,transparent 14%),radial-gradient(circle at 67% 46%,#01411c 0 12%,transparent 13%),linear-gradient(90deg,#ffffff 0 25%,#01411c 25%)',
 };
 
 function languageFlagStyle(langId) {
@@ -220,6 +227,7 @@ function pageDashboard(page) {
   const w = wordOfDay(l.id);
   const example = SENT_MAP.get(w.example);
   const plan = LESSON_LIST.filter(x => !lessonDone(l.id, x.lesson.id)).slice(0, 3);
+  const miniLangs = LANG_LIST.filter(x => x.id !== l.id).slice(-4).reverse();
 
   const welcome = (() => {
     const h = new Date().getHours();
@@ -265,8 +273,8 @@ function pageDashboard(page) {
         </div>
       </div>
       <div class="hero-lang">
-        <div class="hero-glyph" aria-hidden="true">${esc(l.glyph)}</div>
-        <div class="hero-lang-meta"><b>${esc(l.native)}</b><span>${esc(l.writing)} · ${esc(l.region)}</span></div>
+        <div class="hero-glyph" aria-hidden="true" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.glyph)}</div>
+        <div class="hero-lang-meta"><b lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.native)}</b><span>${esc(l.writing)} · ${esc(l.region)}</span></div>
         ${ringSvg(s.pct, 'path complete')}
       </div>
     </div>
@@ -304,11 +312,11 @@ function pageDashboard(page) {
       <div class="grid g2">
         <div class="card word-card">
           <div class="spread mb10"><span class="kicker" style="margin:0">Word for today</span>${statusPill(wordState(l.id, w.id))}</div>
-          <div class="target ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}">${esc(w.t[l.id][0])}</div>
+          <div class="target ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(w.t[l.id][0])}</div>
           ${hasRoman() ? `<div class="roman">${esc(w.t[l.id][1])}</div>` : ''}
           <div class="mt8" style="font-size:14px">${esc(glossFor(w, l.id))}</div>
           <div class="row mt12">${audioBtn(w.t[l.id][0], l.id)}<span class="tiny muted">device TTS</span></div>
-          ${example ? `<div class="example-box" style="margin-top:14px;padding:12px"><div class="native" dir="${l.dir}">${esc(example.t[l.id][0])}</div>${hasRoman() ? `<div class="roman">${esc(example.t[l.id][1])}</div>` : ''}<div class="en">${esc(glossFor(example, l.id))}</div></div>` : ''}
+          ${example ? `<div class="example-box" style="margin-top:14px;padding:12px"><div class="native" dir="${l.dir}" lang="${esc(l.tts)}">${esc(example.t[l.id][0])}</div>${hasRoman() ? `<div class="roman">${esc(example.t[l.id][1])}</div>` : ''}<div class="en">${esc(glossFor(example, l.id))}</div></div>` : ''}
           <button class="btn btn-soft btn-sm mt12" data-action="open-word" data-id="${w.id}" style="align-self:flex-start">Study the word ${icon('arrow')}</button>
         </div>
 
@@ -378,11 +386,11 @@ function pageDashboard(page) {
 
       <div class="card flat" style="background:linear-gradient(150deg,var(--paper),var(--violet-mist))">
         <div class="kicker" style="margin-bottom:7px">One core, ${LANG_LIST.length} doors</div>
-        <p class="small muted">Progress is separate for each language. Switching keeps everything you have earned.</p>
+        <p class="small muted">The newest courses are one tap away. Progress is separate for each language; switching keeps everything you have earned.</p>
         <div class="lang-mini-grid mt12">
-          ${LANG_LIST.filter(x => x.id !== l.id).slice(0, 4).map(x => `<button class="lang-mini" type="button" data-action="set-lang" data-lang="${x.id}" data-route="dashboard">
-            <span class="glyph-tile" aria-hidden="true">${esc(x.glyph)}</span>
-            <span class="lang-mini-copy"><b>${esc(x.name)}</b><span>${langStats(x.id).lessonsDone} lessons</span></span>
+          ${miniLangs.map(x => `<button class="lang-mini" type="button" data-action="set-lang" data-lang="${x.id}" data-route="dashboard">
+            <span class="glyph-tile" aria-hidden="true" lang="${esc(x.tts)}" dir="${esc(x.dir)}">${esc(x.glyph)}</span>
+            <span class="lang-mini-copy"><b>${esc(x.name)}</b><span>${langStats(x.id).lessonsDone} lessons${x.id === NEWEST_LANG_ID ? ' · New' : ''}</span></span>
           </button>`).join('')}
         </div>
         <a class="link-btn mt12" href="#/languages" style="display:inline-block">See all ${LANG_LIST.length}</a>
@@ -408,13 +416,13 @@ function pageLanguages(page) {
       const origin = languageOrigin(l.id);
       return `<div class="language-card ${isActive ? 'active' : ''}" role="button" tabindex="0" data-action="set-lang" data-lang="${l.id}" data-route="path" aria-label="Study ${esc(l.name)}" style="${languageFlagStyle(l.id)}">
         <div class="lang-card-top">
-          <span class="glyph-tile" aria-hidden="true">${esc(l.glyph)}</span>
-          <span class="lang-card-name"><b>${esc(l.name)}</b><span>${esc(l.native)} · ${esc(l.family)}</span></span>
+          <span class="glyph-tile" aria-hidden="true" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.glyph)}</span>
+          <span class="lang-card-name"><b>${esc(l.name)}</b><span><bdi lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.native)}</bdi> · ${esc(l.family)}</span></span>
         </div>
         <div class="lang-origin-art" role="img" aria-label="${esc(origin.country)} flag" style="--flag-art:${originFlagArt(origin.country)}"></div>
         <div class="lang-origin-line"><span class="lang-origin-flag" role="img" aria-label="${esc(origin.country)} flag">${origin.flag}</span><span><small>LANGUAGE ORIGIN</small><b>${esc(origin.country)}</b></span><span class="origin-arrow" aria-hidden="true">&#8599;</span></div>
         <div class="lang-card-tag">${esc(l.writing)} · ${esc(l.region)}</div>
-        ${isActive ? `<div class="lang-card-info"><span class="pill violet lang-card-flag">Active course</span></div>` : ''}
+        ${isActive ? `<div class="lang-card-info"><span class="pill violet lang-card-flag">Active course</span></div>` : l.id === NEWEST_LANG_ID ? `<div class="lang-card-info"><span class="pill violet lang-card-flag">New course</span></div>` : ''}
         <div class="lang-card-tagline">${esc(l.tagline)}</div>
         <div class="lang-progress">
           <div class="lang-progress-top"><span>Lessons complete</span><b>${s.lessonsDone} / ${s.lessonsTotal}</b></div>
@@ -520,7 +528,7 @@ function pageAlphabet(page) {
     <div class="script-main stack">
       <div class="card">
         <div class="script-header">
-          <span class="glyph-tile" aria-hidden="true">${esc(l.glyph)}</span>
+          <span class="glyph-tile" aria-hidden="true" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.glyph)}</span>
           <div><h2>${esc(script.type || l.writing)}</h2><p>${groups.length} charts · ${groups.reduce((n, g) => n + (g[1] || []).length, 0)} items · ${esc(l.family)} family</p></div>
         </div>
         ${groups.length ? `
@@ -564,7 +572,7 @@ function pageAlphabet(page) {
         <div class="spread mb10"><h3 class="serif" style="font-size:19px">Focus sounds</h3><span class="tiny muted">${l.focus.length}</span></div>
         <div class="focus-list">
           ${l.focus.map(f => `<div class="focus-card">
-            <button class="focus-glyph" type="button" data-action="speak" data-text="${esc(f.ex ? f.ex.w : f.g)}" data-lang="${l.id}" aria-label="Play example">${esc(f.g)}</button>
+            <button class="focus-glyph" type="button" data-action="speak" data-text="${esc(f.ex ? f.ex.w : f.g)}" data-lang="${l.id}" lang="${esc(l.tts)}" dir="${esc(l.dir)}" aria-label="Play example">${esc(f.g)}</button>
             <div class="focus-copy">
               <div class="sound">${esc(f.sound)}</div>
               ${f.ex ? `<div class="focus-example">${targetInline(l.id, f.ex.w, 'target')} <span class="roman">${esc(f.ex.r)}</span> <span class="muted">· ${esc(f.ex.en)}</span>${audioBtn(f.ex.w, l.id)}</div>` : ''}
@@ -582,8 +590,8 @@ function pageAlphabet(page) {
       ${(l.numbers || []).length ? `<div class="card tight">
         <div class="spread mb10"><h3 class="serif" style="font-size:19px">Numbers 1–${Math.min(l.numbers.length, 20)}</h3>${audioBtn(l.numbers.slice(0, 5).map(n => n[0]).join('، '), l.id)}</div>
         <div class="number-strip">
-          ${l.numbers.slice(0, 20).map((n, i) => `<button class="number-cell" type="button" data-action="speak" data-text="${esc(n[0])}" data-lang="${l.id}">
-            <b>${esc(n[0])}</b><span>${i + 1} · ${esc(n[1] || '')}</span>
+          ${l.numbers.slice(0, 20).map((n, i) => `<button class="number-cell" type="button" data-action="speak" data-text="${esc(n[0])}" data-lang="${l.id}" lang="${esc(l.tts)}" dir="${esc(l.dir)}">
+            <b lang="${esc(l.tts)}">${esc(n[0])}</b><span lang="en" dir="ltr">${i + 1} · ${esc(n[1] || '')}</span>
           </button>`).join('')}
         </div>
       </div>` : ''}

@@ -16,8 +16,8 @@ const read = (...parts) => fs.readFileSync(path.join(root, ...parts), 'utf8');
 
 const courseText = read('data', 'course.json');
 const course = JSON.parse(courseText);
-if (!Array.isArray(course.languages) || course.languages.length !== 21) {
-  throw new Error(`Expected 21 languages, found ${course.languages && course.languages.length}`);
+if (!Array.isArray(course.languages) || course.languages.length !== 23) {
+  throw new Error(`Expected 23 languages, found ${course.languages && course.languages.length}`);
 }
 if (!Array.isArray(course.sentences) || course.sentences.length < 70) {
   throw new Error(`Expected at least 70 sentences, found ${course.sentences && course.sentences.length}`);
@@ -188,6 +188,18 @@ const oriyaFontCss = `/* Noto Sans Oriya, embedded for fully offline Odia render
   src: url(data:font/woff2;base64,${oriyaFont}) format('woff2');
   unicode-range: U+0951-0952, U+0964-0965, U+0B01-0B77, U+1CDA, U+1CF2, U+200C-200D, U+20B9, U+25CC;
 }`;
+const urduFont = fs.readFileSync(path.join(root, 'src', 'noto-nastaliq-urdu.woff2')).toString('base64');
+const urduFontCss = `/* Noto Nastaliq Urdu, embedded for fully offline Urdu rendering.
+   Copyright 2022 The Noto Project Authors. Licensed under the SIL Open Font License 1.1.
+   https://scripts.sil.org/OFL */
+@font-face {
+  font-family: 'Noto Nastaliq Urdu Embedded';
+  font-style: normal;
+  font-weight: 400 700;
+  font-display: swap;
+  src: url(data:font/woff2;base64,${urduFont}) format('woff2');
+  unicode-range: U+0600-06FF, U+0750-077F, U+0870-0891, U+0897-08E1, U+08E3-08FF, U+200C-200E, U+2010-2011, U+204F, U+2E41, U+FB50-FDFF, U+FE70-FE74, U+FE76-FEFC;
+}`;
 const appFiles = fs.readdirSync(path.join(root, 'src'))
   .filter(name => /^app-.*\.js$/.test(name))
   .sort();
@@ -217,6 +229,7 @@ const html = `<!DOCTYPE html>
 <style>
 ${safeCss}
 ${oriyaFontCss}
+${urduFontCss}
 </style>
 <script>
 /* Apply the saved theme before paint to avoid a flash. The app re-applies it on boot. */

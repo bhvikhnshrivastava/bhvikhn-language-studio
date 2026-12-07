@@ -240,13 +240,20 @@ function mountShell() {
 }
 
 function langPopoverHtml() {
+  const orderedLangs = [...LANG_LIST].sort((a, b) => {
+    if (a.id === state.lang) return -1;
+    if (b.id === state.lang) return 1;
+    if (a.id === NEWEST_LANG_ID) return -1;
+    if (b.id === NEWEST_LANG_ID) return 1;
+    return 0;
+  });
   return `
     <div class="lang-popover-head">Choose a course · ${LANG_LIST.length} languages</div>
-    ${LANG_LIST.map(l => {
+    ${orderedLangs.map(l => {
       const s = langStats(l.id);
       return `<button class="lang-option ${l.id === state.lang ? 'active' : ''}" type="button" data-action="set-lang" data-lang="${l.id}" style="${languageFlagStyle(l.id)}">
         <span class="glyph-tile" aria-hidden="true">${esc(l.glyph)}</span>
-        <span class="lang-option-copy"><b>${esc(l.name)}</b><span>${esc(l.native)} · ${s.lessonsDone}/${s.lessonsTotal} lessons</span></span>
+        <span class="lang-option-copy"><b>${esc(l.name)}</b><span>${esc(l.native)} · ${s.lessonsDone}/${s.lessonsTotal} lessons${l.id === NEWEST_LANG_ID ? ' · New' : ''}</span></span>
         ${languageFlagChips(l.id)}
         ${l.id === state.lang ? icon('check', 'check') : ''}
       </button>`;
@@ -436,7 +443,7 @@ function renderOnboarding() {
         <span class="home-language-top"><span class="glyph-tile" aria-hidden="true">${esc(l.glyph)}</span><span class="country-flags" aria-label="${esc(LANGUAGE_FLAGS[l.id].label || l.region)}" title="${esc(l.region)}">${LANGUAGE_FLAGS[l.id].flags.map(([flag, country]) => `<span role="img" aria-label="${esc(country)} flag">${flag}</span>`).join('')}</span></span>
         <span><b>${esc(l.name)}</b><br><span>${esc(l.native)} · ${esc(l.writing)}</span></span>
         <span class="home-language-tagline">${esc(l.tagline)}</span>
-        <span class="home-language-cta">Start learning <span aria-hidden="true">→</span></span>
+        <span class="home-language-cta">${l.id === NEWEST_LANG_ID ? 'New course · ' : ''}Start learning <span aria-hidden="true">→</span></span>
       </button>`).join('')}
     </div>
     <p class="onboard-note">Pick a language to begin. Every language keeps its own progress. Audio uses your device’s speech engine; the studio will tell you what is available rather than pretend to score pronunciation.</p>

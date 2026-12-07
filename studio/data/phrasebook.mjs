@@ -10,11 +10,13 @@ import { NATIVE_BY_LANG, NATIVE_LANGS } from './phrasebook-native.mjs';
 import { SANSKRIT_PHRASE_EQUIVALENTS } from './phrasebook-sanskrit.mjs';
 import { PUNJABI_PHRASE_EQUIVALENTS } from './phrasebook-punjabi.mjs';
 import { CANADIAN_FRENCH_PHRASE_EQUIVALENTS } from './phrasebook-canadian-french.mjs';
+import { MONGOLIAN_PHRASE_EQUIVALENTS } from './phrasebook-mongolian.mjs';
+import { URDU_PHRASE_EQUIVALENTS } from './phrasebook-urdu.mjs';
 
 export const PHRASE_LANGS = [
   'english', 'english-us', 'hindi', 'marathi', 'bengali', 'telugu', 'odia', 'arabic',
   'chinese', 'portuguese', 'spanish', 'french', 'german', 'russian', 'japanese', 'korean', 'italian', 'gujarati',
-  'sanskrit', 'punjabi', 'canadian-french',
+  'sanskrit', 'punjabi', 'canadian-french', 'mongolian', 'urdu',
 ];
 
 export const PHRASES = [...PHRASES_A, ...PHRASES_B, ...PHRASES_C];
@@ -32,6 +34,12 @@ for (const p of PHRASES) {
   const canadianFrench = CANADIAN_FRENCH_PHRASE_EQUIVALENTS[p.id];
   if (!canadianFrench) throw new Error(`Canadian French phrasebook is missing "${p.id}".`);
   p.equivalents['canadian-french'] = { ...canadianFrench };
+  const mongolian = MONGOLIAN_PHRASE_EQUIVALENTS[p.id];
+  if (!mongolian) throw new Error(`Mongolian phrasebook is missing "${p.id}".`);
+  p.equivalents.mongolian = { ...mongolian };
+  const urdu = URDU_PHRASE_EQUIVALENTS[p.id];
+  if (!urdu) throw new Error(`Urdu phrasebook is missing "${p.id}".`);
+  p.equivalents.urdu = { ...urdu };
 }
 
 // Merge the native example and synonym metadata into each language equivalent.

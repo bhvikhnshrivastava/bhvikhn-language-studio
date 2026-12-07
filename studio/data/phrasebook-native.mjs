@@ -25,6 +25,8 @@ import { GUJARATI_NATIVE } from './phrasebook-native-gujarati.mjs';
 import { SANSKRIT_NATIVE } from './phrasebook-sanskrit.mjs';
 import { PUNJABI_NATIVE } from './phrasebook-punjabi.mjs';
 import { CANADIAN_FRENCH_NATIVE } from './phrasebook-canadian-french.mjs';
+import { MONGOLIAN_NATIVE } from './phrasebook-mongolian.mjs';
+import { URDU_NATIVE } from './phrasebook-native-urdu.mjs';
 
 export const NATIVE_BY_LANG = {
   'english-us': ENGLISH_US_NATIVE,
@@ -47,6 +49,8 @@ export const NATIVE_BY_LANG = {
   sanskrit: SANSKRIT_NATIVE,
   punjabi: PUNJABI_NATIVE,
   'canadian-french': CANADIAN_FRENCH_NATIVE,
+  mongolian: MONGOLIAN_NATIVE,
+  urdu: URDU_NATIVE,
 };
 
 export const NATIVE_LANGS = Object.keys(NATIVE_BY_LANG);

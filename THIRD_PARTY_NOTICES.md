@@ -1,8 +1,8 @@
 # Third-party notices
 
 BHVIKHN Language Studio has no JavaScript or CSS runtime dependencies. It does
-embed one font so that Odia text renders correctly even when the host system has
-no Odia font installed.
+embed two fonts so that Odia and Urdu text render correctly even when the host
+system has no suitable font installed.
 
 ## Noto Sans Oriya
 
@@ -11,8 +11,15 @@ no Odia font installed.
 - Project: <https://github.com/notofonts/oriya>
 - License: SIL Open Font License, Version 1.1
 
-The font is embedded as a base64 `@font-face` source in the generated HTML. It
-is distributed under the SIL Open Font License, Version 1.1, reproduced below.
+## Noto Nastaliq Urdu
+
+- File: `studio/src/noto-nastaliq-urdu.woff2`
+- Copyright 2022 The Noto Project Authors
+- Project: <https://github.com/notofonts/nastaliq>
+- License: SIL Open Font License, Version 1.1
+
+Both fonts are embedded as base64 `@font-face` sources in the generated HTML and
+are distributed under the SIL Open Font License, Version 1.1, reproduced below.
 
 ---
 

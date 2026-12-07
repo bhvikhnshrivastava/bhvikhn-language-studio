@@ -1,0 +1,78 @@
+/* ==========================================================================
+   Mongolian phrasebook
+   Natural Mongolian equivalents for the 32 British concepts, plus one native
+   example and two synonyms per concept. The British phrasebook stays the
+   concept source; this module makes Mongolian a phrasebook in its own right.
+   ========================================================================== */
+
+const E = (text, roman, note) => ({ text, roman, note });
+
+export const MONGOLIAN_PHRASE_EQUIVALENTS = {
+  'jolly-good': E('Маш сайн', 'mash sain', 'Warm, slightly emphatic approval; very common.'),
+  brilliant: E('Гайхалтай', 'gaikhaltai', 'Strong praise for something excellent.'),
+  smashing: E('Үнэхээр гоё', 'ünekheer goyo', 'Really lovely; warm and slightly old-fashioned praise.'),
+  cheers: E('Баярлалаа / Эрүүл мэнд', 'bayarlaalaa / erüül mend', 'Thanks in everyday use; Эрүүл мэнд! is the toast “to health”.'),
+  ta: E('Баярлалаа', 'bayarlaalaa', 'The ordinary word for thanks; a short tone makes it casual.'),
+  'fair-enough': E('Ойлголоо', 'oilgoloo', 'I understand; that is reasonable. Accepts an explanation.'),
+  chuffed: E('Маш их баяртай', 'mash ikh bayartai', 'Very pleased. Mongolian does not mark gender here.'),
+  gutted: E('Маш их сэтгэлээр унасан', 'mash ikh setgeleer unasan', 'Deeply disappointed or devastated.'),
+  knackered: E('Ядарч туйлдсан', 'yadarch tuildsan', 'Completely worn out.'),
+  peckish: E('Бага зэрэг өлсөж байна', 'baga zereg ölsöj baina', 'A little hungry.'),
+  'under-the-weather': E('Бие тааруу байна', 'biye taaruu baina', 'Slightly unwell; polite and neutral.'),
+  'over-the-moon': E('Тэнгэрт нисэх шиг баяртай', 'tengert nisekh shig bayartai', 'Literally “happy as if flying to the sky”; delighted.'),
+  'full-of-beans': E('Эрч хүчээр дүүрэн', 'erch khücheer düüren', 'Full of energy and high spirits.'),
+  dodgy: E('Сэжигтэй', 'sezhigtei', 'Suspicious or unreliable.'),
+  naff: E('Загваргүй', 'zagvargüi', 'Unfashionable or in poor taste.'),
+  cheeky: E('Зальтай', 'zaltai', 'Playfully bold or a little rude; tone decides whether it is affectionate.'),
+  'on-the-ball': E('Сэргэлэн', 'sergelen', 'Alert, quick and competent.'),
+  sorted: E('Шийдэгдсэн', 'shiidegdsen', 'Arranged, organised or solved.'),
+  cuppa: E('Нэг аяга цай', 'neg ayaga tsai', 'A cup of tea.'),
+  quid: E('Фунт', 'funt', 'A pound sterling; “фунт” is understood as British currency.'),
+  loo: E('Бие засах өрөө', 'biye zasakh öröö', 'Toilet; neutral and polite.'),
+  'piece-of-cake': E('Хялбархан', 'khyalbarkhan', 'Very easy.'),
+  'cost-a-bomb': E('Маш үнэтэй', 'mash ünetei', 'A very high price.'),
+  'bobs-your-uncle': E('Ингээд л боллоо', 'ingeed l bolloo', 'And that is it; the job is done.'),
+  'not-my-cup-of-tea': E('Надад таалагдахгүй байна', 'nadad taalagdakhgüi baina', 'It is not to my taste.'),
+  'throw-a-spanner-in-the-works': E('Төлөвлөгөөг эвдсэн', 'tölövlögöög evdsen', 'Ruined or disrupted the plan.'),
+  'take-the-mickey': E('Шоолж байна', 'shoolj baina', 'Teasing or making fun of someone.'),
+  fancy: E('Хүсэж байна', 'khüsej baina', 'I feel like it; I want it.'),
+  'chin-up': E('Сэтгэлээр бүү уна', 'setgeleer büü una', 'Do not be discouraged; keep your spirits up.'),
+  'raining-cats-and-dogs': E('Аадар бороо орж байна', 'aadar boroo orj baina', 'It is pouring with rain.'),
+  mate: E('Найз', 'naiz', 'Friend; “Найз аа” is a friendly way to address someone.'),
+  brolly: E('Шүхэр', 'shükher', 'An umbrella.'),
+};
+
+export const MONGOLIAN_NATIVE = {
+  'jolly-good': { example: 'Хоол маш сайн байсан.', exampleEn: 'The food was very good.', synonyms: ['маш сайн', 'гайхалтай'] },
+  brilliant: { example: 'Чиний санаа гайхалтай.', exampleEn: 'Your idea is brilliant.', synonyms: ['гайхалтай', 'шилдэг'] },
+  smashing: { example: 'Түүний шинэ кино үнэхээр гоё.', exampleEn: 'His new film is really lovely.', synonyms: ['гоё', 'сайхан'] },
+  cheers: { example: 'Тусласанд баярлалаа!', exampleEn: 'Thanks for the help!', synonyms: ['баярлалаа', 'талархаж байна'], register: 'Neutral · thanks' },
+  ta: { example: 'Энэ чиний кофе. Баярлалаа!', exampleEn: 'Here is your coffee. Thanks!', synonyms: ['баярлалаа', 'талархлаа'], register: 'Informal · thanks' },
+  'fair-enough': { example: 'Ойлголоо, зүгээр.', exampleEn: 'Fair enough, that is fine.', synonyms: ['ойлголоо', 'болно'] },
+  chuffed: { example: 'Би үр дүндээ маш их баяртай байна.', exampleEn: 'I am very pleased with my result.', synonyms: ['баяртай', 'баяр хөөртэй'] },
+  gutted: { example: 'Тоглолтод хожигдсондоо би маш их сэтгэлээр унасан.', exampleEn: 'I was devastated when we lost the match.', synonyms: ['сэтгэлээр унасан', 'гунигласан'] },
+  knackered: { example: 'Өнөөдөр ажлын дараа ядарч туйлдсан.', exampleEn: 'I am completely worn out after work today.', synonyms: ['ядарсан', 'турж эцсэн'], register: 'Informal · tired' },
+  peckish: { example: 'Би бага зэрэг өлсөж байна.', exampleEn: 'I am a little hungry.', synonyms: ['өлсөж байна', 'хоол идэх хүсэлтэй'], register: 'Neutral · descriptive' },
+  'under-the-weather': { example: 'Өнөөдөр бие тааруу байна.', exampleEn: 'I am a little unwell today.', synonyms: ['бие тааруу', 'өвдөж байна'], register: 'Polite · neutral' },
+  'over-the-moon': { example: 'Шинэ ажилд орсондоо би тэнгэрт нисэх шиг баяртай байна.', exampleEn: 'I am over the moon about starting the new job.', synonyms: ['маш их баяртай', 'баяр хөөрөөр дүүрэн'] },
+  'full-of-beans': { example: 'Хүүхдүүд эрч хүчээр дүүрэн байна.', exampleEn: 'The children are full of energy.', synonyms: ['эрч хүчтэй', 'сэргэлэн'] },
+  dodgy: { example: 'Тэр дэлгүүр бага зэрэг сэжигтэй санагдсан.', exampleEn: 'That shop seemed a little suspicious.', synonyms: ['сэжигтэй', 'эргэлзээтэй'], register: 'Neutral · descriptive' },
+  naff: { example: 'Энэ хуучин загвар нь загваргүй харагдаж байна.', exampleEn: 'This old design looks unfashionable.', synonyms: ['загваргүй', 'муухай'] },
+  cheeky: { example: 'Тэр хүүхэд үнэхээр зальтай.', exampleEn: 'That child is really cheeky.', synonyms: ['зальтай', 'дэгжин'], register: 'Informal · affectionate' },
+  'on-the-ball': { example: 'Ажилчид маш сэргэлэн байна.', exampleEn: 'The staff are very alert and capable.', synonyms: ['сэргэлэн', 'чадварлаг'] },
+  sorted: { example: 'Тасалбарын асуудал шийдэгдсэн.', exampleEn: 'The ticket issue is sorted.', synonyms: ['шийдэгдсэн', 'бэлэн'] },
+  cuppa: { example: 'Одоо нэг аяга цай ууцгаая.', exampleEn: 'Let us have a cup of tea now.', synonyms: ['цай', 'аяга цай'], register: 'Neutral · everyday' },
+  quid: { example: 'Энэ хорин фунт болсон.', exampleEn: 'It cost twenty pounds.', synonyms: ['фунт', 'британий мөнгө'], register: 'Money · common' },
+  loo: { example: 'Бие засах өрөө хаана байна?', exampleEn: 'Where is the toilet?', synonyms: ['бие засах өрөө', 'жорлон'], register: 'Neutral · polite' },
+  'piece-of-cake': { example: 'Шалгалт хялбархан байсан.', exampleEn: 'The exam was very easy.', synonyms: ['хялбар', 'амархан'], literal: '“Маш хялбар” — бялуу гэсэн үг биш.' },
+  'cost-a-bomb': { example: 'Тэр зочид буудал маш үнэтэй байсан.', exampleEn: 'That hotel was very expensive.', synonyms: ['маш үнэтэй', 'үнэтэй'] },
+  'bobs-your-uncle': { example: 'Үүнийг зууханд хий — ингээд л боллоо.', exampleEn: 'Put it in the oven — and that is it.', synonyms: ['боллоо', 'бэлэн боллоо'] },
+  'not-my-cup-of-tea': { example: 'Надад дуурь таалагдахгүй байна.', exampleEn: 'I do not like opera.', synonyms: ['таалагдахгүй', 'сонирхолгүй'], register: 'Neutral · polite' },
+  'throw-a-spanner-in-the-works': { example: 'Бороо бидний төлөвлөгөөг эвдсэн.', exampleEn: 'The rain disrupted our plan.', synonyms: ['төлөвлөгөөг эвдэх', 'саад хийх'] },
+  'take-the-mickey': { example: 'Тэд түүнийг үргэлж шоолдог.', exampleEn: 'They always tease him.', synonyms: ['шоолох', 'дэгээдэх'], register: 'Informal · teasing' },
+  fancy: { example: 'Би нэг аяга цай уухыг хүсэж байна.', exampleEn: 'I feel like a cup of tea.', synonyms: ['хүсэж байна', 'дуртай'], register: 'Neutral · common' },
+  'chin-up': { example: 'Сэтгэлээр бүү уна, бүх юм сайжирна.', exampleEn: 'Chin up; everything will get better.', synonyms: ['сэтгэлээр бүү уна', 'тэвчээртэй бай'], register: 'Encouraging · common' },
+  'raining-cats-and-dogs': { example: 'Гадаа аадар бороо орж байна.', exampleEn: 'It is pouring with rain outside.', synonyms: ['аадар бороо', 'их бороо'], literal: '“Аадар бороо” — муур, нохой биш.' },
+  mate: { example: 'Сайн уу найз аа, юу байна?', exampleEn: 'Hey mate, what is happening?', synonyms: ['найз', 'нөхөр'], register: 'Colloquial · friendly' },
+  brolly: { example: 'Шүхрээ ав, бороо орох гэж байна.', exampleEn: 'Take an umbrella; it is going to rain.', synonyms: ['шүхэр', 'борооны шүхэр'] },
+};

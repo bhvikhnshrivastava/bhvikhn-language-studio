@@ -22,6 +22,16 @@ import {
   CANADIAN_FRENCH_PRON, CANADIAN_FRENCH_GRAMMAR, CANADIAN_FRENCH_VARIANT,
   CANADIAN_FRENCH_NUMBERS, CANADIAN_FRENCH_SENTENCES, CANADIAN_FRENCH_VOCAB,
 } from './canadian-french.mjs';
+import {
+  MONGOLIAN_META, MONGOLIAN_SCRIPT, MONGOLIAN_FOCUS, MONGOLIAN_PRON,
+  MONGOLIAN_GRAMMAR, MONGOLIAN_VARIANT, MONGOLIAN_NUMBERS,
+  MONGOLIAN_SENTENCES, MONGOLIAN_VOCAB,
+} from './mongolian.mjs';
+import {
+  URDU_META, URDU_SCRIPT, URDU_FOCUS, URDU_PRON,
+  URDU_GRAMMAR, URDU_VARIANT, URDU_NUMBERS,
+  URDU_SENTENCES, URDU_VOCAB,
+} from './urdu.mjs';
 
 const dataDir = path.dirname(fileURLToPath(import.meta.url));
 const base = JSON.parse(fs.readFileSync(path.join(dataDir, 'base.json'), 'utf8'));
@@ -29,7 +39,7 @@ const base = JSON.parse(fs.readFileSync(path.join(dataDir, 'base.json'), 'utf8')
 const ORDER = [
   'english', 'english-us', 'hindi', 'marathi', 'bengali', 'telugu', 'odia', 'arabic',
   'chinese', 'portuguese', 'spanish', 'french', 'german', 'russian', 'japanese', 'korean', 'italian', 'gujarati',
-  'sanskrit', 'punjabi', 'canadian-french',
+  'sanskrit', 'punjabi', 'canadian-french', 'mongolian', 'urdu',
 ];
 
 const META = {
@@ -127,37 +137,46 @@ const META = {
   sanskrit: SANSKRIT_META,
   punjabi: PUNJABI_META,
   'canadian-french': CANADIAN_FRENCH_META,
+  mongolian: MONGOLIAN_META,
+  urdu: URDU_META,
 };
 
-const newIds = ['chinese', 'portuguese', 'italian', 'odia', 'english-us', 'gujarati', 'sanskrit', 'punjabi', 'canadian-french'];
+const newIds = ['chinese', 'portuguese', 'italian', 'odia', 'english-us', 'gujarati', 'sanskrit', 'punjabi', 'canadian-french', 'mongolian', 'urdu'];
 
 const SENTENCE_SOURCE = {
   ...NEW_SENTENCES, ...PACK_SENTENCES,
   sanskrit: SANSKRIT_SENTENCES, punjabi: PUNJABI_SENTENCES, 'canadian-french': CANADIAN_FRENCH_SENTENCES,
+  mongolian: MONGOLIAN_SENTENCES, urdu: URDU_SENTENCES,
 };
 const VOCAB_SOURCE = {
   ...NEW_VOCAB, ...PACK_VOCAB,
   sanskrit: SANSKRIT_VOCAB, punjabi: PUNJABI_VOCAB, 'canadian-french': CANADIAN_FRENCH_VOCAB,
+  mongolian: MONGOLIAN_VOCAB, urdu: URDU_VOCAB,
 };
 const SCRIPT_SOURCE = {
   ...SCRIPT_NEW, ...PACK_SCRIPT,
   sanskrit: SANSKRIT_SCRIPT, punjabi: PUNJABI_SCRIPT, 'canadian-french': CANADIAN_FRENCH_SCRIPT,
+  mongolian: MONGOLIAN_SCRIPT, urdu: URDU_SCRIPT,
 };
 const FOCUS_SOURCE = {
   ...FOCUS, ...PACK_FOCUS,
   sanskrit: SANSKRIT_FOCUS, punjabi: PUNJABI_FOCUS, 'canadian-french': CANADIAN_FRENCH_FOCUS,
+  mongolian: MONGOLIAN_FOCUS, urdu: URDU_FOCUS,
 };
 const PRON_SOURCE = {
   ...PRON, ...PACK_PRON,
   sanskrit: SANSKRIT_PRON, punjabi: PUNJABI_PRON, 'canadian-french': CANADIAN_FRENCH_PRON,
+  mongolian: MONGOLIAN_PRON, urdu: URDU_PRON,
 };
 const GRAMMAR_SOURCE = {
   ...GRAMMAR, ...PACK_GRAMMAR,
   sanskrit: SANSKRIT_GRAMMAR, punjabi: PUNJABI_GRAMMAR, 'canadian-french': CANADIAN_FRENCH_GRAMMAR,
+  mongolian: MONGOLIAN_GRAMMAR, urdu: URDU_GRAMMAR,
 };
 const VARIANT_SOURCE = {
   ...VARIANT_NOTES, ...PACK_VARIANT,
   punjabi: PUNJABI_VARIANT, 'canadian-french': CANADIAN_FRENCH_VARIANT,
+  mongolian: MONGOLIAN_VARIANT, urdu: URDU_VARIANT,
 };
 
 const NUMBERS_NEW = {
@@ -169,6 +188,7 @@ const NUMBERS_NEW = {
 const NUMBERS_SOURCE = {
   ...NUMBERS_NEW, ...PACK_NUMBERS,
   sanskrit: SANSKRIT_NUMBERS, punjabi: PUNJABI_NUMBERS, 'canadian-french': CANADIAN_FRENCH_NUMBERS,
+  mongolian: MONGOLIAN_NUMBERS, urdu: URDU_NUMBERS,
 };
 
 const SENTENCE_FIX = {
@@ -752,7 +772,7 @@ const course = {
   version: 3,
   built: new Date().toISOString(),
   title: 'BHVIKHN Language Studio',
-  subtitle: 'An English-first studio for twenty-one languages',
+  subtitle: 'An English-first studio for twenty-three languages',
   languageOrder: ORDER,
   languages,
   sentences,

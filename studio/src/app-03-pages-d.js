@@ -218,7 +218,7 @@ function pageSettings(page) {
     <aside class="stack">
       <div class="card">
         <div class="kicker">Active course</div>
-        <div class="row mt8"><span class="glyph-tile lg" aria-hidden="true">${esc(l.glyph)}</span><div><b class="serif" style="font-size:20px">${esc(l.name)}</b><div class="tiny muted">${esc(l.native)} · ${esc(l.family)}</div></div></div>
+        <div class="row mt8"><span class="glyph-tile lg" aria-hidden="true" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.glyph)}</span><div><b class="serif" style="font-size:20px">${esc(l.name)}</b><div class="tiny muted"><span lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.native)}</span> · ${esc(l.family)}</div></div></div>
         <div class="divider"></div>
         <div class="row"><span class="pill line">${esc(l.writing)}</span><span class="pill line">${l.dir === 'rtl' ? 'Right to left' : 'Left to right'}</span><span class="pill line">${esc(l.tts)}</span></div>
         <p class="small muted mt12" style="line-height:1.6">${esc(l.note)}</p>

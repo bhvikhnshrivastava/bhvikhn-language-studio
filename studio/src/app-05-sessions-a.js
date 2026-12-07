@@ -444,7 +444,7 @@ function vocabBodyHtml() {
       ${session.flashRevealed ? `
         <div class="divider" style="width:100%;margin:14px 0 10px"></div>
         <div class="session-english" style="font-size:24px;color:var(--ink)">${esc(glossFor(w, l.id))}</div>
-        ${ex ? `<div class="example-box" style="width:100%;margin-top:12px"><div class="native ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}">${esc(ex.t[l.id][0])}</div>${hasRoman() ? `<div class="roman">${esc(ex.t[l.id][1])}</div>` : ''}<div class="en">${esc(glossFor(ex, l.id))}</div></div>` : ''}
+        ${ex ? `<div class="example-box" style="width:100%;margin-top:12px"><div class="native ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(ex.t[l.id][0])}</div>${hasRoman() ? `<div class="roman">${esc(ex.t[l.id][1])}</div>` : ''}<div class="en">${esc(glossFor(ex, l.id))}</div></div>` : ''}
         <div class="builder-note" style="width:100%;margin-top:12px">${icon('info')}<div>Grade your own recall. This decides the next review date — be honest rather than optimistic.</div></div>` : `
         <div class="builder-note" style="width:100%;margin-top:14px">${icon('info')}<div>Say the word, recall the meaning, then reveal. The grade you choose sets the next interval.</div></div>`}
     </div>

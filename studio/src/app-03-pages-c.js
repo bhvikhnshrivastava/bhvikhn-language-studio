@@ -115,7 +115,7 @@ function pageSpeaking(page) {
           const entry = s.t[l.id];
           return `<div class="audio-row">
             <button class="audio-btn" type="button" data-action="speak" data-text="${esc(entry[0])}" data-lang="${l.id}" aria-label="Hear the line">${icon('volume')}</button>
-            <div class="audio-row-copy"><b dir="${l.dir}">${esc(entry[0])}</b><span>${esc(glossFor(s, l.id))}</span></div>
+            <div class="audio-row-copy"><b dir="${l.dir}" lang="${esc(l.tts)}">${esc(entry[0])}</b><span>${esc(glossFor(s, l.id))}</span></div>
             <button class="btn btn-ghost btn-sm" type="button" data-action="start-speak-one" data-id="${s.id}">Try ${icon('chevron')}</button>
           </div>`;
         }).join('')}
@@ -214,7 +214,7 @@ function reviewWordRows() {
   if (!list.length) return `<div class="empty-inline">No words in this status for ${esc(l.name)} yet.</div>`;
   return list.map(({ w, st }) => `<div class="review-row">
     <button class="audio-btn" type="button" data-action="speak" data-text="${esc(w.t[l.id][0])}" data-lang="${l.id}" aria-label="Play word">${icon('volume')}</button>
-    <span style="flex:1;min-width:0"><span class="target" dir="${l.dir}">${esc(w.t[l.id][0])}</span><span class="en">${esc(glossFor(w, l.id))}</span><br><span class="tiny muted">${esc(w.category)} · ${esc(dueLabel(st))}</span></span>
+    <span style="flex:1;min-width:0"><span class="target" dir="${l.dir}" lang="${esc(l.tts)}">${esc(w.t[l.id][0])}</span><span class="en">${esc(glossFor(w, l.id))}</span><br><span class="tiny muted">${esc(w.category)} · ${esc(dueLabel(st))}</span></span>
     ${statusPill(st)}
     <button class="btn btn-ghost btn-sm" data-action="open-word" data-id="${w.id}">Open</button>
   </div>`).join('');

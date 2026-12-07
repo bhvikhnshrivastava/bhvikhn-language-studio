@@ -62,7 +62,7 @@ function pictureTopicCardHtml(topic) {
   return `<article class="pb-topic tone-${esc(topic.tone || 'violet')} ${active ? 'is-active' : ''}" role="button" tabindex="0" data-action="picture-topic" data-id="${esc(topic.id)}" aria-pressed="${active}" aria-label="Show ${esc(pictureTopicLabel(topic.id, l.id))} words">
     <div class="pb-topic-top">
       <span class="pb-topic-emoji" aria-hidden="true">${topic.icon}</span>
-      <span class="pb-topic-domain">${esc(pictureDomainLabel(topic.domain, l.id))}</span>
+      <span class="pb-topic-domain" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(pictureDomainLabel(topic.domain, l.id))}</span>
     </div>
     <h3 dir="${l.dir}" lang="${esc(l.tts)}">${esc(pictureTopicLabel(topic.id, l.id))}</h3>
     <p>${esc(topic.description)}</p>
@@ -93,7 +93,7 @@ function pictureWordCardHtml(item) {
       <div class="pb-word-en">${esc(item.en)}</div>
     </div>
     <div class="pb-word-foot">
-      <span>${esc(pictureTopicLabel(item.topic, l.id))}</span>
+      <span lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(pictureTopicLabel(item.topic, l.id))}</span>
       ${audioBtn(entry[0], l.id)}
     </div>
   </article>`;
@@ -150,7 +150,7 @@ function pictureDomainChipsHtml() {
     <button class="pb-domain-chip ${all ? 'is-active' : ''}" type="button" data-action="picture-domain" data-id="all" aria-pressed="${all}">${icon('star')} All domains <span class="pb-domain-count">${PICTURE_WORDS.length}</span></button>
     ${PICTURE_DOMAINS.map(domain => {
       const active = UI.pictureDomain === domain.id;
-      return `<button class="pb-domain-chip ${active ? 'is-active' : ''}" type="button" data-action="picture-domain" data-id="${esc(domain.id)}" aria-pressed="${active}">${icon(domain.icon || 'star')} ${esc(pictureText(domain, l.id))} <span class="pb-domain-count">${pictureDomainWordCount(domain.id)}</span></button>`;
+      return `<button class="pb-domain-chip ${active ? 'is-active' : ''}" type="button" data-action="picture-domain" data-id="${esc(domain.id)}" aria-pressed="${active}">${icon(domain.icon || 'star')} <span lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(pictureText(domain, l.id))}</span> <span class="pb-domain-count">${pictureDomainWordCount(domain.id)}</span></button>`;
     }).join('')}
   </div>`;
 }
@@ -337,10 +337,10 @@ function pageSimpleStart(page) {
     <div class="simple-rule-copy">
       <div class="kicker">The one-language rule</div>
       <h2>Stay with one language for thirty days.</h2>
-      <p>You are learning <b>${esc(l.native)}</b> now. The studio keeps a separate record for every language, so waiting loses nothing. Switching every day is what makes ${LANG_LIST.length} languages feel impossible.</p>
+      <p>You are learning <b lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.native)}</b> now. The studio keeps a separate record for every language, so waiting loses nothing. Switching every day is what makes ${LANG_LIST.length} languages feel impossible.</p>
     </div>
     <div class="simple-focus">
-      <span class="glyph-tile" aria-hidden="true">${esc(l.glyph)}</span>
+      <span class="glyph-tile" aria-hidden="true" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.glyph)}</span>
       <div class="simple-focus-copy"><b>${esc(l.name)}</b><span>${esc(l.writing)} · ${esc(l.region)}</span></div>
       <button class="btn btn-secondary btn-sm" data-action="go" data-route="languages">See all ${LANG_LIST.length}</button>
     </div>

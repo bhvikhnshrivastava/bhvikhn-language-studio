@@ -25,11 +25,21 @@ import {
   CANADIAN_FRENCH_PICTURE_DOMAIN_LABELS,
   CANADIAN_FRENCH_PICTURE_TOPIC_LABELS,
 } from './picturebook-canadian-french.mjs';
+import {
+  MONGOLIAN_PICTURE_WORDS,
+  MONGOLIAN_PICTURE_DOMAIN_LABELS,
+  MONGOLIAN_PICTURE_TOPIC_LABELS,
+} from './picturebook-mongolian.mjs';
+import {
+  URDU_PICTURE_WORDS,
+  URDU_PICTURE_DOMAIN_LABELS,
+  URDU_PICTURE_TOPIC_LABELS,
+} from './picturebook-urdu.mjs';
 
 export const PICTURE_LANGS = [
   'english', 'english-us', 'hindi', 'marathi', 'bengali', 'telugu', 'odia', 'arabic',
   'chinese', 'portuguese', 'spanish', 'french', 'german', 'russian', 'japanese', 'korean', 'italian', 'gujarati',
-  'sanskrit', 'punjabi', 'canadian-french',
+  'sanskrit', 'punjabi', 'canadian-french', 'mongolian', 'urdu',
 ];
 
 const WORD_MODULES = {
@@ -59,6 +69,8 @@ const NEW_PICTUREBOOKS = [
   { id: 'sanskrit', name: 'Sanskrit', words: SANSKRIT_PICTURE_WORDS, domains: SANSKRIT_PICTURE_DOMAIN_LABELS, topics: SANSKRIT_PICTURE_TOPIC_LABELS },
   { id: 'punjabi', name: 'Punjabi', words: PUNJABI_PICTURE_WORDS, domains: PUNJABI_PICTURE_DOMAIN_LABELS, topics: PUNJABI_PICTURE_TOPIC_LABELS },
   { id: 'canadian-french', name: 'Canadian French', words: CANADIAN_FRENCH_PICTURE_WORDS, domains: CANADIAN_FRENCH_PICTURE_DOMAIN_LABELS, topics: CANADIAN_FRENCH_PICTURE_TOPIC_LABELS },
+  { id: 'mongolian', name: 'Mongolian', words: MONGOLIAN_PICTURE_WORDS, domains: MONGOLIAN_PICTURE_DOMAIN_LABELS, topics: MONGOLIAN_PICTURE_TOPIC_LABELS },
+  { id: 'urdu', name: 'Urdu', words: URDU_PICTURE_WORDS, domains: URDU_PICTURE_DOMAIN_LABELS, topics: URDU_PICTURE_TOPIC_LABELS },
 ];
 for (const pack of NEW_PICTUREBOOKS) {
   for (const domain of PICTURE_DOMAINS) {

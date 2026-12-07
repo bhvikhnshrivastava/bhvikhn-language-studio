@@ -1,12 +1,12 @@
 # BHVIKHN Language Studio
 
-An English-first, offline language studio for **21 languages**, packaged as one
+An English-first, offline language studio for **23 languages**, packaged as one
 self-contained HTML file. It brings scripts, vocabulary, sentences, grammar,
 conversations, listening, speaking, quizzes, revision and honest progress
-together — and includes **21 phrasebooks** built on a 32-phrase British idioms
+together — and includes **23 phrasebooks** built on a 32-phrase British idioms
 and slang collection, each with meanings, register notes, examples, synonyms and
 natural equivalents in every course language, plus a **160-word children's
-picture dictionary** localised in all 21 languages. A **Simple Start** page turns
+picture dictionary** localised in all 23 languages. A **Simple Start** page turns
 the same material into a ten-minute daily loop for anyone who does not know where
 to begin.
 
@@ -20,13 +20,13 @@ to begin.
 
 | Area | Content |
 | --- | --- |
-| Languages | 21 courses, including English (UK), American English, Canadian French and 18 further languages |
+| Languages | 23 courses, including English (UK), American English, Canadian French, Mongolian, Urdu and 18 further languages |
 | Simple Start | A ten-minute daily loop: 6 sounds, 5 words, 3 lines and 2 spoken lines |
 | Learning path | 4 stages, 12 units, 41 lessons |
 | Core language data | 91 sentences, 62 core words, 8 conversations |
 | English word bank | 698 A1 entries, organised by topic and source |
-| Phrasebooks | 21 phrasebooks, one per language: 32 shared phrases, 6 categories, 96 British examples, 672 equivalents |
-| Picture dictionary | 16 learning domains, 20 child topics, 160 words, 3,360 localised entries |
+| Phrasebooks | 23 phrasebooks, one per language: 32 shared phrases, 6 categories, 96 British examples, 736 equivalents |
+| Picture dictionary | 16 learning domains, 20 child topics, 160 words, 3,680 localised entries |
 | Practice | Vocabulary, word bank, sentence reading, picture dictionary quizzes, grammar, conversations, listening, speaking, quizzes, revision |
 | Progress | Local, answer-based records with spaced review; no invented fluency score |
 | Interface | Responsive light/dark/system themes, large-text option, keyboard search |
@@ -63,14 +63,18 @@ progress page.
 | Sanskrit | संस्कृतम् | LTR | India (simple modern Sanskrit) |
 | Punjabi | ਪੰਜਾਬੀ | LTR | Punjab, India & Pakistan |
 | Canadian French | Français canadien | LTR | Canada (Quebec-centred) |
+| Mongolian | Монгол хэл | LTR | Mongolia (Khalkha) |
+| Urdu | اردو | RTL | Pakistan & India (Nastaliq) |
 
-Arabic is rendered right-to-left. The other target scripts are left-to-right.
-Romanisation can be shown or hidden in Settings.
+Arabic and Urdu are rendered right-to-left. The other target scripts are
+left-to-right. Romanisation can be shown or hidden in Settings.
 
 If a device has no Sanskrit or Punjabi voice, the studio uses the Hindi voice as
 the closest fallback. Canadian French asks for `fr-CA` and falls back to a French
-voice when no Canadian voice is installed. The interface says when a fallback is
-in use.
+voice when no Canadian voice is installed. Mongolian asks for `mn-MN`; if no
+Mongolian voice is installed, the browser default is used. Urdu asks for `ur-PK`
+and falls back to a Hindi voice, then the browser default, when no Urdu voice is
+installed. The interface says when a fallback is in use.
 
 ## Simple Start
 
@@ -86,8 +90,8 @@ loop built from real course material, not a separate beginner syllabus:
 
 After the four steps the page says to stop. A seven-day starter menu links to the
 real 41-lesson path, with review on the seventh day. Every course, including
-Sanskrit, Punjabi and Canadian French, uses the same loop and the same core
-lessons. Progress stays separate per language, so changing focus later loses
+Sanskrit, Punjabi, Canadian French, Mongolian and Urdu, uses the same loop and the same
+core lessons. Progress stays separate per language, so changing focus later loses
 nothing.
 
 ## The British phrasebook
@@ -104,7 +108,7 @@ Each of the 32 phrases includes:
 - a **usage** note explaining tone, setting and when to avoid it;
 - three worked **examples** with context;
 - **synonyms** and links to related phrases;
-- a **natural equivalent in all 21 course languages**, each with target text,
+- a **natural equivalent in all 23 course languages**, each with target text,
   romanisation and a short note.
 
 The page supports free-text search, category filters, a comparison-language
@@ -121,7 +125,7 @@ note says so.
 
 The British collection is the concept source, but the phrasebook is not
 English-only. The language selector switches the whole page to a phrasebook in
-any of the 21 course languages. Each of the 20 non-British phrasebooks keeps the
+any of the 23 course languages. Each of the 22 non-British phrasebooks keeps the
 same 32 concepts and adds, for every phrase:
 
 - the **natural phrase in that language**, with romanisation where the script
@@ -131,8 +135,8 @@ same 32 concepts and adds, for every phrase:
 - two **native synonyms**;
 - a **register override** where the British label would mislead.
 
-That is 640 native phrase entries (20 languages × 32 phrases) on top of the
-British source. Switching the comparison language still shows all 21
+That is 704 native phrase entries (22 languages × 32 phrases) on top of the
+British source. Switching the comparison language still shows all 23
 equivalents side by side, and the phrase quiz follows the selected phrasebook.
 
 ## Children's picture dictionary
@@ -149,13 +153,13 @@ A separate first-words area introduces younger learners to **160 words** across
   digital literacy, and environmental awareness.
 
 Every word has an **emoji picture cue** and a localised headword, romanisation
-and audio in **all 21 languages** — 3,360 localised entries in total. Topics link
+and audio in **all 23 languages** — 3,680 localised entries in total. Topics link
 to more than one curriculum domain, so all 16 domain filters return words without
 duplicating content.
 
 The page supports domain and topic filters, free-text search across every
 language, a random word, spoken audio and a word overlay that compares the same
-word in all 21 languages. Each topic can be practised with an eight-question
+word in all 23 languages. Each topic can be practised with an eight-question
 quiz; a mixed picture quiz draws from the whole dictionary. Picture results and
 recently opened words also appear in the global search.
 
@@ -196,7 +200,7 @@ The build validates the data and writes both:
 
 It fails loudly if the language, sentence, word-bank, phrasebook or picture
 dictionary counts regress, if IDs are duplicated, if a phrase links to a missing
-phrase, if any phrase is missing one of the 21 equivalents, if a picture word is
+phrase, if any phrase is missing one of the 23 equivalents, if a picture word is
 missing a translation, or if a curriculum domain has no topic.
 
 To regenerate the course data first:
@@ -227,7 +231,8 @@ node studio/build.mjs
 │  │  ├─ app-05-sessions-*.js    # Quizzes, listening, speaking, revision
 │  │  ├─ app-06-main.js          # Events, keyboard, boot
 │  │  ├─ styles.css              # Light/dark responsive styles
-│  │  └─ noto-sans-oriya.woff2   # Embedded Odia font (OFL 1.1)
+│  │  ├─ noto-sans-oriya.woff2   # Embedded Odia font (OFL 1.1)
+│  │  └─ noto-nastaliq-urdu.woff2 # Embedded Urdu Nastaliq font (OFL 1.1)
 │  ├─ data/
 │  │  ├─ base.json               # Base sentence and word data
 │  │  ├─ course.json             # Generated course data used by the build
@@ -236,6 +241,8 @@ node studio/build.mjs
 │  │  ├─ enrichment.mjs          # Script, pronunciation and grammar enrichment
 │  │  ├─ new-languages.mjs       # Additional language data
 │  │  ├─ new-packs.mjs           # Additional language packs
+│  │  ├─ mongolian.mjs           # Mongolian course data
+│  │  ├─ urdu.mjs                # Urdu course data
 │  │  ├─ phrasebook*.mjs         # British phrasebook data and native phrasebook metadata
 │  │  └─ picturebook*.mjs        # Picture dictionary domains, topics and 160 localised words
 │  └─ dist/
@@ -275,8 +282,12 @@ needed.
   Punjabi uses standard Majhi Punjabi and polite ਤੁਸੀਂ forms, and its three tones
   are explained rather than reduced to spelling. Canadian French is centred on
   Quebec usage and is a separate course from French, not a relabelled copy.
-  Regional accents and vocabulary still vary beyond what any single course can
-  show.
+  Mongolian uses standard Khalkha Mongolian in Cyrillic, with polite та forms;
+  vowel harmony and the rounded vowels ө and ү are explained from the start.
+  Urdu uses modern standard Urdu in Nastaliq, with polite آپ forms; the
+  masculine speaker form is used in some example sentences, and the variant note
+  gives the feminine form. Regional accents and vocabulary still vary beyond
+  what any single course can show.
 - Emoji are visual cues, not technical illustrations. Picture quizzes test word
   recognition, not pronunciation or spelling.
 - Speech is device text-to-speech, not recorded audio, and the studio does not
@@ -288,9 +299,9 @@ needed.
 
 ## Third-party notices
 
-The only bundled third-party asset is the **Noto Sans Oriya** font, copyright
-2022 The Noto Project Authors, licensed under the SIL Open Font License 1.1.
-The full notice and license text are in
+The bundled third-party assets are the **Noto Sans Oriya** and **Noto Nastaliq
+Urdu** fonts, copyright 2022 The Noto Project Authors, licensed under the SIL
+Open Font License 1.1. The full notice and license text are in
 [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md).
 
 There are no JavaScript or CSS runtime dependencies.
@@ -298,5 +309,5 @@ There are no JavaScript or CSS runtime dependencies.
 ## License
 
 No open-source license has been added yet. The source and content are
-© 2026 Bhvikhn Shrivastava. The embedded Noto Sans Oriya font remains under the
-SIL Open Font License 1.1; see `THIRD_PARTY_NOTICES.md`.
+© 2026 Bhvikhn Shrivastava. The embedded Noto Sans Oriya and Noto Nastaliq Urdu
+fonts remain under the SIL Open Font License 1.1; see `THIRD_PARTY_NOTICES.md`.
