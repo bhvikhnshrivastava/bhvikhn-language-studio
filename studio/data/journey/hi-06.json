@@ -1,0 +1,403 @@
+{
+  "id": "hi-06",
+  "number": 6,
+  "chapter": "words",
+  "stage": "words",
+  "title": "Numbers 1-5",
+  "subtitle": "एक, दो, तीन, चार, पाँच",
+  "minutes": 12,
+  "goal": "Hear a number from one to five and point to the right quantity.",
+  "canDo": [
+    "I can count from एक to पाँच.",
+    "I can point to the number I hear.",
+    "I can say तीन and पाँच."
+  ],
+  "newWords": [
+    "n1",
+    "n2",
+    "n3",
+    "n4",
+    "n5"
+  ],
+  "reviewWords": [
+    "f1",
+    "f2",
+    "f3",
+    "f4"
+  ],
+  "teacher": {
+    "materials": "Five small objects: spoons, blocks, mangoes, anything. This screen, sound on.",
+    "setUp": "Put the objects between you. Count them out loud, touching each one.",
+    "say": [
+      "Listen. एक. One.",
+      "Listen. दो. Two.",
+      "Count with me: एक, दो, तीन, चार, पाँच."
+    ],
+    "point": "Point to each object as you say the number. Then let the learner touch and count.",
+    "wait": 3,
+    "praise": [
+      "वाह! You counted",
+      "शाबाश! That was तीन."
+    ],
+    "correct": [
+      "Let us touch each one again: एक, दो, तीन.",
+      "Almost. पाँच is the last one, with a nasal vowel."
+    ],
+    "ifTricky": "If the learner loses count, use only three objects. Add four and five later.",
+    "stop": "Stop at five. Do not introduce six today.",
+    "notes": {
+      "adult": "Count your own fingers or objects. Keep the sounds slow and even.",
+      "child-adult": "Hold the child's finger and touch each object together, then let go.",
+      "child": "Ask the child to bring five small toys and count them in Hindi.",
+      "class": "Five children hold up one finger each; the group counts them in order."
+    }
+  },
+  "steps": [
+    {
+      "id": "warm-listen",
+      "type": "listen",
+      "title": "First, what you know",
+      "prompt": "Before anything new: press play, then point to each one you remember.",
+      "items": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "repeat": 1,
+      "review": true,
+      "warmup": true
+    },
+    {
+      "id": "warm-point",
+      "type": "point",
+      "title": "Find the one you know",
+      "prompt": "Listen, then tap the word or letter from an earlier lesson.",
+      "rounds": [
+        {
+          "say": "माँ",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "f1",
+              "text": "माँ",
+              "sub": "mother",
+              "emoji": "👩"
+            },
+            {
+              "value": "f2",
+              "text": "पापा",
+              "sub": "father",
+              "emoji": "👨"
+            },
+            {
+              "value": "f3",
+              "text": "दादी",
+              "sub": "grandmother",
+              "emoji": "👵"
+            }
+          ],
+          "answer": "f1"
+        },
+        {
+          "say": "पापा",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "f2",
+              "text": "पापा",
+              "sub": "father",
+              "emoji": "👨"
+            },
+            {
+              "value": "f3",
+              "text": "दादी",
+              "sub": "grandmother",
+              "emoji": "👵"
+            },
+            {
+              "value": "f4",
+              "text": "दादा",
+              "sub": "grandfather",
+              "emoji": "👴"
+            }
+          ],
+          "answer": "f2"
+        },
+        {
+          "say": "दादी",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "f3",
+              "text": "दादी",
+              "sub": "grandmother",
+              "emoji": "👵"
+            },
+            {
+              "value": "f4",
+              "text": "दादा",
+              "sub": "grandfather",
+              "emoji": "👴"
+            },
+            {
+              "value": "f1",
+              "text": "माँ",
+              "sub": "mother",
+              "emoji": "👩"
+            }
+          ],
+          "answer": "f3"
+        }
+      ],
+      "review": true,
+      "warmup": true
+    },
+    {
+      "type": "listen",
+      "title": "Count with me",
+      "prompt": "Press play. Hold up a finger for each number you hear.",
+      "items": [
+        "n1",
+        "n2",
+        "n3",
+        "n4",
+        "n5"
+      ],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Show me the number",
+      "prompt": "Listen, then tap the digit you hear.",
+      "rounds": [
+        {
+          "say": "तीन",
+          "prompt": "Which number?",
+          "scene": "🥭🥭🥭",
+          "options": [
+            {
+              "value": "n1",
+              "text": "1",
+              "sub": "one",
+              "emoji": "1️⃣"
+            },
+            {
+              "value": "n3",
+              "text": "3",
+              "sub": "three",
+              "emoji": "3️⃣"
+            },
+            {
+              "value": "n5",
+              "text": "5",
+              "sub": "five",
+              "emoji": "5️⃣"
+            }
+          ],
+          "answer": "n3"
+        },
+        {
+          "say": "एक",
+          "prompt": "Which number?",
+          "scene": "🥭",
+          "options": [
+            {
+              "value": "n1",
+              "text": "1",
+              "sub": "one",
+              "emoji": "1️⃣"
+            },
+            {
+              "value": "n2",
+              "text": "2",
+              "sub": "two",
+              "emoji": "2️⃣"
+            },
+            {
+              "value": "n4",
+              "text": "4",
+              "sub": "four",
+              "emoji": "4️⃣"
+            }
+          ],
+          "answer": "n1"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Count to three",
+      "prompt": "Listen, then count with your fingers.",
+      "text": "एक, दो, तीन",
+      "roman": "ek, do, teen",
+      "en": "one, two, three",
+      "note": "Touch one finger for each word.",
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Four or five?",
+      "prompt": "Listen, then tap the digit.",
+      "rounds": [
+        {
+          "say": "पाँच",
+          "prompt": "Which number?",
+          "scene": "🥭🥭🥭🥭🥭",
+          "options": [
+            {
+              "value": "n2",
+              "text": "2",
+              "sub": "two",
+              "emoji": "2️⃣"
+            },
+            {
+              "value": "n4",
+              "text": "4",
+              "sub": "four",
+              "emoji": "4️⃣"
+            },
+            {
+              "value": "n5",
+              "text": "5",
+              "sub": "five",
+              "emoji": "5️⃣"
+            }
+          ],
+          "answer": "n5"
+        },
+        {
+          "say": "चार",
+          "prompt": "Which number?",
+          "scene": "🥭🥭🥭🥭",
+          "options": [
+            {
+              "value": "n4",
+              "text": "4",
+              "sub": "four",
+              "emoji": "4️⃣"
+            },
+            {
+              "value": "n5",
+              "text": "5",
+              "sub": "five",
+              "emoji": "5️⃣"
+            }
+          ],
+          "answer": "n4"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Copy पाँच",
+      "prompt": "The last number has a nasal vowel.",
+      "text": "पाँच",
+      "roman": "paanch",
+      "en": "five",
+      "note": "Let the air hum through the nose before the ch.",
+      "review": false
+    },
+    {
+      "type": "checkpoint",
+      "title": "Can you do it?",
+      "prompt": "Three quick points. This is the can-do check for lesson six.",
+      "canDo": [
+        "I can count from एक to पाँच.",
+        "I can point to the number I hear.",
+        "I can say तीन and पाँच."
+      ],
+      "items": [
+        {
+          "kind": "point",
+          "say": "दो",
+          "prompt": "Which number?",
+          "scene": "🥭🥭",
+          "options": [
+            {
+              "value": "n2",
+              "text": "2",
+              "sub": "two",
+              "emoji": "2️⃣"
+            },
+            {
+              "value": "n3",
+              "text": "3",
+              "sub": "three",
+              "emoji": "3️⃣"
+            }
+          ],
+          "answer": "n2"
+        },
+        {
+          "kind": "point",
+          "say": "चार",
+          "prompt": "Which number?",
+          "scene": "🥭🥭🥭🥭",
+          "options": [
+            {
+              "value": "n4",
+              "text": "4",
+              "sub": "four",
+              "emoji": "4️⃣"
+            },
+            {
+              "value": "n5",
+              "text": "5",
+              "sub": "five",
+              "emoji": "5️⃣"
+            }
+          ],
+          "answer": "n4"
+        },
+        {
+          "kind": "point",
+          "say": "तीन",
+          "prompt": "Which number?",
+          "scene": "🥭🥭🥭",
+          "options": [
+            {
+              "value": "n1",
+              "text": "1",
+              "sub": "one",
+              "emoji": "1️⃣"
+            },
+            {
+              "value": "n3",
+              "text": "3",
+              "sub": "three",
+              "emoji": "3️⃣"
+            }
+          ],
+          "answer": "n3"
+        },
+        {
+          "warmId": "review-f1",
+          "review": true,
+          "kind": "point",
+          "say": "माँ",
+          "prompt": "From earlier: which one did you hear?",
+          "options": [
+            {
+              "value": "f1",
+              "text": "माँ",
+              "sub": "mother",
+              "emoji": "👩"
+            },
+            {
+              "value": "f2",
+              "text": "पापा",
+              "sub": "father",
+              "emoji": "👨"
+            }
+          ],
+          "answer": "f1"
+        }
+      ],
+      "review": true
+    }
+  ]
+}

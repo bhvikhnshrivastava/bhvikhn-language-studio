@@ -1,0 +1,386 @@
+{
+  "id": "hi-04",
+  "number": 4,
+  "chapter": "ears",
+  "stage": "ears",
+  "title": "ट or त?",
+  "subtitle": "Tongue back or tongue at the teeth",
+  "minutes": 12,
+  "goal": "Hear and copy the retroflex ट and the dental त without swapping them.",
+  "canDo": [
+    "I can hear the difference between ट and त.",
+    "I copied both tongue positions.",
+    "I told टमाटर from तरबूज by sound."
+  ],
+  "newWords": [
+    "l07",
+    "l09",
+    "w6",
+    "w7"
+  ],
+  "reviewWords": [
+    "g2",
+    "l03",
+    "l04"
+  ],
+  "teacher": {
+    "materials": "This screen, sound on. Your tongue is the teaching tool.",
+    "setUp": "Open your mouth so the learner can see your tongue. Tap the ridge behind your teeth, then curl the tongue back.",
+    "say": [
+      "Listen. त. Tongue at the teeth.",
+      "Listen. ट. Tongue curled back.",
+      "त. ट. Feel the difference?"
+    ],
+    "point": "Point to your teeth for त, then to the roof of your mouth for ट.",
+    "wait": 3,
+    "praise": [
+      "वाह! You found the tongue position.",
+      "शाबाश! That was a clear ट."
+    ],
+    "correct": [
+      "Let us slow down: tongue at the teeth for त, tongue back for ट.",
+      "Almost. Curl the tongue back for ट, away from the teeth."
+    ],
+    "ifTricky": "If the learner cannot hear it yet, say only the two sounds for a day. Do not add words.",
+    "stop": "Stop when the tongue feels clumsy. It is a new movement.",
+    "notes": {
+      "adult": "Exaggerate the tongue position. English t is usually closer to ट than त.",
+      "child-adult": "Let the child watch your tongue. Then say the words while they point.",
+      "child": "Ask the child to make the tongue 'touch the teeth' and 'curl back' before listening.",
+      "class": "The group copies the tongue position silently, then says each sound together."
+    }
+  },
+  "steps": [
+    {
+      "id": "warm-listen",
+      "type": "listen",
+      "title": "First, what you know",
+      "prompt": "Before anything new: press play, then point to each one you remember.",
+      "items": [
+        "g2",
+        "l03",
+        "l04"
+      ],
+      "repeat": 1,
+      "review": true,
+      "warmup": true
+    },
+    {
+      "id": "warm-point",
+      "type": "point",
+      "title": "Find the one you know",
+      "prompt": "Listen, then tap the word or letter from an earlier lesson.",
+      "rounds": [
+        {
+          "say": "धन्यवाद",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "g2",
+              "text": "धन्यवाद",
+              "sub": "thank you",
+              "emoji": "🎁"
+            },
+            {
+              "value": "l03",
+              "text": "क",
+              "sub": "ka"
+            },
+            {
+              "value": "l04",
+              "text": "ख",
+              "sub": "kha"
+            }
+          ],
+          "answer": "g2"
+        },
+        {
+          "say": "क",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "l03",
+              "text": "क",
+              "sub": "ka"
+            },
+            {
+              "value": "l04",
+              "text": "ख",
+              "sub": "kha"
+            },
+            {
+              "value": "g2",
+              "text": "धन्यवाद",
+              "sub": "thank you",
+              "emoji": "🎁"
+            }
+          ],
+          "answer": "l03"
+        },
+        {
+          "say": "ख",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "l04",
+              "text": "ख",
+              "sub": "kha"
+            },
+            {
+              "value": "g2",
+              "text": "धन्यवाद",
+              "sub": "thank you",
+              "emoji": "🎁"
+            },
+            {
+              "value": "l03",
+              "text": "क",
+              "sub": "ka"
+            }
+          ],
+          "answer": "l04"
+        }
+      ],
+      "review": true,
+      "warmup": true
+    },
+    {
+      "type": "listen",
+      "title": "Two t sounds",
+      "prompt": "Press play. Listen for the tongue, not the spelling.",
+      "items": [
+        "l07",
+        "l09"
+      ],
+      "repeat": 3,
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Which t?",
+      "prompt": "Listen, then tap the letter you hear.",
+      "rounds": [
+        {
+          "say": "ट",
+          "prompt": "Tongue back or tongue at the teeth?",
+          "options": [
+            {
+              "value": "l07",
+              "text": "ट",
+              "sub": "tongue back"
+            },
+            {
+              "value": "l09",
+              "text": "त",
+              "sub": "tongue at teeth"
+            }
+          ],
+          "answer": "l07"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "pair",
+      "title": "Same or different?",
+      "prompt": "Listen to the two sounds. Tap same or different.",
+      "hint": "ट pulls the tongue back. त touches the teeth.",
+      "rounds": [
+        {
+          "a": "ट",
+          "b": "त",
+          "same": false
+        },
+        {
+          "a": "त",
+          "b": "त",
+          "same": true
+        },
+        {
+          "a": "ट",
+          "b": "ट",
+          "same": true
+        },
+        {
+          "a": "त",
+          "b": "ट",
+          "same": false
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Copy त",
+      "prompt": "Tongue at the teeth.",
+      "text": "त",
+      "roman": "ta",
+      "en": "dental t",
+      "note": "The tongue touches the back of the top teeth.",
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Copy ट",
+      "prompt": "Tongue curled back.",
+      "text": "ट",
+      "roman": "ta (retroflex)",
+      "en": "retroflex t",
+      "note": "The tongue curls back, away from the teeth.",
+      "review": false
+    },
+    {
+      "type": "listen",
+      "title": "Two market words",
+      "prompt": "The same two t sounds, now in food words.",
+      "items": [
+        "w6",
+        "w7"
+      ],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Tomato or watermelon?",
+      "prompt": "Listen for the first t, then tap the picture.",
+      "rounds": [
+        {
+          "say": "तरबूज",
+          "prompt": "Which word did you hear?",
+          "options": [
+            {
+              "value": "w6",
+              "text": "टमाटर",
+              "sub": "tomato",
+              "emoji": "🍅"
+            },
+            {
+              "value": "w7",
+              "text": "तरबूज",
+              "sub": "watermelon",
+              "emoji": "🍉"
+            }
+          ],
+          "answer": "w7"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "sound",
+      "title": "Which word?",
+      "prompt": "Listen, then tap the word you hear.",
+      "rounds": [
+        {
+          "say": "टमाटर",
+          "prompt": "Which one?",
+          "options": [
+            {
+              "value": "w6",
+              "text": "टमाटर",
+              "sub": "tomato"
+            },
+            {
+              "value": "w7",
+              "text": "तरबूज",
+              "sub": "watermelon"
+            }
+          ],
+          "answer": "w6"
+        },
+        {
+          "say": "तरबूज",
+          "prompt": "Which one?",
+          "options": [
+            {
+              "value": "w6",
+              "text": "टमाटर",
+              "sub": "tomato"
+            },
+            {
+              "value": "w7",
+              "text": "तरबूज",
+              "sub": "watermelon"
+            }
+          ],
+          "answer": "w7"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "checkpoint",
+      "title": "Can you do it?",
+      "prompt": "Two quick listens. This is the can-do check for lesson four.",
+      "canDo": [
+        "I can hear the difference between ट and त.",
+        "I copied both tongue positions.",
+        "I told टमाटर from तरबूज by sound."
+      ],
+      "items": [
+        {
+          "kind": "point",
+          "say": "टमाटर",
+          "prompt": "Which picture matches?",
+          "options": [
+            {
+              "value": "w6",
+              "text": "टमाटर",
+              "sub": "tomato",
+              "emoji": "🍅"
+            },
+            {
+              "value": "w7",
+              "text": "तरबूज",
+              "sub": "watermelon",
+              "emoji": "🍉"
+            }
+          ],
+          "answer": "w6"
+        },
+        {
+          "kind": "sound",
+          "say": "त",
+          "prompt": "Which letter did you hear?",
+          "options": [
+            {
+              "value": "l07",
+              "text": "ट",
+              "sub": "tongue back"
+            },
+            {
+              "value": "l09",
+              "text": "त",
+              "sub": "tongue at teeth"
+            }
+          ],
+          "answer": "l09"
+        },
+        {
+          "warmId": "review-g2",
+          "review": true,
+          "kind": "point",
+          "say": "धन्यवाद",
+          "prompt": "From earlier: which one did you hear?",
+          "options": [
+            {
+              "value": "g2",
+              "text": "धन्यवाद",
+              "sub": "thank you",
+              "emoji": "🎁"
+            },
+            {
+              "value": "g1",
+              "text": "नमस्ते",
+              "sub": "hello",
+              "emoji": "🙏"
+            }
+          ],
+          "answer": "g2"
+        }
+      ],
+      "review": true
+    }
+  ]
+}

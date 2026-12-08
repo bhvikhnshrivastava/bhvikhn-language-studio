@@ -1,0 +1,434 @@
+{
+  "id": "hi-07",
+  "number": 7,
+  "chapter": "words",
+  "stage": "words",
+  "title": "Colours and animals",
+  "subtitle": "लाल मछली, नीला पानी",
+  "minutes": 13,
+  "goal": "Name four colours and five animals, then join one colour to one animal.",
+  "canDo": [
+    "I can point to लाल, हरा, नीला and पीला.",
+    "I can name five animals.",
+    "I can understand लाल मछली."
+  ],
+  "newWords": [
+    "c1",
+    "c2",
+    "c3",
+    "c4",
+    "a1",
+    "a2",
+    "a3",
+    "a4",
+    "a5"
+  ],
+  "reviewWords": [
+    "n1",
+    "n2",
+    "n3",
+    "n4"
+  ],
+  "teacher": {
+    "materials": "This screen, sound on. Crayons or coloured objects if you have them.",
+    "setUp": "Put out one red, green, blue and yellow object. Point and name each one.",
+    "say": [
+      "Listen. लाल. Red.",
+      "Listen. नीला. Blue.",
+      "Look: लाल मछली. A red fish."
+    ],
+    "point": "Point to the colour first, then to the animal. Colour comes before the thing in Hindi.",
+    "wait": 3,
+    "praise": [
+      "वाह! You found the colour.",
+      "शाबाश! लाल मछली!"
+    ],
+    "correct": [
+      "Let us look again: लाल is red, नीला is blue.",
+      "Almost. The colour comes first: लाल मछली."
+    ],
+    "ifTricky": "If the colour words blur, use only red and blue today. Add green and yellow tomorrow.",
+    "stop": "Stop after one colour-and-animal phrase. Do not stack three adjectives.",
+    "notes": {
+      "adult": "Say the colour, then the noun. English reverses the order, so slow down.",
+      "child-adult": "Ask the child to find a red thing in the room after each colour word.",
+      "child": "Let the child draw a red fish and a blue fish, then label them with you.",
+      "class": "Point to children wearing each colour. The group says the colour word together."
+    }
+  },
+  "steps": [
+    {
+      "id": "warm-listen",
+      "type": "listen",
+      "title": "First, what you know",
+      "prompt": "Before anything new: press play, then point to each one you remember.",
+      "items": [
+        "n1",
+        "n2",
+        "n3",
+        "n4"
+      ],
+      "repeat": 1,
+      "review": true,
+      "warmup": true
+    },
+    {
+      "id": "warm-point",
+      "type": "point",
+      "title": "Find the one you know",
+      "prompt": "Listen, then tap the word or letter from an earlier lesson.",
+      "rounds": [
+        {
+          "say": "एक",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "n1",
+              "text": "एक",
+              "sub": "one",
+              "emoji": "1️⃣"
+            },
+            {
+              "value": "n2",
+              "text": "दो",
+              "sub": "two",
+              "emoji": "2️⃣"
+            },
+            {
+              "value": "n3",
+              "text": "तीन",
+              "sub": "three",
+              "emoji": "3️⃣"
+            }
+          ],
+          "answer": "n1"
+        },
+        {
+          "say": "दो",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "n2",
+              "text": "दो",
+              "sub": "two",
+              "emoji": "2️⃣"
+            },
+            {
+              "value": "n3",
+              "text": "तीन",
+              "sub": "three",
+              "emoji": "3️⃣"
+            },
+            {
+              "value": "n4",
+              "text": "चार",
+              "sub": "four",
+              "emoji": "4️⃣"
+            }
+          ],
+          "answer": "n2"
+        },
+        {
+          "say": "तीन",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "n3",
+              "text": "तीन",
+              "sub": "three",
+              "emoji": "3️⃣"
+            },
+            {
+              "value": "n4",
+              "text": "चार",
+              "sub": "four",
+              "emoji": "4️⃣"
+            },
+            {
+              "value": "n1",
+              "text": "एक",
+              "sub": "one",
+              "emoji": "1️⃣"
+            }
+          ],
+          "answer": "n3"
+        }
+      ],
+      "review": true,
+      "warmup": true
+    },
+    {
+      "type": "listen",
+      "title": "Four colours",
+      "prompt": "Press play. Point to something in the room that matches.",
+      "items": [
+        "c1",
+        "c2",
+        "c3",
+        "c4"
+      ],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Which colour?",
+      "prompt": "Listen, then tap the colour you hear.",
+      "rounds": [
+        {
+          "say": "लाल",
+          "prompt": "Which colour?",
+          "options": [
+            {
+              "value": "c1",
+              "text": "लाल",
+              "sub": "red",
+              "emoji": "🔴"
+            },
+            {
+              "value": "c2",
+              "text": "हरा",
+              "sub": "green",
+              "emoji": "🟢"
+            },
+            {
+              "value": "c3",
+              "text": "नीला",
+              "sub": "blue",
+              "emoji": "🔵"
+            },
+            {
+              "value": "c4",
+              "text": "पीला",
+              "sub": "yellow",
+              "emoji": "🟡"
+            }
+          ],
+          "answer": "c1"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Copy लाल",
+      "prompt": "Listen, then say the colour.",
+      "text": "लाल",
+      "roman": "laal",
+      "en": "red",
+      "note": "The aa is long. Hold it for two beats.",
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Copy नीला",
+      "prompt": "Listen, then say the colour.",
+      "text": "नीला",
+      "roman": "neela",
+      "en": "blue",
+      "note": "The ee is long; the last a is short.",
+      "review": false
+    },
+    {
+      "type": "listen",
+      "title": "Five animals",
+      "prompt": "Press play. Point to each animal as you hear it.",
+      "items": [
+        "a1",
+        "a2",
+        "a3",
+        "a4",
+        "a5"
+      ],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Which animal?",
+      "prompt": "Listen, then tap the animal you hear.",
+      "rounds": [
+        {
+          "say": "हाथी",
+          "prompt": "Which animal?",
+          "options": [
+            {
+              "value": "a1",
+              "text": "बिल्ली",
+              "sub": "cat",
+              "emoji": "🐈"
+            },
+            {
+              "value": "a2",
+              "text": "कुत्ता",
+              "sub": "dog",
+              "emoji": "🐕"
+            },
+            {
+              "value": "a3",
+              "text": "हाथी",
+              "sub": "elephant",
+              "emoji": "🐘"
+            },
+            {
+              "value": "a5",
+              "text": "मछली",
+              "sub": "fish",
+              "emoji": "🐟"
+            }
+          ],
+          "answer": "a3"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "listen",
+      "title": "A colour and a thing",
+      "prompt": "In Hindi the colour comes before the thing. Listen.",
+      "items": [
+        {
+          "text": "लाल मछली",
+          "roman": "laal machhli",
+          "en": "red fish",
+          "emoji": "🐟",
+          "note": "लाल = red, मछली = fish."
+        }
+      ],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Red fish or blue fish?",
+      "prompt": "Listen for the colour, then tap the phrase.",
+      "rounds": [
+        {
+          "say": "लाल मछली",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "red",
+              "text": "लाल मछली",
+              "sub": "red fish",
+              "emoji": "🔴🐟"
+            },
+            {
+              "value": "blue",
+              "text": "नीली मछली",
+              "sub": "blue fish",
+              "emoji": "🔵🐟"
+            }
+          ],
+          "answer": "red"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Copy लाल मछली",
+      "prompt": "Colour first, then the animal.",
+      "text": "लाल मछली",
+      "roman": "laal machhli",
+      "en": "red fish",
+      "note": "Two words, one picture. Keep them joined in speech.",
+      "review": false
+    },
+    {
+      "type": "checkpoint",
+      "title": "Can you do it?",
+      "prompt": "Three quick points. This is the can-do check for lesson seven.",
+      "canDo": [
+        "I can point to लाल, हरा, नीला and पीला.",
+        "I can name five animals.",
+        "I can understand लाल मछली."
+      ],
+      "items": [
+        {
+          "kind": "point",
+          "say": "बिल्ली",
+          "prompt": "Which animal?",
+          "options": [
+            {
+              "value": "a1",
+              "text": "बिल्ली",
+              "sub": "cat",
+              "emoji": "🐈"
+            },
+            {
+              "value": "a2",
+              "text": "कुत्ता",
+              "sub": "dog",
+              "emoji": "🐕"
+            }
+          ],
+          "answer": "a1"
+        },
+        {
+          "kind": "point",
+          "say": "पीला",
+          "prompt": "Which colour?",
+          "options": [
+            {
+              "value": "c4",
+              "text": "पीला",
+              "sub": "yellow",
+              "emoji": "🟡"
+            },
+            {
+              "value": "c2",
+              "text": "हरा",
+              "sub": "green",
+              "emoji": "🟢"
+            }
+          ],
+          "answer": "c4"
+        },
+        {
+          "kind": "point",
+          "say": "लाल मछली",
+          "prompt": "Which phrase did you hear?",
+          "options": [
+            {
+              "value": "red",
+              "text": "लाल मछली",
+              "sub": "red fish",
+              "emoji": "🔴🐟"
+            },
+            {
+              "value": "blue",
+              "text": "नीली मछली",
+              "sub": "blue fish",
+              "emoji": "🔵🐟"
+            }
+          ],
+          "answer": "red"
+        },
+        {
+          "warmId": "review-n1",
+          "review": true,
+          "kind": "point",
+          "say": "एक",
+          "prompt": "From earlier: which one did you hear?",
+          "options": [
+            {
+              "value": "n1",
+              "text": "एक",
+              "sub": "one",
+              "emoji": "1️⃣"
+            },
+            {
+              "value": "n2",
+              "text": "दो",
+              "sub": "two",
+              "emoji": "2️⃣"
+            }
+          ],
+          "answer": "n1"
+        }
+      ],
+      "review": true
+    }
+  ]
+}

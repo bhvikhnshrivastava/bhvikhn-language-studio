@@ -1,0 +1,435 @@
+{
+  "id": "hi-05",
+  "number": 5,
+  "chapter": "words",
+  "stage": "words",
+  "title": "Family voices",
+  "subtitle": "माँ, पापा, दादी, दादा",
+  "minutes": 12,
+  "goal": "Point to the right family member when you hear the Hindi word.",
+  "canDo": [
+    "I can point to माँ and पापा.",
+    "I can tell दादी from दादा.",
+    "I can say माँ, पापा and भाई."
+  ],
+  "newWords": [
+    "f1",
+    "f2",
+    "f3",
+    "f4",
+    "f5",
+    "f6"
+  ],
+  "reviewWords": [
+    "g1",
+    "g3",
+    "g4",
+    "v1"
+  ],
+  "teacher": {
+    "materials": "This screen, sound on. A family photo is optional but lovely.",
+    "setUp": "Point to the picture of each person as you say the word. Then let the learner point.",
+    "say": [
+      "Listen. माँ. Mother.",
+      "Listen. पापा. Father.",
+      "Who is this? दादी."
+    ],
+    "point": "Point to the picture, then to your own chest for 'my mother' gestures if it helps.",
+    "wait": 3,
+    "praise": [
+      "वाह! You found माँ.",
+      "शाबाश! A clear family word."
+    ],
+    "correct": [
+      "Let us listen again: माँ has a soft nasal hum.",
+      "Almost. दादी is grandmother; दादा is grandfather."
+    ],
+    "ifTricky": "If two people look alike, hide the labels and point only to the picture. Say the word twice.",
+    "stop": "Stop after the six words. Do not add uncles and aunts today.",
+    "notes": {
+      "adult": "Use the words for your own family if you like. The app stays generic.",
+      "child-adult": "Let the child point to a family photo after each word. Keep it warm, not like a test.",
+      "child": "Ask the child to say one family word for each person in their home.",
+      "class": "Children point to themselves for 'my mother' and to a classmate for 'your mother'."
+    }
+  },
+  "steps": [
+    {
+      "id": "warm-listen",
+      "type": "listen",
+      "title": "First, what you know",
+      "prompt": "Before anything new: press play, then point to each one you remember.",
+      "items": [
+        "g1",
+        "g3",
+        "g4",
+        "v1"
+      ],
+      "repeat": 1,
+      "review": true,
+      "warmup": true
+    },
+    {
+      "id": "warm-point",
+      "type": "point",
+      "title": "Find the one you know",
+      "prompt": "Listen, then tap the word or letter from an earlier lesson.",
+      "rounds": [
+        {
+          "say": "नमस्ते",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "g1",
+              "text": "नमस्ते",
+              "sub": "hello",
+              "emoji": "🙏"
+            },
+            {
+              "value": "g3",
+              "text": "हाँ",
+              "sub": "yes",
+              "emoji": "👍"
+            },
+            {
+              "value": "g4",
+              "text": "नहीं",
+              "sub": "no",
+              "emoji": "👎"
+            }
+          ],
+          "answer": "g1"
+        },
+        {
+          "say": "हाँ",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "g3",
+              "text": "हाँ",
+              "sub": "yes",
+              "emoji": "👍"
+            },
+            {
+              "value": "g4",
+              "text": "नहीं",
+              "sub": "no",
+              "emoji": "👎"
+            },
+            {
+              "value": "v1",
+              "text": "आ",
+              "sub": "open aa",
+              "emoji": "🟠"
+            }
+          ],
+          "answer": "g3"
+        },
+        {
+          "say": "नहीं",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "g4",
+              "text": "नहीं",
+              "sub": "no",
+              "emoji": "👎"
+            },
+            {
+              "value": "v1",
+              "text": "आ",
+              "sub": "open aa",
+              "emoji": "🟠"
+            },
+            {
+              "value": "g1",
+              "text": "नमस्ते",
+              "sub": "hello",
+              "emoji": "🙏"
+            }
+          ],
+          "answer": "g4"
+        }
+      ],
+      "review": true,
+      "warmup": true
+    },
+    {
+      "type": "listen",
+      "title": "Meet the family",
+      "prompt": "Press play. Point to each picture as you hear the word.",
+      "items": [
+        "f1",
+        "f2",
+        "f3",
+        "f4"
+      ],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Who is it?",
+      "prompt": "Listen, then tap the person you hear.",
+      "rounds": [
+        {
+          "say": "माँ",
+          "prompt": "Who is it?",
+          "options": [
+            {
+              "value": "f1",
+              "text": "माँ",
+              "sub": "mother",
+              "emoji": "👩"
+            },
+            {
+              "value": "f2",
+              "text": "पापा",
+              "sub": "father",
+              "emoji": "👨"
+            }
+          ],
+          "answer": "f1"
+        },
+        {
+          "say": "पापा",
+          "prompt": "Who is it?",
+          "options": [
+            {
+              "value": "f2",
+              "text": "पापा",
+              "sub": "father",
+              "emoji": "👨"
+            },
+            {
+              "value": "f1",
+              "text": "माँ",
+              "sub": "mother",
+              "emoji": "👩"
+            }
+          ],
+          "answer": "f2"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Copy माँ",
+      "prompt": "Listen, then say it with the soft nasal hum.",
+      "text": "माँ",
+      "roman": "maa",
+      "en": "mother",
+      "note": "Let the air hum through the nose at the end.",
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Grandmother or grandfather?",
+      "prompt": "Listen, then tap the right person.",
+      "rounds": [
+        {
+          "say": "दादी",
+          "prompt": "Who is it?",
+          "options": [
+            {
+              "value": "f3",
+              "text": "दादी",
+              "sub": "grandmother",
+              "emoji": "👵"
+            },
+            {
+              "value": "f4",
+              "text": "दादा",
+              "sub": "grandfather",
+              "emoji": "👴"
+            }
+          ],
+          "answer": "f3"
+        },
+        {
+          "say": "दादा",
+          "prompt": "Who is it?",
+          "options": [
+            {
+              "value": "f3",
+              "text": "दादी",
+              "sub": "grandmother",
+              "emoji": "👵"
+            },
+            {
+              "value": "f4",
+              "text": "दादा",
+              "sub": "grandfather",
+              "emoji": "👴"
+            }
+          ],
+          "answer": "f4"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "listen",
+      "title": "Brother and sister",
+      "prompt": "Two more people. Listen for the first sound.",
+      "items": [
+        "f5",
+        "f6"
+      ],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Who is it?",
+      "prompt": "Listen, then tap the person you hear.",
+      "rounds": [
+        {
+          "say": "बहन",
+          "prompt": "Who is it?",
+          "options": [
+            {
+              "value": "f5",
+              "text": "भाई",
+              "sub": "brother",
+              "emoji": "👦"
+            },
+            {
+              "value": "f6",
+              "text": "बहन",
+              "sub": "sister",
+              "emoji": "👧"
+            }
+          ],
+          "answer": "f6"
+        },
+        {
+          "say": "भाई",
+          "prompt": "Who is it?",
+          "options": [
+            {
+              "value": "f5",
+              "text": "भाई",
+              "sub": "brother",
+              "emoji": "👦"
+            },
+            {
+              "value": "f6",
+              "text": "बहन",
+              "sub": "sister",
+              "emoji": "👧"
+            }
+          ],
+          "answer": "f5"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Copy पापा",
+      "prompt": "Listen, then say it back warmly.",
+      "text": "पापा",
+      "roman": "paapa",
+      "en": "father",
+      "note": "Both p sounds are soft, with no puff.",
+      "review": false
+    },
+    {
+      "type": "checkpoint",
+      "title": "Can you do it?",
+      "prompt": "Three quick points. This is the can-do check for lesson five.",
+      "canDo": [
+        "I can point to माँ and पापा.",
+        "I can tell दादी from दादा.",
+        "I can say माँ, पापा and भाई."
+      ],
+      "items": [
+        {
+          "kind": "point",
+          "say": "पापा",
+          "prompt": "Who is it?",
+          "options": [
+            {
+              "value": "f2",
+              "text": "पापा",
+              "sub": "father",
+              "emoji": "👨"
+            },
+            {
+              "value": "f4",
+              "text": "दादा",
+              "sub": "grandfather",
+              "emoji": "👴"
+            }
+          ],
+          "answer": "f2"
+        },
+        {
+          "kind": "point",
+          "say": "दादी",
+          "prompt": "Who is it?",
+          "options": [
+            {
+              "value": "f3",
+              "text": "दादी",
+              "sub": "grandmother",
+              "emoji": "👵"
+            },
+            {
+              "value": "f6",
+              "text": "बहन",
+              "sub": "sister",
+              "emoji": "👧"
+            }
+          ],
+          "answer": "f3"
+        },
+        {
+          "kind": "point",
+          "say": "भाई",
+          "prompt": "Who is it?",
+          "options": [
+            {
+              "value": "f5",
+              "text": "भाई",
+              "sub": "brother",
+              "emoji": "👦"
+            },
+            {
+              "value": "f6",
+              "text": "बहन",
+              "sub": "sister",
+              "emoji": "👧"
+            }
+          ],
+          "answer": "f5"
+        },
+        {
+          "warmId": "review-g1",
+          "review": true,
+          "kind": "point",
+          "say": "नमस्ते",
+          "prompt": "From earlier: which one did you hear?",
+          "options": [
+            {
+              "value": "g1",
+              "text": "नमस्ते",
+              "sub": "hello",
+              "emoji": "🙏"
+            },
+            {
+              "value": "g3",
+              "text": "हाँ",
+              "sub": "yes",
+              "emoji": "👍"
+            }
+          ],
+          "answer": "g1"
+        }
+      ],
+      "review": true
+    }
+  ]
+}

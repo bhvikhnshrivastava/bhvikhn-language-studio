@@ -37,6 +37,41 @@ const PICTURE_LANG_IDS = Array.isArray(PICTUREBOOK.languages) && PICTUREBOOK.lan
   ? PICTUREBOOK.languages
   : LANG_LIST.map(l => l.id);
 
+/* ---------- From Scratch journey ---------- */
+const JOURNEY = COURSE.journey || {
+  id: 'from-scratch', title: 'From Scratch', pilotLang: 'hindi', pilotLessons: 0,
+  profiles: [], stagePlan: [], chapters: [], lexicon: [], letters: [], lessons: [],
+};
+const JOURNEY_LESSONS = Array.isArray(JOURNEY.lessons) ? JOURNEY.lessons : [];
+const JOURNEY_MAP = new Map(JOURNEY_LESSONS.map(lesson => [lesson.id, lesson]));
+const JOURNEY_LEXICON = Array.isArray(JOURNEY.lexicon) ? JOURNEY.lexicon : [];
+const JOURNEY_LETTERS = Array.isArray(JOURNEY.letters) ? JOURNEY.letters : [];
+const JOURNEY_LEX_MAP = new Map(JOURNEY_LEXICON.map(item => [item.id, item]));
+const JOURNEY_LETTER_MAP = new Map(JOURNEY_LETTERS.map(item => [item.id, item]));
+const JOURNEY_ITEM_MAP = new Map([...JOURNEY_LEXICON, ...JOURNEY_LETTERS].map(item => [item.id, item]));
+const JOURNEY_CHAPTERS = Array.isArray(JOURNEY.chapters) ? JOURNEY.chapters : [];
+const JOURNEY_STAGES = Array.isArray(JOURNEY.stagePlan) ? JOURNEY.stagePlan : [];
+const JOURNEY_PROFILES = Array.isArray(JOURNEY.profiles) ? JOURNEY.profiles : [];
+const JOURNEY_PROFILE_MAP = new Map(JOURNEY_PROFILES.map(profile => [profile.id, profile]));
+const JOURNEY_TOTAL = JOURNEY_LESSONS.length;
+const DEFAULT_PROFILE = JOURNEY_PROFILES[0] || { id: 'adult', label: 'Adult, on my own', short: 'Adult solo', note: '' };
+const journeyProfile = () => JOURNEY_PROFILE_MAP.get(state.profile && state.profile.kind) || DEFAULT_PROFILE;
+const journeyItem = id => JOURNEY_ITEM_MAP.get(id) || null;
+const journeyLessonDone = (langId, id) => Boolean(
+  state.journey && state.journey.lessons && state.journey.lessons[`${langId}:${id}`] &&
+  state.journey.lessons[`${langId}:${id}`].done
+);
+const journeyDoneCount = (langId = state.lang) => JOURNEY_LESSONS.filter(lesson => journeyLessonDone(langId, lesson.id)).length;
+const journeyNextLesson = (langId = state.lang) => JOURNEY_LESSONS.find(lesson => !journeyLessonDone(langId, lesson.id)) || null;
+const journeyReady = (langId = state.lang) => langId === JOURNEY.pilotLang && JOURNEY_TOTAL > 0;
+const journeyStars = (langId = state.lang) => JOURNEY_LESSONS.reduce((sum, lesson) => {
+  const record = state.journey && state.journey.lessons ? state.journey.lessons[`${langId}:${lesson.id}`] : null;
+  return sum + (record && record.stars ? record.stars : 0);
+}, 0);
+const journeyStageFor = lesson => JOURNEY_STAGES.find(stage => stage.id === (lesson && lesson.stage)) || null;
+const journeyChapterFor = lesson => JOURNEY_CHAPTERS.find(chapter => chapter.id === (lesson && lesson.chapter)) || null;
+
+
 const LESSON_LIST = [];
 const LESSON_MAP = new Map();
 for (const stage of COURSE.curriculum.stages) {
@@ -53,18 +88,21 @@ const STORE_KEY = 'bhvikhn.language.studio.v3';
 const DAY_MS = 86400000;
 
 const ROUTES = {
-  coursebook: { label: 'Coursebook', icon: 'book', group: 'Learn' },
-  start: { label: 'Simple Start', icon: 'sparkle', group: 'Learn' },
-  dashboard: { label: 'Dashboard', icon: 'dashboard', group: 'Learn' },
-  languages: { label: 'My Languages', icon: 'globe', group: 'Library' },
-  path: { label: 'Learning Path', icon: 'path', group: 'Learn' },
-  alphabet: { label: 'Alphabet & Sounds', icon: 'alphabet', group: 'Learn' },
-  vocabulary: { label: 'Vocabulary', icon: 'book', group: 'Learn' },
-  wordbank: { label: 'Word Bank', icon: 'layers', group: 'Learn' },
-  picturebook: { label: 'Picture Dictionary', icon: 'star', group: 'Learn' },
-  sentences: { label: 'Sentences', icon: 'message', group: 'Learn' },
-  phrasebook: { label: 'Phrasebook', icon: 'sparkle', group: 'Learn' },
-  grammar: { label: 'Grammar', icon: 'grammar', group: 'Learn' },
+  today: { label: 'Today', icon: 'sun', group: 'Learn' },
+  journey: { label: 'Path', icon: 'path', group: 'Learn' },
+  library: { label: 'Library', icon: 'book', group: 'Library' },
+  coursebook: { label: 'Coursebook', icon: 'book', group: 'Library' },
+  start: { label: 'Simple Start', icon: 'sparkle', group: 'Library' },
+  dashboard: { label: 'Dashboard', icon: 'dashboard', group: 'Studio' },
+  languages: { label: 'Languages', icon: 'globe', group: 'Languages' },
+  path: { label: 'Practical A1 path', icon: 'path', group: 'Library' },
+  alphabet: { label: 'Alphabet & Sounds', icon: 'alphabet', group: 'Library' },
+  vocabulary: { label: 'Vocabulary', icon: 'book', group: 'Library' },
+  wordbank: { label: 'Word Bank', icon: 'layers', group: 'Library' },
+  picturebook: { label: 'Picture Dictionary', icon: 'star', group: 'Library' },
+  sentences: { label: 'Sentences', icon: 'message', group: 'Library' },
+  phrasebook: { label: 'Phrasebook', icon: 'sparkle', group: 'Library' },
+  grammar: { label: 'Grammar', icon: 'grammar', group: 'Library' },
   conversations: { label: 'Conversations', icon: 'chat', group: 'Practise' },
   listening: { label: 'Listening', icon: 'headphones', group: 'Practise' },
   speaking: { label: 'Speaking', icon: 'mic', group: 'Practise' },
@@ -81,6 +119,14 @@ const NAV_GROUPS = [
   ['Studio', ['settings']],
 ];
 
+// The new From Scratch shell keeps five doors: today, the path, the library,
+// the language shelf and settings. Everything old is reachable from Library.
+const JOURNEY_NAV_GROUPS = [
+  ['Learn', ['today', 'journey', 'library']],
+  ['Languages', ['languages']],
+  ['Studio', ['settings']],
+];
+
 // Simple learning keeps the reading material on one Coursebook page. Practice,
 // library and settings stay available, but the older Learn subpages are hidden.
 const SIMPLE_NAV_GROUPS = [
@@ -90,8 +136,8 @@ const SIMPLE_NAV_GROUPS = [
   ['Studio', ['settings']],
 ];
 const SIMPLE_ROUTES = new Set(['coursebook', 'conversations', 'listening', 'speaking', 'quizzes', 'revision', 'languages', 'progress', 'settings']);
-const defaultRouteForMode = (mode = state.mode) => mode === 'advanced' ? 'dashboard' : 'coursebook';
-const routeAllowedInMode = (route, mode = state.mode) => mode === 'simple' ? SIMPLE_ROUTES.has(route) : route !== 'coursebook';
+const defaultRouteForMode = (mode = state.mode) => mode === 'journey' ? 'today' : mode === 'advanced' ? 'dashboard' : 'coursebook';
+const routeAllowedInMode = (route, mode = state.mode) => mode === 'journey' ? Boolean(ROUTES[route]) : mode === 'simple' ? SIMPLE_ROUTES.has(route) : route !== 'coursebook';
 
 const STATUS_META = {
   new: { label: 'New', tone: '', dot: 'new' },
@@ -229,13 +275,15 @@ const phraseListForSource = (sourceId = UI.phraseSource) => PHRASE_LIST.map(p =>
 /* ---------- state ---------- */
 function freshState() {
   return {
-    version: 3,
+    version: 4,
     onboarded: false,
     lang: 'hindi',
     theme: 'light',
-    mode: 'simple',
+    mode: 'journey',
+    profile: { kind: 'adult' },
     settings: { showRoman: true, autoPlay: true, rate: 0.9, goal: 20, largeText: false },
     progress: { lessons: {}, words: {}, sentences: {}, conversations: {} },
+    journey: { lessons: {}, samplers: {} },
     skills: {},
     activity: {},
     quizResults: [],
@@ -253,11 +301,22 @@ function loadState() {
     const merged = Object.assign(base, parsed);
     merged.settings = Object.assign({}, base.settings, parsed.settings || {});
     merged.progress = Object.assign({}, base.progress, parsed.progress || {});
+    merged.profile = Object.assign({ kind: 'adult' }, parsed.profile || {});
+    merged.journey = Object.assign({ lessons: {}, samplers: {} }, parsed.journey || {});
+    merged.journey.lessons = merged.journey.lessons || {};
+    merged.journey.samplers = merged.journey.samplers || {};
     merged.skills = parsed.skills || {};
     merged.activity = parsed.activity || {};
     merged.quizResults = Array.isArray(parsed.quizResults) ? parsed.quizResults : [];
     merged.recent = Array.isArray(parsed.recent) ? parsed.recent : [];
-    merged.mode = parsed.mode === 'advanced' ? 'advanced' : 'simple';
+    // Existing v3 records keep their progress, but the redesign lands them in
+    // the new Today screen once. After that their own choice of mode persists.
+    if (Number(parsed.version) < 4) merged.mode = 'journey';
+    merged.mode = ['journey', 'simple', 'advanced'].includes(parsed.mode) && Number(parsed.version) >= 4
+      ? parsed.mode
+      : 'journey';
+    merged.version = 4;
+    if (!JOURNEY_PROFILE_MAP.has(merged.profile.kind)) merged.profile.kind = 'adult';
     if (!LANG_MAP.has(merged.lang)) merged.lang = 'hindi';
     return merged;
   } catch (err) {

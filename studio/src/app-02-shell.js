@@ -126,10 +126,10 @@ function toggleTheme() {
   save(); applyTheme(); renderChrome();
 }
 function applyMode() {
-  document.documentElement.dataset.mode = state.mode === 'advanced' ? 'advanced' : 'simple';
+  document.documentElement.dataset.mode = state.mode === 'advanced' ? 'advanced' : state.mode === 'journey' ? 'journey' : 'simple';
 }
 function setMode(mode) {
-  const next = mode === 'advanced' ? 'advanced' : 'simple';
+  const next = ['journey', 'simple', 'advanced'].includes(mode) ? mode : 'journey';
   if (next === state.mode) return;
   state.mode = next;
   save();
@@ -183,15 +183,16 @@ function currentRoute() {
 function navHtml() {
   const due = dueWords(state.lang).length;
   const route = currentRoute();
-  const groups = state.mode === 'simple' ? SIMPLE_NAV_GROUPS : NAV_GROUPS;
+  const groups = state.mode === 'journey' ? JOURNEY_NAV_GROUPS : state.mode === 'simple' ? SIMPLE_NAV_GROUPS : NAV_GROUPS;
   return groups.map(([label, routes]) => `
     <div class="nav-group">
       <div class="nav-label">${label}</div>
       ${routes.map(r => {
         const meta = ROUTES[r];
         const badge = r === 'revision' && due ? `<span class="nav-badge">${due}</span>` : '';
+        const pilot = r === 'journey' && journeyReady() ? `<span class="nav-badge">${journeyDoneCount()}/${JOURNEY_TOTAL}</span>` : '';
         return `<a class="nav-link ${route === r ? 'active' : ''}" href="#/${r}" data-nav="${r}">
-          ${icon(meta.icon)}<span>${meta.label}</span>${badge}
+          ${icon(meta.icon)}<span>${meta.label}</span>${badge || pilot}
         </a>`;
       }).join('')}
     </div>`).join('');
@@ -208,19 +209,23 @@ function modeSwitchHtml() {
 }
 
 function shellHtml() {
+  const journey = state.mode === 'journey';
   const simple = state.mode === 'simple';
-  const mobileTabs = simple
-    ? [['coursebook', 'Book'], ['conversations', 'Practice'], ['progress', 'Progress']]
-    : [['dashboard', 'Home'], ['path', 'Path'], ['vocabulary', 'Words'], ['revision', 'Review']];
+  const home = journey ? 'today' : simple ? 'coursebook' : 'dashboard';
+  const mobileTabs = journey
+    ? [['today', 'Today'], ['journey', 'Path'], ['library', 'Library'], ['languages', 'Languages']]
+    : simple
+      ? [['coursebook', 'Book'], ['conversations', 'Practice'], ['progress', 'Progress']]
+      : [['dashboard', 'Home'], ['path', 'Path'], ['vocabulary', 'Words'], ['revision', 'Review']];
   return `
   <div class="shell">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
-        <a class="brand" href="#/${simple ? 'coursebook' : 'dashboard'}" aria-label="Go to the home page">
+        <a class="brand" href="#/${home}" aria-label="Go to the home page">
           ${logoMark()}
           <span class="brand-copy">
             <span class="brand-name">Language Studio</span>
-            <span class="brand-sub">BHVIKHN · English-first</span>
+            <span class="brand-sub">${journey ? 'From Scratch · ears first' : 'BHVIKHN · English-first'}</span>
           </span>
         </a>
         <div class="nav-scroll" id="nav-scroll"></div>
@@ -238,8 +243,8 @@ function shellHtml() {
           <button class="search-btn" type="button" data-action="open-search" aria-label="Search everything">
             ${icon('search')}<span>Search everything</span><kbd>Ctrl K</kbd>
           </button>
+          ${journey ? '' : `<button class="btn btn-ghost btn-sm from-scratch-link" type="button" data-action="set-mode" data-mode="journey">${icon('sparkle')} From Scratch</button>`}
           <div class="streak-chip" id="streak-chip" title="Consecutive days with practice"></div>
-          <div class="mode-switch" id="mode-switch" role="group" aria-label="Learning mode">${modeSwitchHtml()}</div>
           <div class="lang-switch">
             <button class="lang-pill" type="button" data-action="toggle-lang-pop" id="lang-pill" aria-haspopup="true"></button>
             <div class="lang-popover" id="lang-popover" hidden></div>
@@ -249,7 +254,7 @@ function shellHtml() {
       </header>
       <div id="page" class="page"></div>
       <footer class="site-foot">
-        <span>BHVIKHN Language Studio · ${LANG_LIST.length} languages · ${COURSE.sentences.length} core sentences · ${LANG_LIST.length} phrasebooks · ${COURSE.curriculum.lessonCount} lessons · ${BANK_ENTRIES.length} A1 bank entries</span>
+        <span>BHVIKHN Language Studio · ${LANG_LIST.length} languages · From Scratch: ${JOURNEY_TOTAL} Hindi pilot lessons · Library: ${COURSE.curriculum.lessonCount} practical A1 lessons · ${BANK_ENTRIES.length} A1 bank entries</span>
         <span>${icon('info')} Progress stays in this browser. Audio is the device’s own speech engine.</span>
       </footer>
     </main>
@@ -282,9 +287,13 @@ function langPopoverHtml() {
     <div class="lang-popover-head">Choose a course · ${LANG_LIST.length} languages</div>
     ${orderedLangs.map(l => {
       const s = langStats(l.id);
+      const pilot = l.id === JOURNEY.pilotLang && JOURNEY_TOTAL;
+      const line = state.mode === 'journey'
+        ? pilot ? `${journeyDoneCount(l.id)}/${JOURNEY_TOTAL} pilot lessons · ${esc(l.native)}` : `Sampler + library · ${esc(l.native)}`
+        : `${esc(l.native)} · ${s.lessonsDone}/${s.lessonsTotal} lessons`;
       return `<button class="lang-option ${l.id === state.lang ? 'active' : ''}" type="button" data-action="set-lang" data-lang="${l.id}" style="${languageFlagStyle(l.id)}">
         <span class="glyph-tile" aria-hidden="true">${esc(l.glyph)}</span>
-        <span class="lang-option-copy"><b>${esc(l.name)}</b><span>${esc(l.native)} · ${s.lessonsDone}/${s.lessonsTotal} lessons${l.id === NEWEST_LANG_ID ? ' · New' : ''}</span></span>
+        <span class="lang-option-copy"><b>${esc(l.name)}${pilot ? ' · Pilot' : ''}</b><span>${line}</span></span>
         ${languageFlagChips(l.id)}
         ${l.id === state.lang ? icon('check', 'check') : ''}
       </button>`;
@@ -338,10 +347,32 @@ function renderChrome() {
   if (streakChip) streakChip.innerHTML = `${icon('flame')}<b>${streak}</b><span>${streak === 1 ? 'day' : 'days'}</span>`;
 
   const foot = document.getElementById('sidebar-foot');
-  if (foot) foot.innerHTML = `
+  if (foot) {
+    if (state.mode === 'journey') {
+      const pilot = journeyReady(l.id);
+      const jd = journeyDoneCount(l.id);
+      const next = journeyNextLesson(l.id);
+      foot.innerHTML = `
     <a class="side-lang" href="#/languages">
       <span class="glyph-tile" aria-hidden="true">${esc(l.glyph)}</span>
-      <span class="side-lang-copy"><b>${esc(l.name)} · ${esc(l.native)}</b><span>${s.lessonsDone} of ${s.lessonsTotal} lessons complete</span></span>
+      <span class="side-lang-copy"><b>${esc(l.name)} · ${esc(l.native)}</b><span>${pilot ? `${jd} of ${JOURNEY_TOTAL} pilot lessons` : 'Sampler + library'}</span></span>
+      ${languageFlagChips(l.id)}
+      ${icon('chevronDown')}
+    </a>
+    ${pilot ? `<div class="side-goal">
+      <div class="side-goal-top"><span>${next ? `Next: ${esc(next.title)}` : 'Pilot complete'}</span><b>${jd} / ${JOURNEY_TOTAL}</b></div>
+      <div class="goal-track"><div class="goal-fill" style="width:${clamp(pct(jd, JOURNEY_TOTAL), 0, 100)}%"></div></div>
+    </div>` : ''}
+    <div class="side-goal">
+      <div class="side-goal-top"><span>Today’s practice</span><b>${today} / ${goal}</b></div>
+      <div class="goal-track"><div class="goal-fill" style="width:${clamp(pct(today, goal), 0, 100)}%"></div></div>
+    </div>
+    <div class="side-note">${icon('info')}<span>One language at a time. Ears first, then words, letters and a first story.</span></div>`;
+    } else {
+      foot.innerHTML = `
+    <a class="side-lang" href="#/languages">
+      <span class="glyph-tile" aria-hidden="true">${esc(l.glyph)}</span>
+      <span class="side-lang-copy"><b>${esc(l.name)} · ${esc(l.native)}</b><span>${s.lessonsDone} of ${s.lessonsTotal} library lessons complete</span></span>
       ${languageFlagChips(l.id)}
       ${icon('chevronDown')}
     </a>
@@ -350,6 +381,8 @@ function renderChrome() {
       <div class="goal-track"><div class="goal-fill" style="width:${clamp(pct(today, goal), 0, 100)}%"></div></div>
     </div>
     <div class="side-note">${icon('info')}<span>Progress is counted from answers and finished sessions, not from time on the page.</span></div>`;
+    }
+  }
 
   document.querySelectorAll('.mobile-tab').forEach(tab => {
     const href = tab.getAttribute('href') || '';
@@ -466,23 +499,54 @@ function lessonTypeIcon(lesson) {
 /* ---------- onboarding ---------- */
 function renderOnboarding() {
   const app = document.getElementById('app');
-  app.innerHTML = `<div class="onboard-wrap">
-    <div class="onboard-hero">
+  const profile = journeyProfile();
+  const hindi = LANG_MAP.get(JOURNEY.pilotLang) || LANG_LIST[0];
+  const others = LANG_LIST.filter(l => l.id !== hindi.id);
+  app.innerHTML = `<div class="onboard-wrap j-onboard">
+    <div class="onboard-hero j-onboard-hero">
       ${logoMark()}
-      <div class="kicker" style="justify-content:center">BHVIKHN Language Studio | Start anywhere</div>
-      <h1>Find your next<br><em>language story.</em></h1>
-      <p>Choose a language and start with its writing system, sounds and everyday phrases. Every course keeps its own progress and works offline.</p>
-      <div class="home-stats"><span><b>${LANG_LIST.length}</b> language paths</span><span><b>${COURSE.sentences.length}</b> core sentences</span><span><b>${COURSE.curriculum.lessonCount}</b> lessons each</span></div>
+      <div class="kicker" style="justify-content:center">BHVIKHN Language Studio · From Scratch</div>
+      <h1>Learn one language<br><em>the way a child does.</em></h1>
+      <p>Ears before eyes. Sounds before letters. Letters before words. Words before stories. One short lesson at a time, with an exact teacher card beside you.</p>
+      <div class="home-stats"><span><b>${JOURNEY_TOTAL}</b> Hindi pilot lessons</span><span><b>${LANG_LIST.length}</b> languages on the shelf</span><span><b>3</b> steps in every taster</span></div>
     </div>
-    <div class="home-language-heading"><div class="kicker">Choose your course</div><h2>All languages, one place</h2></div>
-    <div class="onboard-grid home-language-grid">
-      ${LANG_LIST.map(l => `<button class="onboard-lang home-language-card" type="button" data-action="pick-lang" data-lang="${l.id}" style="${languageFlagStyle(l.id)}">
-        <span class="home-language-top"><span class="glyph-tile" aria-hidden="true">${esc(l.glyph)}</span><span class="country-flags" aria-label="${esc(LANGUAGE_FLAGS[l.id].label || l.region)}" title="${esc(l.region)}">${LANGUAGE_FLAGS[l.id].flags.map(([flag, country]) => `<span role="img" aria-label="${esc(country)} flag">${flag}</span>`).join('')}</span></span>
-        <span><b>${esc(l.name)}</b><br><span>${esc(l.native)} · ${esc(l.writing)}</span></span>
-        <span class="home-language-tagline">${esc(l.tagline)}</span>
-        <span class="home-language-cta">${l.id === NEWEST_LANG_ID ? 'New course · ' : ''}Start learning <span aria-hidden="true">→</span></span>
-      </button>`).join('')}
-    </div>
-    <p class="onboard-note">Pick a language to begin. Every language keeps its own progress. Audio uses your device’s speech engine; the studio will tell you what is available rather than pretend to score pronunciation.</p>
+
+    <section class="j-onboard-section">
+      <div class="j-onboard-head"><span class="j-onboard-num">1</span><div><div class="kicker">Who is learning?</div><h2>Choose the teacher card that fits.</h2><p>One curriculum. Four ways to sit with it. You can change this later in Settings.</p></div></div>
+      <div class="j-profile-grid">
+        ${JOURNEY_PROFILES.map(item => `<button class="j-profile-card ${item.id === profile.id ? 'active' : ''}" type="button" data-action="pick-profile" data-profile="${item.id}" aria-pressed="${item.id === profile.id}">
+          <span class="j-profile-avatar">${icon(item.id === 'child-adult' ? 'star' : item.id === 'class' ? 'globe' : item.id === 'child' ? 'sparkle' : 'headphones')}</span>
+          <span class="j-profile-copy"><b>${esc(item.label)}</b><span>${esc(item.age)} · ${esc(item.blurb)}</span></span>
+          <span class="j-profile-check">${item.id === profile.id ? icon('check') : ''}</span>
+        </button>`).join('')}
+      </div>
+    </section>
+
+    <section class="j-onboard-section">
+      <div class="j-onboard-head"><span class="j-onboard-num">2</span><div><div class="kicker">Pick the first language</div><h2>One active language. The rest wait on the shelf.</h2><p>Hindi has the full ten-lesson pilot. Every other language has a three-step taster and the complete practical A1 library.</p></div></div>
+      <div class="j-onboard-pilot" style="${languageFlagStyle(hindi.id)}">
+        <div class="j-onboard-pilot-art"><span class="glyph-tile xl" aria-hidden="true" lang="${esc(hindi.tts)}" dir="${esc(hindi.dir)}">${esc(hindi.glyph)}</span>${languageFlagChips(hindi.id)}</div>
+        <div class="j-onboard-pilot-copy">
+          <span class="pill violet">${icon('star')} Full pilot</span>
+          <h3>${esc(hindi.name)} <span lang="${esc(hindi.tts)}" dir="${esc(hindi.dir)}">${esc(hindi.native)}</span></h3>
+          <p>${esc(hindi.tagline)}. Ten lessons: sounds, first words, tracing अ and आ, decoding मन and नाम, then a picture story.</p>
+          <div class="row mt12"><button class="btn btn-primary btn-lg" type="button" data-action="pick-lang" data-lang="${hindi.id}">${icon('play')} Start the Hindi pilot</button><span class="tiny muted">${esc(profile.short)} teacher card · about 10 minutes a lesson</span></div>
+        </div>
+      </div>
+      <div class="j-onboard-shelf">
+        ${others.map(l => `<div class="j-onboard-lang" style="${languageFlagStyle(l.id)}">
+          <div class="j-onboard-lang-top"><span class="glyph-tile" aria-hidden="true" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.glyph)}</span>${languageFlagChips(l.id)}</div>
+          <b>${esc(l.name)}</b>
+          <span class="j-onboard-native" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.native)}</span>
+          <span class="j-onboard-writing">${esc(l.writing)}</span>
+          <div class="j-onboard-actions">
+            <button class="btn btn-ghost btn-sm" type="button" data-action="pick-lang" data-lang="${l.id}">Open</button>
+            <button class="btn btn-soft btn-sm" type="button" data-action="start-sampler" data-lang="${l.id}">${icon('ear')} Taster</button>
+          </div>
+        </div>`).join('')}
+      </div>
+    </section>
+
+    <p class="onboard-note">${icon('info')} Everything is offline and stored in this browser. Audio uses your device’s speech engine; the app never pretends to grade pronunciation. Flags mark language origin, not ownership.</p>
   </div>`;
 }

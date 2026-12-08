@@ -90,6 +90,88 @@ for (const p of phrasebook.phrases) {
   }
 }
 
+const journey = JSON.parse(read('data', 'journey.json'));
+if (journey.id !== 'from-scratch' || journey.pilotLang !== 'hindi') {
+  throw new Error('The From Scratch journey must start with the Hindi pilot.');
+}
+if (!Array.isArray(journey.lessonFiles) || journey.lessonFiles.length !== journey.pilotLessons) {
+  throw new Error(`The journey should list ${journey.pilotLessons} lesson files, found ${journey.lessonFiles ? journey.lessonFiles.length : 0}.`);
+}
+journey.lessons = journey.lessonFiles.map(file => JSON.parse(read('data', 'journey', file)));
+const journeyLessonIds = new Set();
+const journeyItemIds = new Set([
+  ...(journey.lexicon || []).map(item => item.id),
+  ...(journey.letters || []).map(item => item.id),
+]);
+const stepTypes = new Set(['listen', 'point', 'sound', 'pair', 'echo', 'beats', 'trace', 'read', 'story', 'checkpoint']);
+for (const lesson of journey.lessons) {
+  if (!lesson.id || journeyLessonIds.has(lesson.id)) throw new Error(`Missing or duplicate journey lesson id: ${lesson.id}`);
+  journeyLessonIds.add(lesson.id);
+  if (!lesson.title || !lesson.subtitle || !lesson.goal) throw new Error(`Journey lesson ${lesson.id} needs a title, subtitle and goal.`);
+  if (!Array.isArray(lesson.canDo) || lesson.canDo.length < 2) throw new Error(`Journey lesson ${lesson.id} needs at least two can-do statements.`);
+  if (!Array.isArray(lesson.steps) || lesson.steps.length < 4) throw new Error(`Journey lesson ${lesson.id} needs at least four steps.`);
+  const t = lesson.teacher || {};
+  for (const key of ['materials', 'setUp', 'say', 'point', 'wait', 'praise', 'correct', 'stop', 'notes']) {
+    if (!t[key] || (Array.isArray(t[key]) && !t[key].length)) throw new Error(`Journey lesson ${lesson.id} is missing teacher.${key}.`);
+  }
+  for (const profile of journey.profiles) {
+    if (!t.notes || !t.notes[profile.id]) throw new Error(`Journey lesson ${lesson.id} is missing the ${profile.id} teacher note.`);
+  }
+  for (const wordId of [...(lesson.newWords || []), ...(lesson.reviewWords || [])]) {
+    if (!journeyItemIds.has(wordId)) throw new Error(`Journey lesson ${lesson.id} refers to missing word or letter: ${wordId}`);
+  }
+  // A declared review word must actually come back somewhere in the lesson.
+  const lessonBody = JSON.stringify(lesson.steps);
+  for (const wordId of lesson.reviewWords || []) {
+    const item = (journey.lexicon || []).find(x => x.id === wordId) || (journey.letters || []).find(x => x.id === wordId);
+    const surface = item ? (item.glyph || item.text || '') : '';
+    const broughtBack = lessonBody.includes(`"${wordId}"`) || (surface && lessonBody.includes(surface));
+    if (!broughtBack) throw new Error(`Journey lesson ${lesson.id} declares review word ${wordId} but never brings it back.`);
+  }
+  // Recall comes before new material: every lesson with a review list opens with one.
+  if ((lesson.reviewWords || []).length >= 2) {
+    if (!lesson.steps.some(step => step.warmup)) throw new Error(`Journey lesson ${lesson.id} should open with a recall warm-up.`);
+    if (!lesson.steps[0].review) throw new Error(`Journey lesson ${lesson.id} starts with new material; recall must come first.`);
+  }
+  for (const step of lesson.steps) {
+    if (!stepTypes.has(step.type)) throw new Error(`Journey lesson ${lesson.id} uses unknown step type: ${step.type}`);
+    if (!step.title || !step.prompt) throw new Error(`Journey lesson ${lesson.id} has a step without a title or prompt.`);
+    if (step.type === 'point' || step.type === 'sound' || step.type === 'read') {
+      if (!Array.isArray(step.rounds) || !step.rounds.length) throw new Error(`Journey lesson ${lesson.id} ${step.type} step has no rounds.`);
+      for (const round of step.rounds) {
+        if (!Array.isArray(round.options) || round.options.length < 2) throw new Error(`Journey lesson ${lesson.id} ${step.type} round needs two options.`);
+        if (!round.options.some(option => option.value === round.answer)) throw new Error(`Journey lesson ${lesson.id} ${step.type} round answer does not match an option.`);
+      }
+    }
+    if (step.type === 'checkpoint') {
+      if (!Array.isArray(step.items) || !step.items.length) throw new Error(`Journey lesson ${lesson.id} checkpoint has no items.`);
+      for (const item of step.items) {
+        if (!Array.isArray(item.options) || item.options.length < 2) throw new Error(`Journey lesson ${lesson.id} checkpoint item needs two options.`);
+        if (!item.options.some(option => option.value === item.answer)) throw new Error(`Journey lesson ${lesson.id} checkpoint answer does not match an option.`);
+      }
+    }
+    if (step.type === 'pair' && (!Array.isArray(step.rounds) || !step.rounds.length)) throw new Error(`Journey lesson ${lesson.id} pair step has no rounds.`);
+    if (step.type === 'trace' && !journey.letters.some(letter => letter.id === step.letterId)) throw new Error(`Journey lesson ${lesson.id} traces a missing letter: ${step.letterId}`);
+    if (step.type === 'story' && (!Array.isArray(step.panels) || !step.panels.length)) throw new Error(`Journey lesson ${lesson.id} story has no panels.`);
+    if (step.type === 'listen') {
+      for (const item of step.items || []) {
+        if (typeof item === 'string' && !journeyItemIds.has(item)) throw new Error(`Journey lesson ${lesson.id} listens to a missing item: ${item}`);
+      }
+    }
+  }
+}
+for (const chapter of journey.chapters) {
+  for (const lessonId of chapter.lessonIds) {
+    if (!journeyLessonIds.has(lessonId)) throw new Error(`Journey chapter ${chapter.id} refers to missing lesson: ${lessonId}`);
+  }
+}
+for (const stage of journey.stagePlan) {
+  for (const lessonId of stage.pilot || []) {
+    if (!journeyLessonIds.has(lessonId)) throw new Error(`Journey stage ${stage.id} refers to missing lesson: ${lessonId}`);
+  }
+}
+course.journey = journey;
+
 const picturebook = course.picturebook;
 if (!picturebook || !Array.isArray(picturebook.domains) || !Array.isArray(picturebook.topics) || !Array.isArray(picturebook.words)) {
   throw new Error('The children\u2019s picture dictionary is missing its domains, topics or words.');
@@ -217,13 +299,13 @@ const lessonCount = course.curriculum.lessonCount
   || course.curriculum.stages.flatMap(s => s.units.flatMap(u => u.lessons)).length;
 
 const html = `<!DOCTYPE html>
-<html lang="en" data-theme="light" data-mode="simple">
+<html lang="en" data-theme="light" data-mode="journey">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
 <meta name="theme-color" content="#f5f1ff">
-<meta name="description" content="BHVIKHN Language Studio — an English-first, offline studio for ${course.languages.length} languages: scripts, vocabulary, sentences, native phrasebooks, grammar, conversations, listening, speaking, quizzes, revision and honest progress.">
+<meta name="description" content="BHVIKHN Language Studio — learn one language from scratch, the way a child does: ears first, then words, letters, sentences and a first story. Hindi pilot plus an offline library for ${course.languages.length} languages.">
 <title>BHVIKHN Language Studio · ${course.languages.length} languages</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%235a49cf'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' fill='%23fffdf8' text-anchor='middle'%3E%E0%A4%AD%3C/text%3E%3C/svg%3E">
 <style>
@@ -239,8 +321,8 @@ try {
   if (t === 'dark' || (t === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.dataset.theme = 'dark';
   }
-  if (saved && saved.mode === 'advanced') {
-    document.documentElement.dataset.mode = 'advanced';
+  if (saved && (saved.mode === 'advanced' || saved.mode === 'simple' || saved.mode === 'journey')) {
+    document.documentElement.dataset.mode = saved.mode;
   }
 } catch (err) { /* first visit or storage unavailable */ }
 </script>
@@ -271,5 +353,5 @@ fs.writeFileSync(previewFile, html, 'utf8');
 const bytes = Buffer.byteLength(html, 'utf8');
 console.log(`Built ${outFile}`);
 console.log(`Updated preview ${previewFile}`);
-console.log(`  ${(bytes / 1024).toFixed(1)} KB · ${course.languages.length} languages · ${course.sentences.length} sentences · ${course.words.length} core words · ${course.wordBank.entries.length} A1 word-bank entries · ${phraseLangs.length} phrasebooks × ${phrasebook.phrases.length} phrases · ${lessonCount} lessons`);
+console.log(`  ${(bytes / 1024).toFixed(1)} KB · ${course.languages.length} languages · ${course.sentences.length} sentences · ${course.words.length} core words · ${course.wordBank.entries.length} A1 word-bank entries · ${phraseLangs.length} phrasebooks × ${phrasebook.phrases.length} phrases · ${lessonCount} library lessons · ${journey.lessons.length} From Scratch pilot lessons`);
 console.log(`  modules: ${appFiles.join(', ')}`);

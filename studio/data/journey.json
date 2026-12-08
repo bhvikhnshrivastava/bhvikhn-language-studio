@@ -1,0 +1,273 @@
+{
+  "version": 1,
+  "id": "from-scratch",
+  "title": "From Scratch",
+  "pilotLang": "hindi",
+  "pilotLessons": 10,
+  "sessionMinutes": 10,
+  "reviewShare": 70,
+  "reviewNote": "70/30 is the target for the full 40-lesson course. Every pilot lesson opens with recall of earlier words and every checkpoint brings at least one of them back; the pilot is a compressed excerpt, so its per-session share is lower than the full course will be.",
+  "principle": "Ears before eyes. Sounds before letters. Letters before words. Words before sentences. Sentences before stories.",
+  "profiles": [
+    {
+      "id": "adult",
+      "label": "Adult, on my own",
+      "short": "Adult solo",
+      "age": "18+",
+      "icon": "headphones",
+      "blurb": "Read the teacher card to yourself, then follow it. You are the learner and the teacher.",
+      "note": "You are the learner and the teacher. Read the card once, then follow the exact words. Replaying is part of the method, not a failure."
+    },
+    {
+      "id": "child-adult",
+      "label": "Child 3-6 with an adult",
+      "short": "3-6 + adult",
+      "age": "3-6",
+      "icon": "star",
+      "blurb": "An adult says the line, the child points or copies. Short turns, lots of praise.",
+      "note": "Sit beside the child. Say the exact line, then wait. Do not prompt during the wait; let the child point. Stop while it is still fun."
+    },
+    {
+      "id": "child",
+      "label": "Child 7-11",
+      "short": "7-11",
+      "age": "7-11",
+      "icon": "sparkle",
+      "blurb": "The child taps and reads. A grown-up can read the teacher card aloud the first time.",
+      "note": "Let the child hold the device and tap. Read the exact words once, then hand over. Praise the try, not only the right answer."
+    },
+    {
+      "id": "class",
+      "label": "Class or group",
+      "short": "Class",
+      "age": "any",
+      "icon": "globe",
+      "blurb": "One screen, short turns. One child points, the group echoes, everyone claps the rhythm.",
+      "note": "Show the card on a big screen. One child points, the group echoes. Keep turns to five seconds. Praise the group for listening, not just for the answer."
+    }
+  ],
+  "stagePlan": [
+    {
+      "id": "ears",
+      "number": 1,
+      "title": "Sounds & ears",
+      "goal": "Hear Hindi rhythm and tell its sounds apart before reading a single letter.",
+      "lessons": 6,
+      "color": "violet",
+      "pilot": ["hi-01", "hi-02", "hi-03", "hi-04"]
+    },
+    {
+      "id": "words",
+      "number": 2,
+      "title": "First words & actions",
+      "goal": "Point, say and act out the words a child meets first: family, numbers, colours, animals and polite moves.",
+      "lessons": 6,
+      "color": "teal",
+      "pilot": ["hi-05", "hi-06", "hi-07"]
+    },
+    {
+      "id": "script",
+      "number": 3,
+      "title": "Script from scratch",
+      "goal": "Learn letters as sounds, then trace, join and decode real words in order.",
+      "lessons": 10,
+      "color": "amber",
+      "pilot": ["hi-08", "hi-09"]
+    },
+    {
+      "id": "sentences",
+      "number": 4,
+      "title": "First sentences",
+      "goal": "Build short, useful sentences from words already in the ear and on the page.",
+      "lessons": 8,
+      "color": "blue",
+      "pilot": []
+    },
+    {
+      "id": "story",
+      "number": 5,
+      "title": "First story",
+      "goal": "Follow a picture story, understand it, and tell it back in your own words.",
+      "lessons": 5,
+      "color": "rose",
+      "pilot": ["hi-10"]
+    },
+    {
+      "id": "review",
+      "number": 6,
+      "title": "Review & celebrate",
+      "goal": "Five short review lessons that revisit the whole course without adding a pile of new words.",
+      "lessons": 5,
+      "color": "good",
+      "pilot": []
+    }
+  ],
+  "chapters": [
+    {
+      "id": "ears",
+      "title": "Ears first",
+      "kicker": "Lessons 1-4",
+      "blurb": "No letters yet. Listen, point, copy the rhythm and learn to hear the puffs and tongue positions that change a Hindi word.",
+      "lessonIds": ["hi-01", "hi-02", "hi-03", "hi-04"]
+    },
+    {
+      "id": "words",
+      "title": "First words",
+      "kicker": "Lessons 5-7",
+      "blurb": "The words a small child actually uses: family, counting, colours and animals. Point first, say second.",
+      "lessonIds": ["hi-05", "hi-06", "hi-07"]
+    },
+    {
+      "id": "script",
+      "title": "First letters",
+      "kicker": "Lessons 8-9",
+      "blurb": "Now the letters arrive as sounds you already know. Trace them, then decode your first real words.",
+      "lessonIds": ["hi-08", "hi-09"]
+    },
+    {
+      "id": "story",
+      "title": "First story",
+      "kicker": "Lesson 10",
+      "blurb": "Put the sounds, words and letters together in a tiny picture story about माँ and a mango.",
+      "lessonIds": ["hi-10"]
+    }
+  ],
+  "script": {
+    "family": "Devanagari",
+    "direction": "left to right",
+    "principle": "A letter is a sound. Every consonant carries a small 'a' until a sign changes it.",
+    "sequence": ["l01", "l02", "l11", "l12", "l03", "l04", "l07", "l09"],
+    "notes": [
+      "Start with shapes the hand can make: a curve, a line, a loop.",
+      "Trace the whole letter before naming it. The hand remembers the shape.",
+      "Decode a real word as soon as two or three letters are known.",
+      "Aspiration and tongue position are sounds, not spelling rules. Hear them first."
+    ]
+  },
+  "lexicon": [
+    { "id": "g1", "text": "नमस्ते", "roman": "namaste", "en": "hello", "emoji": "🙏", "category": "greeting", "note": "Hands together. Three soft beats: na-mas-te." },
+    { "id": "g2", "text": "धन्यवाद", "roman": "dhanyavaad", "en": "thank you", "emoji": "🎁", "category": "greeting", "note": "A longer word. Say it slowly: dhan-ya-vaad." },
+    { "id": "g3", "text": "हाँ", "roman": "haan", "en": "yes", "emoji": "👍", "category": "greeting", "note": "A short, bright yes." },
+    { "id": "g4", "text": "नहीं", "roman": "nahin", "en": "no", "emoji": "👎", "category": "greeting", "note": "The h is soft; the n is nasal." },
+    { "id": "g5", "text": "माफ़ कीजिए", "roman": "maaf kijiye", "en": "sorry", "emoji": "🙏", "category": "greeting", "note": "Use it when you bump into someone or need to interrupt." },
+    { "id": "f1", "text": "माँ", "roman": "maa", "en": "mother", "emoji": "👩", "category": "family", "note": "The tilde makes the vowel nasal. Let the air hum through the nose." },
+    { "id": "f2", "text": "पापा", "roman": "paapa", "en": "father", "emoji": "👨", "category": "family", "note": "A warm, everyday word for father." },
+    { "id": "f3", "text": "दादी", "roman": "daadi", "en": "grandmother", "emoji": "👵", "category": "family", "note": "Father's mother. The d is soft and the tongue touches the teeth." },
+    { "id": "f4", "text": "दादा", "roman": "daada", "en": "grandfather", "emoji": "👴", "category": "family", "note": "Father's father. Same soft d as दादी." },
+    { "id": "f5", "text": "भाई", "roman": "bhai", "en": "brother", "emoji": "👦", "category": "family", "note": "The bh is a b with a puff of air." },
+    { "id": "f6", "text": "बहन", "roman": "bahan", "en": "sister", "emoji": "👧", "category": "family", "note": "The h is soft: ba-han." },
+    { "id": "n1", "text": "एक", "roman": "ek", "en": "one", "emoji": "1️⃣", "category": "number", "note": "One. Short and quick." },
+    { "id": "n2", "text": "दो", "roman": "do", "en": "two", "emoji": "2️⃣", "category": "number", "note": "Two. The o is long." },
+    { "id": "n3", "text": "तीन", "roman": "teen", "en": "three", "emoji": "3️⃣", "category": "number", "note": "Three. Hold the ee." },
+    { "id": "n4", "text": "चार", "roman": "chaar", "en": "four", "emoji": "4️⃣", "category": "number", "note": "Four. The ch is unchaspirated." },
+    { "id": "n5", "text": "पाँच", "roman": "paanch", "en": "five", "emoji": "5️⃣", "category": "number", "note": "Five. The vowel is nasal." },
+    { "id": "c1", "text": "लाल", "roman": "laal", "en": "red", "emoji": "🔴", "category": "colour", "note": "Red. The l is clear and the aa is long." },
+    { "id": "c2", "text": "हरा", "roman": "hara", "en": "green", "emoji": "🟢", "category": "colour", "note": "Green. Ends with a short a." },
+    { "id": "c3", "text": "नीला", "roman": "neela", "en": "blue", "emoji": "🔵", "category": "colour", "note": "Blue. The ee is long." },
+    { "id": "c4", "text": "पीला", "roman": "peela", "en": "yellow", "emoji": "🟡", "category": "colour", "note": "Yellow. Starts with a p, no puff." },
+    { "id": "a1", "text": "बिल्ली", "roman": "billi", "en": "cat", "emoji": "🐈", "category": "animal", "note": "Cat. The ll is doubled." },
+    { "id": "a2", "text": "कुत्ता", "roman": "kutta", "en": "dog", "emoji": "🐕", "category": "animal", "note": "Dog. The tt is doubled and retroflex." },
+    { "id": "a3", "text": "हाथी", "roman": "haathi", "en": "elephant", "emoji": "🐘", "category": "animal", "note": "Elephant. The th is a real puff of air." },
+    { "id": "a4", "text": "चिड़िया", "roman": "chidiya", "en": "bird", "emoji": "🐦", "category": "animal", "note": "Bird. The d is flapped." },
+    { "id": "a5", "text": "मछली", "roman": "machhli", "en": "fish", "emoji": "🐟", "category": "animal", "note": "Fish. The chh is aspirated." },
+    { "id": "w1", "text": "आम", "roman": "aam", "en": "mango", "emoji": "🥭", "category": "food", "note": "Mango. Starts with the open आ sound." },
+    { "id": "w2", "text": "अनार", "roman": "anaar", "en": "pomegranate", "emoji": "🍎", "category": "food", "note": "Pomegranate. Starts with the short अ sound." },
+    { "id": "w3", "text": "कमल", "roman": "kamal", "en": "lotus", "emoji": "🪷", "category": "food", "note": "Lotus. Starts with क, no puff." },
+    { "id": "w4", "text": "खाना", "roman": "khaana", "en": "food", "emoji": "🍛", "category": "food", "note": "Food. Starts with ख, a clear puff." },
+    { "id": "w5", "text": "कान", "roman": "kaan", "en": "ear", "emoji": "👂", "category": "body", "note": "Ear. क with the long aa." },
+    { "id": "w6", "text": "टमाटर", "roman": "tamaatar", "en": "tomato", "emoji": "🍅", "category": "food", "note": "Tomato. Both t sounds are retroflex." },
+    { "id": "w7", "text": "तरबूज", "roman": "tarbooz", "en": "watermelon", "emoji": "🍉", "category": "food", "note": "Watermelon. The first t is dental." },
+    { "id": "w8", "text": "टोपी", "roman": "topi", "en": "hat", "emoji": "🧢", "category": "thing", "note": "Hat. Retroflex ट." },
+    { "id": "w9", "text": "तोता", "roman": "tota", "en": "parrot", "emoji": "🦜", "category": "animal", "note": "Parrot. Dental त." },
+    { "id": "w10", "text": "मन", "roman": "man", "en": "mind / heart", "emoji": "💭", "category": "word", "note": "Mind or heart. म plus the inherent a plus न." },
+    { "id": "w11", "text": "नाम", "roman": "naam", "en": "name", "emoji": "🏷️", "category": "word", "note": "Name. न plus the long aa plus म." },
+    { "id": "w12", "text": "नमक", "roman": "namak", "en": "salt", "emoji": "🧂", "category": "food", "note": "Salt. न, म, क." },
+    { "id": "w13", "text": "नाना", "roman": "naana", "en": "maternal grandfather", "emoji": "👨‍🦳", "category": "family", "note": "Mother's father. Two long aa sounds." },
+    { "id": "w14", "text": "दाल", "roman": "daal", "en": "lentils", "emoji": "🫘", "category": "food", "note": "Lentils. Soft dental d." },
+    { "id": "w15", "text": "डाल", "roman": "daal", "en": "branch", "emoji": "🌿", "category": "thing", "note": "Branch. Retroflex ड. Compare दाल." },
+    { "id": "w16", "text": "थाली", "roman": "thaali", "en": "plate", "emoji": "🍽️", "category": "thing", "note": "Plate. Aspirated th." },
+    { "id": "w17", "text": "टाट", "roman": "taat", "en": "sack", "emoji": "🧺", "category": "thing", "note": "Sackcloth. Retroflex t on both sides." },
+    { "id": "w18", "text": "ईख", "roman": "eekh", "en": "sugarcane", "emoji": "🎋", "category": "food", "note": "Sugarcane. Starts with the long ee." },
+    { "id": "w19", "text": "ऊन", "roman": "oon", "en": "wool", "emoji": "🧶", "category": "thing", "note": "Wool. Starts with the long oo." },
+    { "id": "v1", "text": "आ", "roman": "aa", "en": "open aa", "emoji": "🟠", "category": "vowel", "note": "Mouth wide open, like father." },
+    { "id": "v2", "text": "ई", "roman": "ee", "en": "smiling ee", "emoji": "😁", "category": "vowel", "note": "Mouth wide and smiling, like see." },
+    { "id": "v3", "text": "ऊ", "roman": "oo", "en": "round oo", "emoji": "⭕", "category": "vowel", "note": "Lips round, like moon." },
+    { "id": "x1", "text": "बच्ची", "roman": "bachchi", "en": "girl", "emoji": "👧", "category": "story", "note": "Girl. The ch is doubled." },
+    { "id": "s1", "text": "यह आम है।", "roman": "yah aam hai.", "en": "This is a mango.", "emoji": "🥭", "category": "sentence", "note": "यह = this, आम = mango, है = is." }
+  ],
+  "letters": [
+    {
+      "id": "l01",
+      "glyph": "अ",
+      "roman": "a",
+      "sound": "short 'uh', as in about",
+      "strokes": ["Start at the top. Curve down and around, like a small '3'.", "Finish with the short tail at the bottom right."],
+      "examples": ["w2", "w1"],
+      "tip": "This is the vowel inside क, म and न unless a sign changes it."
+    },
+    {
+      "id": "l02",
+      "glyph": "आ",
+      "roman": "aa",
+      "sound": "open 'aa', as in father",
+      "strokes": ["Write अ first.", "Add a straight vertical line on the right."],
+      "examples": ["w1"],
+      "tip": "The right line makes the vowel long."
+    },
+    {
+      "id": "l03",
+      "glyph": "क",
+      "roman": "ka",
+      "sound": "k with no puff of air",
+      "strokes": ["Draw the top curve.", "Bring the stroke down and around.", "Close the base."],
+      "examples": ["w3", "w5"],
+      "tip": "Compare ख. Hold a tissue in front of your lips: क should not move it."
+    },
+    {
+      "id": "l04",
+      "glyph": "ख",
+      "roman": "kha",
+      "sound": "k with a clear puff of air",
+      "strokes": ["Draw the left loop.", "Add the right loop.", "Join the base."],
+      "examples": ["w4"],
+      "tip": "The puff is the letter. खाना starts with it."
+    },
+    {
+      "id": "l07",
+      "glyph": "ट",
+      "roman": "ta (retroflex)",
+      "sound": "t with the tongue curled back",
+      "strokes": ["Draw the top line.", "Add the right vertical.", "Add the inner hook."],
+      "examples": ["w6", "w8"],
+      "tip": "The tongue curls back, away from the teeth."
+    },
+    {
+      "id": "l09",
+      "glyph": "त",
+      "roman": "ta (dental)",
+      "sound": "t with the tongue at the teeth",
+      "strokes": ["Draw the left vertical.", "Add the top curve to the right.", "Add the small inner stroke."],
+      "examples": ["w7", "w9"],
+      "tip": "The tongue touches the back of the top teeth."
+    },
+    {
+      "id": "l11",
+      "glyph": "म",
+      "roman": "ma",
+      "sound": "m with the inherent 'a'",
+      "strokes": ["Draw the left vertical stem.", "Loop around at the top right.", "Close the loop and add the small inner stroke."],
+      "examples": ["w10", "w11"],
+      "tip": "The loop is part of the letter. Do not lift the pen in the middle."
+    },
+    {
+      "id": "l12",
+      "glyph": "न",
+      "roman": "na",
+      "sound": "n with the inherent 'a'",
+      "strokes": ["Draw the left vertical stem.", "Curve over to the right.", "Finish with the small hook."],
+      "examples": ["w11", "w12"],
+      "tip": "म and न look alike. म has the closed loop; न opens to the right."
+    }
+  ],
+  "lessonFiles": ["hi-01.json", "hi-02.json", "hi-03.json", "hi-04.json", "hi-05.json", "hi-06.json", "hi-07.json", "hi-08.json", "hi-09.json", "hi-10.json"]
+}

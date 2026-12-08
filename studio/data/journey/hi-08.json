@@ -1,0 +1,375 @@
+{
+  "id": "hi-08",
+  "number": 8,
+  "chapter": "script",
+  "stage": "script",
+  "title": "The first two letters",
+  "subtitle": "Trace अ, then add the line for आ",
+  "minutes": 13,
+  "goal": "Trace अ and आ, hear the short and long vowel, and read आम.",
+  "canDo": [
+    "I traced अ and आ.",
+    "I can hear the difference between अ and आ.",
+    "I can read आम."
+  ],
+  "newWords": [
+    "l01",
+    "l02",
+    "w2"
+  ],
+  "reviewWords": [
+    "c1",
+    "c2",
+    "a1",
+    "a2"
+  ],
+  "teacher": {
+    "materials": "This screen, sound on. A finger works; a stylus is optional.",
+    "setUp": "Trace the letter in the air first, with a big arm movement. Then trace on the screen.",
+    "say": [
+      "Watch. अ. Curve down and around.",
+      "Now आ. Write अ, then add a straight line.",
+      "Your turn. Trace slowly."
+    ],
+    "point": "Point to the starting dot, then follow the stroke with your finger.",
+    "wait": 5,
+    "praise": [
+      "वाह! Your hand made the shape.",
+      "शाबाश! अ and आ are different now."
+    ],
+    "correct": [
+      "Let us start again at the top. Slow and round.",
+      "Almost. आ needs the straight line on the right."
+    ],
+    "ifTricky": "If the hand is tired, trace with a finger in the air and come back tomorrow. The shape is the goal, not neatness.",
+    "stop": "Two letters are enough for one day. Stop before the hand tires.",
+    "notes": {
+      "adult": "Use the whole arm in the air first. Small finger movements come later.",
+      "child-adult": "Hold the child's hand for one slow trace, then let go completely.",
+      "child": "Ask the child to trace the letter on a table, in the air, then on the screen.",
+      "class": "Everyone traces in the air together; then one child traces on the screen."
+    }
+  },
+  "steps": [
+    {
+      "id": "warm-listen",
+      "type": "listen",
+      "title": "First, what you know",
+      "prompt": "Before anything new: press play, then point to each one you remember.",
+      "items": [
+        "c1",
+        "c2",
+        "a1",
+        "a2"
+      ],
+      "repeat": 1,
+      "review": true,
+      "warmup": true
+    },
+    {
+      "id": "warm-point",
+      "type": "point",
+      "title": "Find the one you know",
+      "prompt": "Listen, then tap the word or letter from an earlier lesson.",
+      "rounds": [
+        {
+          "say": "लाल",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "c1",
+              "text": "लाल",
+              "sub": "red",
+              "emoji": "🔴"
+            },
+            {
+              "value": "c2",
+              "text": "हरा",
+              "sub": "green",
+              "emoji": "🟢"
+            },
+            {
+              "value": "a1",
+              "text": "बिल्ली",
+              "sub": "cat",
+              "emoji": "🐈"
+            }
+          ],
+          "answer": "c1"
+        },
+        {
+          "say": "हरा",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "c2",
+              "text": "हरा",
+              "sub": "green",
+              "emoji": "🟢"
+            },
+            {
+              "value": "a1",
+              "text": "बिल्ली",
+              "sub": "cat",
+              "emoji": "🐈"
+            },
+            {
+              "value": "a2",
+              "text": "कुत्ता",
+              "sub": "dog",
+              "emoji": "🐕"
+            }
+          ],
+          "answer": "c2"
+        },
+        {
+          "say": "बिल्ली",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "a1",
+              "text": "बिल्ली",
+              "sub": "cat",
+              "emoji": "🐈"
+            },
+            {
+              "value": "a2",
+              "text": "कुत्ता",
+              "sub": "dog",
+              "emoji": "🐕"
+            },
+            {
+              "value": "c1",
+              "text": "लाल",
+              "sub": "red",
+              "emoji": "🔴"
+            }
+          ],
+          "answer": "a1"
+        }
+      ],
+      "review": true,
+      "warmup": true
+    },
+    {
+      "type": "listen",
+      "title": "The first sound",
+      "prompt": "Press play. अ is short; आ is long. Then hear them inside words.",
+      "items": [
+        "l01",
+        "l02",
+        "w1",
+        "w2"
+      ],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Short or long?",
+      "prompt": "Listen, then tap the letter you hear.",
+      "rounds": [
+        {
+          "say": "आ",
+          "prompt": "Which letter?",
+          "options": [
+            {
+              "value": "l01",
+              "text": "अ",
+              "sub": "short a"
+            },
+            {
+              "value": "l02",
+              "text": "आ",
+              "sub": "long aa"
+            }
+          ],
+          "answer": "l02"
+        },
+        {
+          "say": "अ",
+          "prompt": "Which letter?",
+          "options": [
+            {
+              "value": "l01",
+              "text": "अ",
+              "sub": "short a"
+            },
+            {
+              "value": "l02",
+              "text": "आ",
+              "sub": "long aa"
+            }
+          ],
+          "answer": "l01"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "trace",
+      "title": "Trace अ",
+      "prompt": "Trace the letter with your finger. Start at the top and make a small '3' shape.",
+      "letterId": "l01",
+      "note": "Tracing is practice, not a handwriting grade. Cover the shape, then say the sound.",
+      "review": false
+    },
+    {
+      "type": "trace",
+      "title": "Trace आ",
+      "prompt": "Trace अ, then add the straight line on the right.",
+      "letterId": "l02",
+      "note": "The right line makes the vowel long: अ becomes आ.",
+      "review": false
+    },
+    {
+      "type": "sound",
+      "title": "Which sound?",
+      "prompt": "Listen, then tap the letter.",
+      "rounds": [
+        {
+          "say": "अ",
+          "prompt": "Short or long?",
+          "options": [
+            {
+              "value": "l01",
+              "text": "अ",
+              "sub": "short a"
+            },
+            {
+              "value": "l02",
+              "text": "आ",
+              "sub": "long aa"
+            }
+          ],
+          "answer": "l01"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "read",
+      "title": "Read your first word",
+      "prompt": "Look at the letters. Tap the meaning.",
+      "rounds": [
+        {
+          "text": "आम",
+          "roman": "aam",
+          "prompt": "What does it mean?",
+          "options": [
+            {
+              "value": "mango",
+              "text": "mango",
+              "emoji": "🥭"
+            },
+            {
+              "value": "pomegranate",
+              "text": "pomegranate",
+              "emoji": "🍎"
+            }
+          ],
+          "answer": "mango"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "read",
+      "title": "One more word",
+      "prompt": "Look at the first letter. Tap the meaning.",
+      "rounds": [
+        {
+          "text": "अनार",
+          "roman": "anaar",
+          "prompt": "What does it mean?",
+          "options": [
+            {
+              "value": "pomegranate",
+              "text": "pomegranate",
+              "emoji": "🍎"
+            },
+            {
+              "value": "mango",
+              "text": "mango",
+              "emoji": "🥭"
+            }
+          ],
+          "answer": "pomegranate"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "checkpoint",
+      "title": "Can you do it?",
+      "prompt": "One read and one listen. This is the can-do check for lesson eight.",
+      "canDo": [
+        "I traced अ and आ.",
+        "I can hear the difference between अ and आ.",
+        "I can read आम."
+      ],
+      "items": [
+        {
+          "kind": "read",
+          "text": "आम",
+          "roman": "aam",
+          "prompt": "What does it mean?",
+          "options": [
+            {
+              "value": "mango",
+              "text": "mango",
+              "emoji": "🥭"
+            },
+            {
+              "value": "pomegranate",
+              "text": "pomegranate",
+              "emoji": "🍎"
+            }
+          ],
+          "answer": "mango"
+        },
+        {
+          "kind": "sound",
+          "say": "आ",
+          "prompt": "Which letter did you hear?",
+          "options": [
+            {
+              "value": "l01",
+              "text": "अ",
+              "sub": "short a"
+            },
+            {
+              "value": "l02",
+              "text": "आ",
+              "sub": "long aa"
+            }
+          ],
+          "answer": "l02"
+        },
+        {
+          "warmId": "review-c1",
+          "review": true,
+          "kind": "point",
+          "say": "लाल",
+          "prompt": "From earlier: which one did you hear?",
+          "options": [
+            {
+              "value": "c1",
+              "text": "लाल",
+              "sub": "red",
+              "emoji": "🔴"
+            },
+            {
+              "value": "c2",
+              "text": "हरा",
+              "sub": "green",
+              "emoji": "🟢"
+            }
+          ],
+          "answer": "c1"
+        }
+      ],
+      "review": true
+    }
+  ]
+}

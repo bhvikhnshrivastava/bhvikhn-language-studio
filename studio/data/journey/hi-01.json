@@ -1,0 +1,167 @@
+{
+  "id": "hi-01",
+  "number": 1,
+  "chapter": "ears",
+  "stage": "ears",
+  "title": "Hello, ears on",
+  "subtitle": "Hear the shape of नमस्ते",
+  "minutes": 9,
+  "goal": "Listen to a Hindi greeting and answer with a point, not a word.",
+  "canDo": [
+    "I listened to नमस्ते without speaking.",
+    "I pointed to हाँ when I heard it.",
+    "I copied नमस्ते and धन्यवाद."
+  ],
+  "newWords": ["g1", "g2", "g3", "g4"],
+  "reviewWords": [],
+  "teacher": {
+    "materials": "This screen, sound on. Nothing else.",
+    "setUp": "Sit side by side. Put the device where the learner can tap without stretching.",
+    "say": ["Listen. नमस्ते. (na-mas-te.)", "Again. नमस्ते.", "Now you. नमस्ते."],
+    "point": "Point to your ear on the word 'listen', then to the greeting card.",
+    "wait": 3,
+    "praise": ["वाह! (vaah - wow!) Good listening.", "शाबाश! (shaabaash - well done!)"],
+    "correct": ["कोई बात नहीं. (koi baat nahin - no problem.) Let us listen once more.", "Almost. Watch my mouth: na-mas-te."],
+    "ifTricky": "If the learner speaks before the listening step, smile and say: First ears, then mouth.",
+    "stop": "Stop while it is still fun. Ten happy minutes beat twenty tired ones.",
+    "notes": {
+      "adult": "Read the card once, then follow it. Replay any sound as often as you like.",
+      "child-adult": "Say the line, then wait three full seconds. Let the child point; do not guide the hand.",
+      "child": "Let the child hold the device. Read the exact words once, then hand over.",
+      "class": "One child points; the group echoes. Keep each turn to five seconds."
+    }
+  },
+  "steps": [
+    {
+      "type": "listen",
+      "title": "First, just listen",
+      "prompt": "Press play. No speaking yet. Let the shape of the greeting land.",
+      "items": ["g1", "g2"],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "beats",
+      "title": "Clap the rhythm",
+      "prompt": "Tap each beat as you say it. Three soft beats.",
+      "text": "नमस्ते",
+      "roman": "namaste",
+      "beats": ["न", "मस", "ते"],
+      "hint": "na - mas - te. The middle beat is the longest.",
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Point to it",
+      "prompt": "Listen, then tap the picture that matches.",
+      "rounds": [
+        {
+          "say": "नमस्ते",
+          "prompt": "Which one means hello?",
+          "options": [
+            { "value": "g1", "text": "नमस्ते", "sub": "hello", "emoji": "🙏" },
+            { "value": "g2", "text": "धन्यवाद", "sub": "thank you", "emoji": "🎁" }
+          ],
+          "answer": "g1"
+        },
+        {
+          "say": "धन्यवाद",
+          "prompt": "Which one means thank you?",
+          "options": [
+            { "value": "g2", "text": "धन्यवाद", "sub": "thank you", "emoji": "🎁" },
+            { "value": "g1", "text": "नमस्ते", "sub": "hello", "emoji": "🙏" }
+          ],
+          "answer": "g2"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Copy me",
+      "prompt": "Listen, then say it back. No score here; your own voice is the point.",
+      "text": "नमस्ते",
+      "roman": "namaste",
+      "en": "hello",
+      "note": "Say it softly. Rhythm first, not perfection.",
+      "review": false
+    },
+    {
+      "type": "listen",
+      "title": "Yes and no",
+      "prompt": "Two short answers. Listen for the difference.",
+      "items": ["g3", "g4", "g1"],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Yes or no?",
+      "prompt": "Listen, then tap the answer you hear.",
+      "rounds": [
+        {
+          "say": "हाँ",
+          "prompt": "Which one did you hear?",
+          "options": [
+            { "value": "g3", "text": "हाँ", "sub": "yes", "emoji": "👍" },
+            { "value": "g4", "text": "नहीं", "sub": "no", "emoji": "👎" }
+          ],
+          "answer": "g3"
+        },
+        {
+          "say": "नहीं",
+          "prompt": "Which one did you hear?",
+          "options": [
+            { "value": "g4", "text": "नहीं", "sub": "no", "emoji": "👎" },
+            { "value": "g3", "text": "हाँ", "sub": "yes", "emoji": "👍" }
+          ],
+          "answer": "g4"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Say thank you",
+      "prompt": "Listen once, then copy it slowly.",
+      "text": "धन्यवाद",
+      "roman": "dhanyavaad",
+      "en": "thank you",
+      "note": "Three pieces: dhan - ya - vaad.",
+      "review": false
+    },
+    {
+      "type": "checkpoint",
+      "title": "Can you do it?",
+      "prompt": "Two quick listens. This is the can-do check for lesson one.",
+      "canDo": [
+        "I listened to नमस्ते without speaking.",
+        "I pointed to हाँ when I heard it.",
+        "I copied नमस्ते and धन्यवाद."
+      ],
+      "items": [
+        {
+          "kind": "point",
+          "say": "नमस्ते",
+          "prompt": "Which one is the greeting?",
+          "options": [
+            { "value": "g1", "text": "नमस्ते", "sub": "hello", "emoji": "🙏" },
+            { "value": "g2", "text": "धन्यवाद", "sub": "thank you", "emoji": "🎁" }
+          ],
+          "answer": "g1"
+        },
+        {
+          "kind": "point",
+          "say": "हाँ",
+          "prompt": "Which one did you hear?",
+          "options": [
+            { "value": "g3", "text": "हाँ", "sub": "yes", "emoji": "👍" },
+            { "value": "g4", "text": "नहीं", "sub": "no", "emoji": "👎" }
+          ],
+          "answer": "g3"
+        }
+      ],
+      "review": true
+    }
+  ]
+}

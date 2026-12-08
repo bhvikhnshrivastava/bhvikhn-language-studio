@@ -164,8 +164,9 @@ function languageFlagChips(langId) {
 
 function renderRoutePage(route, pageEl) {
   const map = {
+    today: pageToday, journey: pageJourney, library: pageLibrary,
     coursebook: pageCoursebook,
-    dashboard: pageDashboard, languages: pageLanguages, path: pagePath,
+    dashboard: pageDashboard, languages: renderLanguagesRoute, path: pagePath,
     start: pageSimpleStart,
     alphabet: pageAlphabet, vocabulary: pageVocabulary, wordbank: pageWordBank, picturebook: pagePicturebook, sentences: pageSentences,
     phrasebook: pagePhrasebook,

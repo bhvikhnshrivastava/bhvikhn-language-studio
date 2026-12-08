@@ -1,0 +1,388 @@
+{
+  "id": "hi-03",
+  "number": 3,
+  "chapter": "ears",
+  "stage": "ears",
+  "title": "क or ख?",
+  "subtitle": "One puff of air changes the letter",
+  "minutes": 12,
+  "goal": "Hear the difference between क and ख, and copy both without mixing them up.",
+  "canDo": [
+    "I can hear the puff in ख.",
+    "I copied क and ख.",
+    "I told कमल from खाना by sound."
+  ],
+  "newWords": [
+    "l03",
+    "l04",
+    "w3",
+    "w4",
+    "w5"
+  ],
+  "reviewWords": [
+    "g1",
+    "v1",
+    "v2"
+  ],
+  "teacher": {
+    "materials": "This screen, sound on. A tissue or the back of your hand for the puff test.",
+    "setUp": "Hold a tissue loosely in front of your lips. Say क, then ख, and let the learner watch.",
+    "say": [
+      "Listen. क. No puff.",
+      "Listen. ख. A clear puff.",
+      "क. ख. Can you hear the air?"
+    ],
+    "point": "Point to your lips on the puff, then to the letter card.",
+    "wait": 3,
+    "praise": [
+      "वाह! You heard the puff.",
+      "शाबाश! That was a clean क."
+    ],
+    "correct": [
+      "Let us try the tissue test: क stays still, ख moves it.",
+      "Almost. More air for ख: kh-aa."
+    ],
+    "ifTricky": "If both sound the same, cover your mouth and say each one. The learner listens for the air, not the spelling.",
+    "stop": "Five clear pairs are enough. Put the tissue down and stop.",
+    "notes": {
+      "adult": "Use the tissue test on your own hand. The puff is physical, not imaginary.",
+      "child-adult": "Hold the tissue for the child. Let them watch it move on ख and stay still on क.",
+      "child": "Ask the child to hold a hand in front of their mouth and feel the puff.",
+      "class": "The group says क together, then ख together. Listen for the air, not volume."
+    }
+  },
+  "steps": [
+    {
+      "id": "warm-listen",
+      "type": "listen",
+      "title": "First, what you know",
+      "prompt": "Before anything new: press play, then point to each one you remember.",
+      "items": [
+        "g1",
+        "v1",
+        "v2"
+      ],
+      "repeat": 1,
+      "review": true,
+      "warmup": true
+    },
+    {
+      "id": "warm-point",
+      "type": "point",
+      "title": "Find the one you know",
+      "prompt": "Listen, then tap the word or letter from an earlier lesson.",
+      "rounds": [
+        {
+          "say": "नमस्ते",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "g1",
+              "text": "नमस्ते",
+              "sub": "hello",
+              "emoji": "🙏"
+            },
+            {
+              "value": "v1",
+              "text": "आ",
+              "sub": "open aa",
+              "emoji": "🟠"
+            },
+            {
+              "value": "v2",
+              "text": "ई",
+              "sub": "smiling ee",
+              "emoji": "😁"
+            }
+          ],
+          "answer": "g1"
+        },
+        {
+          "say": "आ",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "v1",
+              "text": "आ",
+              "sub": "open aa",
+              "emoji": "🟠"
+            },
+            {
+              "value": "v2",
+              "text": "ई",
+              "sub": "smiling ee",
+              "emoji": "😁"
+            },
+            {
+              "value": "g1",
+              "text": "नमस्ते",
+              "sub": "hello",
+              "emoji": "🙏"
+            }
+          ],
+          "answer": "v1"
+        },
+        {
+          "say": "ई",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "v2",
+              "text": "ई",
+              "sub": "smiling ee",
+              "emoji": "😁"
+            },
+            {
+              "value": "g1",
+              "text": "नमस्ते",
+              "sub": "hello",
+              "emoji": "🙏"
+            },
+            {
+              "value": "v1",
+              "text": "आ",
+              "sub": "open aa",
+              "emoji": "🟠"
+            }
+          ],
+          "answer": "v2"
+        }
+      ],
+      "review": true,
+      "warmup": true
+    },
+    {
+      "type": "listen",
+      "title": "A puff of air",
+      "prompt": "Press play. Listen for the air after the k.",
+      "items": [
+        "l03",
+        "l04"
+      ],
+      "repeat": 3,
+      "review": false
+    },
+    {
+      "type": "pair",
+      "title": "Same or different?",
+      "prompt": "Listen to the two sounds. Tap same or different.",
+      "hint": "क has no puff. ख has a clear puff.",
+      "rounds": [
+        {
+          "a": "क",
+          "b": "ख",
+          "same": false
+        },
+        {
+          "a": "क",
+          "b": "क",
+          "same": true
+        },
+        {
+          "a": "ख",
+          "b": "ख",
+          "same": true
+        },
+        {
+          "a": "क",
+          "b": "ख",
+          "same": false
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "sound",
+      "title": "Which one did you hear?",
+      "prompt": "Listen, then tap the letter.",
+      "rounds": [
+        {
+          "say": "ख",
+          "prompt": "Which letter?",
+          "options": [
+            {
+              "value": "l03",
+              "text": "क",
+              "sub": "ka"
+            },
+            {
+              "value": "l04",
+              "text": "ख",
+              "sub": "kha"
+            }
+          ],
+          "answer": "l04"
+        },
+        {
+          "say": "क",
+          "prompt": "Which letter?",
+          "options": [
+            {
+              "value": "l03",
+              "text": "क",
+              "sub": "ka"
+            },
+            {
+              "value": "l04",
+              "text": "ख",
+              "sub": "kha"
+            }
+          ],
+          "answer": "l03"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Copy क",
+      "prompt": "No puff. Say it softly.",
+      "text": "क",
+      "roman": "ka",
+      "en": "k, no puff",
+      "note": "Like the k in sky, without a puff.",
+      "review": false
+    },
+    {
+      "type": "echo",
+      "title": "Copy ख",
+      "prompt": "Now add the puff.",
+      "text": "ख",
+      "roman": "kha",
+      "en": "k, with a puff",
+      "note": "Hold your hand in front of your mouth. Feel the air.",
+      "review": false
+    },
+    {
+      "type": "listen",
+      "title": "Words with क and ख",
+      "prompt": "The same letters, now inside words. Just listen.",
+      "items": [
+        "w3",
+        "w4",
+        "w5"
+      ],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Lotus or food?",
+      "prompt": "Listen for the puff, then tap the picture.",
+      "rounds": [
+        {
+          "say": "कमल",
+          "prompt": "Which word did you hear?",
+          "options": [
+            {
+              "value": "w3",
+              "text": "कमल",
+              "sub": "lotus",
+              "emoji": "🪷"
+            },
+            {
+              "value": "w4",
+              "text": "खाना",
+              "sub": "food",
+              "emoji": "🍛"
+            }
+          ],
+          "answer": "w3"
+        },
+        {
+          "say": "खाना",
+          "prompt": "Which word did you hear?",
+          "options": [
+            {
+              "value": "w4",
+              "text": "खाना",
+              "sub": "food",
+              "emoji": "🍛"
+            },
+            {
+              "value": "w5",
+              "text": "कान",
+              "sub": "ear",
+              "emoji": "👂"
+            }
+          ],
+          "answer": "w4"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "checkpoint",
+      "title": "Can you do it?",
+      "prompt": "Two quick listens. This is the can-do check for lesson three.",
+      "canDo": [
+        "I can hear the puff in ख.",
+        "I copied क and ख.",
+        "I told कमल from खाना by sound."
+      ],
+      "items": [
+        {
+          "kind": "sound",
+          "say": "ख",
+          "prompt": "Which letter did you hear?",
+          "options": [
+            {
+              "value": "l03",
+              "text": "क",
+              "sub": "ka"
+            },
+            {
+              "value": "l04",
+              "text": "ख",
+              "sub": "kha"
+            }
+          ],
+          "answer": "l04"
+        },
+        {
+          "kind": "point",
+          "say": "कान",
+          "prompt": "Which picture matches?",
+          "options": [
+            {
+              "value": "w5",
+              "text": "कान",
+              "sub": "ear",
+              "emoji": "👂"
+            },
+            {
+              "value": "w3",
+              "text": "कमल",
+              "sub": "lotus",
+              "emoji": "🪷"
+            }
+          ],
+          "answer": "w5"
+        },
+        {
+          "warmId": "review-g1",
+          "review": true,
+          "kind": "point",
+          "say": "नमस्ते",
+          "prompt": "From earlier: which one did you hear?",
+          "options": [
+            {
+              "value": "g1",
+              "text": "नमस्ते",
+              "sub": "hello",
+              "emoji": "🙏"
+            },
+            {
+              "value": "g2",
+              "text": "धन्यवाद",
+              "sub": "thank you",
+              "emoji": "🎁"
+            }
+          ],
+          "answer": "g1"
+        }
+      ],
+      "review": true
+    }
+  ]
+}

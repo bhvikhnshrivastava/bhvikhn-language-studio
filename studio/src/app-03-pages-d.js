@@ -144,9 +144,15 @@ function pageSettings(page) {
         <div class="setting-head"><h3>Appearance</h3><p>The reading layout, the warm paper palette or its low-light counterpart.</p></div>
         <div class="setting-body">
           <div class="setting-row">
-            <div class="setting-copy"><b>Learning mode</b><span>Simple keeps every reading lesson on one Coursebook page. Advanced restores the full studio.</span></div>
+            <div class="setting-copy"><b>Learning mode</b><span>From Scratch is the guided journey. Coursebook keeps every reading lesson on one page. Advanced restores the full studio.</span></div>
             <div class="theme-options mode-options">
-              ${[['simple', 'Simple'], ['advanced', 'Advanced']].map(([mode, label]) => `<button class="theme-option ${state.mode === mode ? 'active' : ''}" type="button" data-action="set-mode" data-mode="${mode}" aria-pressed="${state.mode === mode}">${label}</button>`).join('')}
+              ${[['journey', 'From Scratch'], ['simple', 'Coursebook'], ['advanced', 'Advanced']].map(([mode, label]) => `<button class="theme-option ${state.mode === mode ? 'active' : ''}" type="button" data-action="set-mode" data-mode="${mode}" aria-pressed="${state.mode === mode}">${label}</button>`).join('')}
+            </div>
+          </div>
+          <div class="setting-row setting-row-wrap">
+            <div class="setting-copy"><b>Learner profile</b><span>Changes the teacher card wording and the amount of help. The curriculum stays the same.</span></div>
+            <div class="theme-options profile-options">
+              ${JOURNEY_PROFILES.map(profile => `<button class="theme-option ${state.profile.kind === profile.id ? 'active' : ''}" type="button" data-action="pick-profile" data-profile="${profile.id}" aria-pressed="${state.profile.kind === profile.id}" title="${esc(profile.blurb)}">${esc(profile.short)}</button>`).join('')}
             </div>
           </div>
           <div class="setting-row">

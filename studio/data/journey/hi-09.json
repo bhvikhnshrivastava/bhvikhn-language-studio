@@ -1,0 +1,431 @@
+{
+  "id": "hi-09",
+  "number": 9,
+  "chapter": "script",
+  "stage": "script",
+  "title": "म and न decode",
+  "subtitle": "Two letters that look alike, three words that open",
+  "minutes": 13,
+  "goal": "Trace म and न, hear the difference, and read मन, नाम and नमक.",
+  "canDo": [
+    "I traced म and न.",
+    "I can read मन, नाम and नमक.",
+    "I can hear the difference between म and न."
+  ],
+  "newWords": [
+    "l11",
+    "l12",
+    "w10",
+    "w11",
+    "w12"
+  ],
+  "reviewWords": [
+    "l01",
+    "l02",
+    "w1",
+    "w2"
+  ],
+  "teacher": {
+    "materials": "This screen, sound on. A finger for tracing.",
+    "setUp": "Show म and न side by side. Cover the right half of each letter, then the left half.",
+    "say": [
+      "Watch. म. A closed loop.",
+      "Watch. न. It opens to the right.",
+      "Read with me: मन. नाम. नमक."
+    ],
+    "point": "Point to the loop in म, then to the open curve in न.",
+    "wait": 5,
+    "praise": [
+      "वाह! You read a whole word.",
+      "शाबाश! म and न are not the same now."
+    ],
+    "correct": [
+      "Let us look at the loop: म closes, न opens.",
+      "Almost. Read it slowly: न - म - क."
+    ],
+    "ifTricky": "If the letters blur, trace both in the air and say their sounds. Do not add more words.",
+    "stop": "Three words are plenty. Stop while the reading is still easy.",
+    "notes": {
+      "adult": "Read the words aloud after tracing. The hand and the voice together build the letter.",
+      "child-adult": "Cover one letter with your hand, then the other. Ask the child to say which is left.",
+      "child": "Let the child find म and न in a newspaper or on a packet, with help.",
+      "class": "Two children hold up the two letters; the group reads the word you point to."
+    }
+  },
+  "steps": [
+    {
+      "id": "warm-listen",
+      "type": "listen",
+      "title": "First, what you know",
+      "prompt": "Before anything new: press play, then point to each one you remember.",
+      "items": [
+        "l01",
+        "l02",
+        "w1",
+        "w2"
+      ],
+      "repeat": 1,
+      "review": true,
+      "warmup": true
+    },
+    {
+      "id": "warm-point",
+      "type": "point",
+      "title": "Find the one you know",
+      "prompt": "Listen, then tap the word or letter from an earlier lesson.",
+      "rounds": [
+        {
+          "say": "अ",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "l01",
+              "text": "अ",
+              "sub": "a"
+            },
+            {
+              "value": "l02",
+              "text": "आ",
+              "sub": "aa"
+            },
+            {
+              "value": "w1",
+              "text": "आम",
+              "sub": "mango",
+              "emoji": "🥭"
+            }
+          ],
+          "answer": "l01"
+        },
+        {
+          "say": "आ",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "l02",
+              "text": "आ",
+              "sub": "aa"
+            },
+            {
+              "value": "w1",
+              "text": "आम",
+              "sub": "mango",
+              "emoji": "🥭"
+            },
+            {
+              "value": "w2",
+              "text": "अनार",
+              "sub": "pomegranate",
+              "emoji": "🍎"
+            }
+          ],
+          "answer": "l02"
+        },
+        {
+          "say": "आम",
+          "prompt": "Which one did you hear?",
+          "options": [
+            {
+              "value": "w1",
+              "text": "आम",
+              "sub": "mango",
+              "emoji": "🥭"
+            },
+            {
+              "value": "w2",
+              "text": "अनार",
+              "sub": "pomegranate",
+              "emoji": "🍎"
+            },
+            {
+              "value": "l01",
+              "text": "अ",
+              "sub": "a"
+            }
+          ],
+          "answer": "w1"
+        }
+      ],
+      "review": true,
+      "warmup": true
+    },
+    {
+      "type": "listen",
+      "title": "Two letters, two sounds",
+      "prompt": "Press play. Listen to the letters, then to the words.",
+      "items": [
+        "l11",
+        "l12",
+        "w10",
+        "w11"
+      ],
+      "repeat": 2,
+      "review": false
+    },
+    {
+      "type": "pair",
+      "title": "Same or different?",
+      "prompt": "Listen to the two sounds. Tap same or different.",
+      "hint": "म is made with closed lips. न is made with the tongue at the teeth.",
+      "rounds": [
+        {
+          "a": "म",
+          "b": "न",
+          "same": false
+        },
+        {
+          "a": "म",
+          "b": "म",
+          "same": true
+        },
+        {
+          "a": "न",
+          "b": "न",
+          "same": true
+        },
+        {
+          "a": "न",
+          "b": "म",
+          "same": false
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "trace",
+      "title": "Trace म",
+      "prompt": "Start with the left stem, then loop around at the top right.",
+      "letterId": "l11",
+      "note": "The loop is part of the letter. Keep the finger moving.",
+      "review": false
+    },
+    {
+      "type": "trace",
+      "title": "Trace न",
+      "prompt": "Start with the left stem, then curve over to the right.",
+      "letterId": "l12",
+      "note": "न opens to the right. म closes its loop.",
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Which letter?",
+      "prompt": "Listen, then tap the letter you hear.",
+      "rounds": [
+        {
+          "say": "म",
+          "prompt": "Which letter?",
+          "options": [
+            {
+              "value": "l11",
+              "text": "म",
+              "sub": "ma"
+            },
+            {
+              "value": "l12",
+              "text": "न",
+              "sub": "na"
+            }
+          ],
+          "answer": "l11"
+        },
+        {
+          "say": "न",
+          "prompt": "Which letter?",
+          "options": [
+            {
+              "value": "l12",
+              "text": "न",
+              "sub": "na"
+            },
+            {
+              "value": "l11",
+              "text": "म",
+              "sub": "ma"
+            }
+          ],
+          "answer": "l12"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "read",
+      "title": "Read मन",
+      "prompt": "Sound out the letters, then tap the meaning.",
+      "rounds": [
+        {
+          "text": "मन",
+          "roman": "man",
+          "prompt": "What does it mean?",
+          "options": [
+            {
+              "value": "mind",
+              "text": "mind / heart",
+              "emoji": "💭"
+            },
+            {
+              "value": "name",
+              "text": "name",
+              "emoji": "🏷️"
+            }
+          ],
+          "answer": "mind"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "read",
+      "title": "Read नाम",
+      "prompt": "Look at the first letter. Tap the meaning.",
+      "rounds": [
+        {
+          "text": "नाम",
+          "roman": "naam",
+          "prompt": "What does it mean?",
+          "options": [
+            {
+              "value": "name",
+              "text": "name",
+              "emoji": "🏷️"
+            },
+            {
+              "value": "salt",
+              "text": "salt",
+              "emoji": "🧂"
+            }
+          ],
+          "answer": "name"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "point",
+      "title": "Hear it, find it",
+      "prompt": "Listen, then tap the written word.",
+      "rounds": [
+        {
+          "say": "नमक",
+          "prompt": "Which word did you hear?",
+          "options": [
+            {
+              "value": "w10",
+              "text": "मन",
+              "sub": "man"
+            },
+            {
+              "value": "w11",
+              "text": "नाम",
+              "sub": "naam"
+            },
+            {
+              "value": "w12",
+              "text": "नमक",
+              "sub": "namak"
+            }
+          ],
+          "answer": "w12"
+        }
+      ],
+      "review": false
+    },
+    {
+      "type": "checkpoint",
+      "title": "Can you do it?",
+      "prompt": "Three quick reads. This is the can-do check for lesson nine.",
+      "canDo": [
+        "I traced म and न.",
+        "I can read मन, नाम and नमक.",
+        "I can hear the difference between म and न."
+      ],
+      "items": [
+        {
+          "kind": "read",
+          "text": "मन",
+          "roman": "man",
+          "prompt": "What does it mean?",
+          "options": [
+            {
+              "value": "mind",
+              "text": "mind / heart",
+              "emoji": "💭"
+            },
+            {
+              "value": "name",
+              "text": "name",
+              "emoji": "🏷️"
+            }
+          ],
+          "answer": "mind"
+        },
+        {
+          "kind": "read",
+          "text": "नाम",
+          "roman": "naam",
+          "prompt": "What does it mean?",
+          "options": [
+            {
+              "value": "name",
+              "text": "name",
+              "emoji": "🏷️"
+            },
+            {
+              "value": "salt",
+              "text": "salt",
+              "emoji": "🧂"
+            }
+          ],
+          "answer": "name"
+        },
+        {
+          "kind": "point",
+          "say": "नमक",
+          "prompt": "Which word did you hear?",
+          "options": [
+            {
+              "value": "w10",
+              "text": "मन",
+              "sub": "man"
+            },
+            {
+              "value": "w11",
+              "text": "नाम",
+              "sub": "naam"
+            },
+            {
+              "value": "w12",
+              "text": "नमक",
+              "sub": "namak"
+            }
+          ],
+          "answer": "w12"
+        },
+        {
+          "warmId": "review-w1",
+          "review": true,
+          "kind": "point",
+          "say": "आम",
+          "prompt": "From earlier: which one did you hear?",
+          "options": [
+            {
+              "value": "w1",
+              "text": "आम",
+              "sub": "mango",
+              "emoji": "🥭"
+            },
+            {
+              "value": "w2",
+              "text": "अनार",
+              "sub": "pomegranate",
+              "emoji": "🍎"
+            }
+          ],
+          "answer": "w1"
+        }
+      ],
+      "review": true
+    }
+  ]
+}

@@ -25,6 +25,9 @@ function refreshClearButton(id, active) {
 
 function handleAppAction(action, el) {
   const data = el.dataset || {};
+  if (action === 'start-journey' || action === 'start-sampler' || action === 'pick-profile' || action.indexOf('journey-') === 0) {
+    return handleJourneyAction(action, el);
+  }
   switch (action) {
     case 'speak':
       speak(data.text, data.lang || state.lang);
@@ -401,6 +404,7 @@ document.addEventListener('keydown', (event) => {
     return;
   }
   if (key === 'Escape') {
+    if (typeof journeyPlay !== 'undefined' && journeyPlay) { journeyClosePlayer(); return; }
     if (isOverlayOpen()) { closeOverlay(); return; }
     if (UI.langPopOpen) { toggleLangPop(false); return; }
     closeSidebarIfOpen();
