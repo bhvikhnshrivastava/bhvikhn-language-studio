@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="light">
+<html lang="en" data-theme="light" data-mode="simple">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -962,6 +962,7 @@ h1,h2,h3,h4,p{margin:0}
   .page-title{font-size:clamp(28px,9vw,38px)}
   .page-sub{font-size:12.5px}
   .top-actions{gap:6px}
+  .streak-chip{display:none}
   .topbar{padding:10px 14px;gap:8px}
   .topbar-crumb .dot,.topbar-crumb span{display:none}
   .topbar-crumb b{font-size:11px}
@@ -1018,10 +1019,12 @@ h1,h2,h3,h4,p{margin:0}
   .hero-stat-row{gap:12px}
   .hero-actions .btn{flex:1;justify-content:center}
 }
-@media (max-width:400px){
-  .vocab-grid{grid-template-columns:1fr}
+@media (max-width:460px){
   .lang-pill-text{display:none}
   .lang-pill{padding:0 6px}
+}
+@media (max-width:400px){
+  .vocab-grid{grid-template-columns:1fr}
   .streak-chip{display:none}
 }
 
@@ -2208,6 +2211,227 @@ p,h1,h2,h3,h4,.page-title,.section-title,.plan-title,.plan-meta,
   .home-language-grid{grid-template-columns:1fr}
   .home-language-card{min-height:0}
   .home-language-heading{align-items:flex-start;flex-direction:column}
+}
+
+/* ---------- polished editorial refresh ---------- */
+:root{
+  --radius:18px;
+  --radius-sm:12px;
+  --sidebar-w:256px;
+  --topbar-h:68px;
+  --shadow-sm:0 12px 32px -24px rgba(55,48,96,.32),0 2px 7px rgba(55,48,96,.06);
+  --shadow:0 22px 48px -28px rgba(55,48,96,.38),0 4px 12px rgba(55,48,96,.07);
+}
+body{
+  letter-spacing:-.01em;
+}
+body::before{
+  background:
+    radial-gradient(760px 520px at -8% -12%,rgba(103,80,164,.11),transparent 65%),
+    radial-gradient(720px 520px at 108% 8%,rgba(0,106,96,.09),transparent 62%);
+}
+.topbar{
+  min-height:var(--topbar-h);
+  backdrop-filter:blur(24px) saturate(150%);
+}
+.sidebar{
+  box-shadow:8px 0 28px -30px rgba(44,38,77,.38);
+}
+.brand{
+  padding:5px 6px 17px;
+}
+.brand-mark{
+  border-radius:12px;
+  box-shadow:0 10px 22px -14px rgba(103,80,164,.85);
+}
+.nav-link{
+  min-height:40px;
+  padding:9px 12px;
+  border-radius:9px;
+  font-size:13px;
+}
+.nav-link.active{
+  box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--violet) 12%,transparent);
+}
+.page{
+  max-width:1240px;
+}
+.page-head{
+  margin-bottom:24px;
+}
+.page-title{
+  font-size:clamp(34px,4.2vw,50px);
+  letter-spacing:-.035em;
+}
+.page-sub{
+  max-width:680px;
+  font-size:14px;
+}
+.card,
+.stat,
+.language-card,
+.home-language-card,
+.unit-card,
+.setting-section,
+.search-result,
+.overlay-panel,
+.quiz-card,
+.phrase-card,
+.picture-card{
+  border-radius:16px;
+}
+.card{
+  border-color:color-mix(in srgb,var(--line) 86%,var(--violet) 14%);
+  box-shadow:var(--shadow-sm);
+}
+.hero{
+  border-radius:22px;
+  border:1px solid rgba(255,255,255,.12);
+  box-shadow:0 28px 60px -40px rgba(65,48,128,.72);
+}
+.hero-grid{
+  gap:34px;
+}
+.hero h2{
+  letter-spacing:-.03em;
+}
+.hero-glyph{
+  border-radius:24px;
+  width:124px;
+  height:124px;
+  font-size:58px;
+}
+.btn,
+.icon-btn,
+.search-btn,
+.lang-pill,
+.streak-chip{
+  border-radius:10px;
+}
+.btn{
+  min-height:38px;
+  box-shadow:none;
+}
+.btn-lg{
+  min-height:46px;
+}
+.search-btn,
+.lang-pill,
+.icon-btn,
+.streak-chip{
+  height:36px;
+}
+.stats{
+  gap:12px;
+}
+.stat{
+  min-height:116px;
+  border-color:color-mix(in srgb,var(--line) 82%,var(--violet) 18%);
+}
+.stat-value{
+  font-size:30px;
+}
+.continue-card,
+.plan-card,
+.progress-card{
+  border-radius:18px;
+}
+.home-language-grid,
+.lang-grid{
+  gap:14px;
+}
+.home-language-card{
+  min-height:220px;
+  border:1px solid var(--line);
+  border-top:3px solid var(--flag-primary,var(--home-accent,var(--md-primary)));
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--flag-primary,var(--home-accent,var(--md-primary))) 9%,var(--paper)),
+    var(--paper) 72%);
+  box-shadow:var(--shadow-sm);
+}
+.home-language-card::before{
+  background:radial-gradient(circle,
+    color-mix(in srgb,var(--flag-primary,var(--home-accent,var(--md-primary))) 16%,transparent),
+    transparent 68%);
+}
+.home-language-card .glyph-tile{
+  border-radius:12px;
+  background:color-mix(in srgb,var(--flag-primary,var(--home-accent,var(--md-primary))) 11%,var(--paper));
+  border-color:color-mix(in srgb,var(--flag-primary,var(--home-accent,var(--md-primary))) 18%,var(--line));
+}
+.home-language-card > span:nth-child(2) b{
+  font-family:var(--serif);
+  font-size:19px;
+  font-weight:600;
+  letter-spacing:-.015em;
+}
+.home-language-tagline{
+  font-size:11.5px!important;
+}
+.home-language-cta{
+  background:transparent;
+  padding:9px 0 0;
+  border-radius:0;
+  border-top:1px solid var(--line);
+}
+.language-card{
+  min-height:260px;
+  border-radius:18px;
+  border-top-width:3px;
+  background:linear-gradient(145deg,
+    color-mix(in srgb,var(--pack-accent,var(--md-primary)) 8%,var(--paper)),
+    var(--paper) 78%);
+}
+.lang-card-name b{
+  font-size:19px;
+}
+.nav-scroll::-webkit-scrollbar,
+.lang-popover::-webkit-scrollbar{
+  width:6px;
+}
+.nav-scroll::-webkit-scrollbar-thumb,
+.lang-popover::-webkit-scrollbar-thumb{
+  background:var(--line-strong);
+  border-radius:99px;
+}
+@media(max-width:980px){
+  :root{--sidebar-w:224px}
+  .page{padding-inline:24px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .hero-grid{grid-template-columns:minmax(0,1fr) auto}
+}
+@media(max-width:800px){
+  :root{--topbar-h:62px}
+  .topbar{padding-inline:16px}
+  .page{padding:24px 16px 80px}
+  .page-title{font-size:36px}
+  .hero-grid{grid-template-columns:1fr}
+  .hero-lang{display:none}
+}
+@media(max-width:620px){
+  .page-head{margin-bottom:18px}
+  .page-title{font-size:32px}
+  .page-sub{font-size:13px}
+  .hero{border-radius:18px}
+  .hero h2{font-size:28px}
+  .hero-actions .btn{min-height:44px}
+  .stats{gap:8px}
+  .stat{min-height:104px;padding:13px}
+  .stat-value{font-size:26px}
+  .home-language-grid,
+  .lang-grid{gap:10px}
+  .home-language-card,
+  .language-card{border-radius:14px}
+  .home-language-card{min-height:206px}
+  .language-card{min-height:236px;padding:16px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .card-hover,
+  .home-language-card,
+  .language-card,
+  .nav-link,
+  .btn{transition:none}
 }
 
 /* ---------- considered finishing pass ---------- */
@@ -4647,6 +4871,483 @@ html{scrollbar-color:color-mix(in srgb,var(--violet) 55%,var(--paper-3)) transpa
 .lang-card-name bdi[lang="ur-PK"]{font-size:14px}
 .simple-rule-copy b[lang="ur-PK"]{font-size:17px}
 
+
+/* ==========================================================================
+   Simple / Advanced learning modes
+   ========================================================================== */
+
+.mode-switch{
+  display:flex;align-items:center;gap:2px;height:38px;padding:3px;
+  border:1px solid var(--line);border-radius:11px;background:var(--paper);
+  box-shadow:var(--shadow-sm);flex:0 0 auto;
+}
+.mode-option{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  height:30px;padding:0 9px;border:0;border-radius:8px;background:transparent;
+  color:var(--muted);font-size:10.5px;font-weight:700;letter-spacing:.01em;white-space:nowrap;
+  transition:background .16s ease,color .16s ease;
+}
+.mode-option .icon{width:13px;height:13px;stroke-width:1.9}
+.mode-option:hover:not(.active){background:var(--paper-2);color:var(--ink-soft)}
+.mode-option.active{background:var(--violet-soft);color:var(--violet-deep)}
+.mode-option.active .icon{color:var(--violet-deep)}
+.mode-options{flex-wrap:wrap}
+
+/* ---------- coursebook page ---------- */
+.coursebook{max-width:900px;margin:0 auto;min-width:0}
+.cb-page-head .page-title{max-width:760px}
+.cb-contents{
+  position:sticky;top:calc(var(--topbar-h) - 1px);z-index:22;
+  display:flex;align-items:center;gap:10px;min-width:0;
+  margin:0 0 30px;padding:7px 9px;
+  border:1px solid color-mix(in srgb,var(--violet) 15%,var(--line));border-radius:14px;
+  background:color-mix(in srgb,var(--paper) 90%,transparent);
+  box-shadow:0 14px 34px -30px rgba(43,32,67,.5);
+  backdrop-filter:blur(18px);
+}
+.cb-contents-label{
+  flex:0 0 auto;padding-left:4px;font-size:9px;font-weight:800;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--faint);
+}
+.cb-contents-links{display:flex;align-items:center;gap:3px;min-width:0;overflow-x:auto;scrollbar-width:none}
+.cb-contents-links::-webkit-scrollbar{display:none}
+.cb-contents-links button{
+  display:inline-flex;align-items:center;gap:6px;flex:0 0 auto;
+  border:0;border-radius:8px;padding:7px 9px;background:transparent;
+  color:var(--ink-soft);font-size:11.5px;font-weight:650;white-space:nowrap;
+}
+.cb-contents-links button span{
+  font-family:var(--mono);font-size:8px;font-weight:700;color:var(--faint);
+}
+.cb-contents-links button:hover,.cb-contents-links button:focus-visible{
+  background:var(--violet-soft);color:var(--violet-deep);
+}
+.cb-contents-links button:hover span,.cb-contents-links button:focus-visible span{color:var(--violet-deep)}
+
+.cb-section{
+  margin:0 0 46px;
+  scroll-margin-top:calc(var(--topbar-h) + 68px);
+}
+.cb-section-head{align-items:flex-start;margin:0 0 16px}
+.cb-section-head .section-title{display:flex;align-items:center;gap:10px}
+.cb-section-num{
+  display:inline-grid;place-items:center;flex:0 0 32px;
+  width:32px;height:32px;border-radius:10px;
+  background:var(--violet-soft);color:var(--violet-deep);
+  font-family:var(--sans);font-size:11px;font-weight:800;letter-spacing:.04em;
+}
+.cb-section-badge{margin-top:26px}
+.cb-subhead{font-family:var(--serif);font-size:21px;font-weight:600;letter-spacing:-.01em;line-height:1.2;margin:0 0 10px}
+
+.cb-hero{
+  position:relative;overflow:hidden;
+  padding:clamp(20px,3vw,30px);border:1px solid color-mix(in srgb,var(--violet) 16%,var(--line));
+  border-radius:24px;background:linear-gradient(145deg,var(--paper),var(--violet-mist) 58%,var(--teal-soft));
+  box-shadow:var(--shadow-sm);
+}
+.cb-hero-top{display:flex;align-items:flex-start;gap:15px;flex-wrap:wrap}
+.cb-hero-copy{flex:1 1 220px;min-width:0}
+.cb-hero-copy h3{
+  font-family:var(--serif);font-size:clamp(27px,4vw,38px);font-weight:600;
+  line-height:1.08;letter-spacing:-.02em;
+}
+.cb-hero-copy h3 span{font-family:var(--target);font-size:.56em;font-weight:600;color:var(--muted);letter-spacing:0}
+.cb-hero-copy p{font-size:12px;color:var(--muted);margin-top:4px}
+.cb-hero-note{font-size:13.5px;line-height:1.65;color:var(--ink-soft);max-width:760px;margin-top:15px}
+.cb-facts{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:7px;margin-top:19px}
+.cb-fact{
+  padding:9px 10px;border:1px solid color-mix(in srgb,var(--line) 80%,transparent);
+  border-radius:11px;background:color-mix(in srgb,var(--paper) 78%,transparent);
+}
+.cb-fact b{display:block;font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.05}
+.cb-fact span{display:block;font-size:9px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-top:3px}
+.cb-start-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:19px}
+.cb-start-actions .voice-status{margin-left:auto}
+.cb-howto{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;
+  margin-top:18px;padding-top:16px;border-top:1px dashed var(--line);
+}
+.cb-howto b{display:block;font-size:11px;font-weight:750;color:var(--ink-soft);margin-bottom:3px}
+.cb-howto span{display:block;font-size:10.5px;line-height:1.55;color:var(--muted)}
+
+.cb-script-card .script-header h3{font-family:var(--serif);font-size:25px;font-weight:600}
+.script-chart{margin-top:20px;min-width:0}
+.script-chart-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding-bottom:8px;margin-bottom:10px;border-bottom:1px solid var(--line);
+}
+.script-chart-head h3{font-family:var(--serif);font-size:21px;font-weight:600;line-height:1.2}
+
+.cb-glance-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.cb-glance-grid > div{padding:9px 10px;border:1px solid var(--line);border-radius:10px;background:var(--paper-2)}
+.cb-glance-grid span{display:block;font-size:9px;letter-spacing:.09em;text-transform:uppercase;color:var(--faint);font-weight:700}
+.cb-glance-grid b{display:block;font-size:12px;color:var(--ink-soft);margin-top:2px}
+
+.cb-group{margin-top:30px;min-width:0}
+.cb-group:first-of-type{margin-top:8px}
+.cb-group-head{
+  display:flex;align-items:baseline;justify-content:space-between;gap:12px;
+  padding-bottom:8px;border-bottom:2px solid color-mix(in srgb,var(--violet) 24%,var(--line));
+}
+.cb-group-head h3{font-family:var(--serif);font-size:23px;font-weight:600;line-height:1.15}
+.cb-group-head > span{flex:0 0 auto;font-size:9.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.cb-group-blurb{font-size:11.5px;line-height:1.55;color:var(--muted);margin-top:6px}
+
+.cb-word,.cb-sentence{
+  display:grid;grid-template-columns:minmax(0,1fr) 34px;gap:12px;
+  padding:15px 2px;border-bottom:1px solid var(--line);align-items:start;min-width:0;
+}
+.cb-word-copy,.cb-sentence-copy{min-width:0}
+.cb-word-target{
+  font-family:var(--target);font-size:clamp(21px,2.4vw,26px);font-weight:600;
+  line-height:1.55;color:var(--ink);overflow-wrap:anywhere;
+}
+.cb-word-roman,.cb-sentence-roman,.cb-line-roman,.cb-phrase-roman,.cb-pic-roman{
+  font-size:11.5px;line-height:1.45;color:var(--muted);font-style:italic;margin-top:1px;
+}
+.cb-word-en,.cb-sentence-en{font-size:13.5px;line-height:1.5;color:var(--ink-soft);margin-top:3px}
+.cb-word-example{
+  display:flex;flex-direction:column;gap:2px;margin-top:9px;
+  padding:3px 0 3px 12px;border-left:2px solid color-mix(in srgb,var(--violet) 22%,var(--line));
+}
+.cb-example-target{font-family:var(--target);font-size:14.5px;line-height:1.6;color:var(--ink-soft);overflow-wrap:anywhere}
+.cb-example-roman{font-size:10.5px;color:var(--faint);font-style:italic}
+.cb-example-en{font-size:11px;color:var(--muted)}
+.cb-row-audio{display:flex;justify-content:flex-end}
+
+.cb-sentence-target{
+  font-family:var(--target);font-size:clamp(18px,2.1vw,22px);font-weight:600;
+  line-height:1.6;color:var(--ink);overflow-wrap:anywhere;
+}
+
+.cb-grammar-order{background:linear-gradient(150deg,var(--paper),var(--violet-mist))}
+.cb-grammar-order h3{font-family:var(--serif);font-size:24px;font-weight:600;line-height:1.25;max-width:760px}
+.cb-table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+
+.cb-dialogue{
+  margin-bottom:14px;padding:18px;min-width:0;
+  border:1px solid var(--line);border-radius:18px;background:var(--paper);box-shadow:var(--shadow-sm);
+}
+.cb-dialogue-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.cb-dialogue-head h3{font-family:var(--serif);font-size:22px;font-weight:600;line-height:1.15}
+.cb-dialogue-head p{font-size:10.5px;color:var(--muted);margin-top:2px}
+.cb-dialogue-blurb{font-size:12px;line-height:1.55;color:var(--muted);margin-top:7px}
+.cb-dialogue-goal{
+  font-size:11.5px;line-height:1.5;color:var(--ink-soft);
+  margin-top:8px;padding-left:9px;border-left:2px solid var(--teal);
+}
+.cb-dialogue-lines{margin-top:12px}
+.cb-line{
+  display:grid;grid-template-columns:28px minmax(0,1fr) 34px;gap:9px;
+  padding:11px 0;border-top:1px dashed var(--line);align-items:start;min-width:0;
+}
+.cb-speaker{
+  display:grid;place-items:center;width:26px;height:26px;border-radius:50%;
+  background:var(--violet-soft);color:var(--violet-deep);font-size:10px;font-weight:800;
+}
+.cb-line.alt .cb-speaker{background:var(--teal-soft);color:var(--teal-deep)}
+.cb-line-copy{min-width:0}
+.cb-line-target{font-family:var(--target);font-size:17.5px;font-weight:600;line-height:1.6;color:var(--ink);overflow-wrap:anywhere}
+.cb-line-en{font-size:12px;line-height:1.5;color:var(--muted);margin-top:2px}
+
+.cb-phrase{
+  margin-top:10px;padding:14px 16px;min-width:0;
+  border:1px solid color-mix(in srgb,var(--violet) 12%,var(--line));border-radius:14px;
+  background:color-mix(in srgb,var(--paper) 84%,var(--violet-mist));
+}
+.cb-phrase-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.cb-phrase-target{font-family:var(--target);font-size:23px;font-weight:600;line-height:1.55;color:var(--ink);overflow-wrap:anywhere}
+.cb-phrase-en{font-size:12px;font-weight:650;line-height:1.5;color:var(--ink-soft);margin-top:3px}
+.cb-phrase-meaning{font-size:12.5px;line-height:1.55;color:var(--muted);margin-top:4px}
+.cb-phrase-note{font-size:11px;line-height:1.5;color:var(--faint);margin-top:4px}
+.cb-phrase-example{
+  display:flex;flex-direction:column;gap:2px;margin-top:8px;padding:8px 10px;
+  border-radius:10px;background:var(--paper-2);
+}
+.cb-phrase-example-text{font-family:var(--target);font-size:14.5px;line-height:1.65;color:var(--ink-soft);overflow-wrap:anywhere}
+.cb-phrase-example-en{font-size:10.5px;line-height:1.5;color:var(--muted)}
+
+.cb-picture-topic{
+  margin-top:14px;padding:16px;min-width:0;
+  border:1px solid color-mix(in srgb,var(--teal) 15%,var(--line));border-radius:18px;
+  background:linear-gradient(145deg,var(--paper),color-mix(in srgb,var(--teal-soft) 40%,var(--paper)));
+}
+.cb-picture-head{display:flex;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.cb-picture-icon{
+  display:grid;place-items:center;flex:0 0 42px;width:42px;height:42px;
+  border-radius:12px;background:var(--paper);border:1px solid var(--line);font-size:22px;
+}
+.cb-picture-head > div{flex:1 1 180px;min-width:0}
+.cb-picture-head h3{font-family:var(--target);font-size:20px;font-weight:650;line-height:1.35}
+.cb-picture-head p{font-size:10.5px;color:var(--muted);margin-top:1px}
+.cb-picture-head .pill{margin-left:auto}
+.cb-picture-desc{font-size:11px;line-height:1.5;color:var(--muted);margin-top:6px}
+.cb-pic-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:7px;margin-top:11px}
+.cb-pic{
+  display:grid;grid-template-columns:26px minmax(0,1fr) auto;align-items:center;gap:8px;
+  padding:9px 10px;border:1px solid var(--line);border-radius:11px;background:var(--paper);min-width:0;
+}
+.cb-pic-emoji{font-size:19px;line-height:1}
+.cb-pic-copy{min-width:0}
+.cb-pic-target{font-family:var(--target);font-size:16px;font-weight:600;line-height:1.45;overflow-wrap:anywhere}
+.cb-pic-en{font-size:10px;line-height:1.4;color:var(--muted)}
+.cb-pic .audio-btn{width:28px;height:28px;flex-basis:28px}
+.cb-pic .audio-btn .icon{width:12px;height:12px}
+
+.cb-top-link{display:flex;justify-content:flex-end;margin-top:5px}
+.cb-top-link .btn{color:var(--muted);font-size:11px}
+.cb-top-link .icon{width:13px;height:13px;transform:rotate(-90deg)}
+
+@media (max-width:980px){
+  .cb-contents{top:63px}
+  .cb-section{scroll-margin-top:131px}
+}
+@media (max-width:800px){
+  .mode-label{display:none}
+  .mode-option{width:30px;padding:0}
+  .mode-switch{height:38px}
+  .cb-facts{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .cb-howto{grid-template-columns:1fr}
+  .cb-start-actions .voice-status{margin-left:0;flex-basis:100%}
+  .cb-section-head{gap:10px}
+  .cb-section-badge{margin-top:0}
+}
+@media (max-width:620px){
+  .cb-contents{margin-bottom:24px;padding:6px 7px;gap:7px}
+  .cb-contents-label{display:none}
+  .cb-contents-links button{padding:7px 8px;font-size:11px}
+  .cb-section{margin-bottom:36px}
+  .cb-section-num{flex-basis:28px;width:28px;height:28px;border-radius:9px;font-size:10px}
+  .cb-section-head .section-title{gap:8px}
+  .cb-hero{padding:18px;border-radius:19px}
+  .cb-hero-copy h3 span{display:block;margin-top:3px;font-size:.62em}
+  .cb-facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cb-fact b{font-size:21px}
+  .cb-start-actions > .btn{flex:1 1 150px}
+  .cb-start-actions > .pill{flex-basis:100%;justify-content:center}
+  .cb-glance-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .cb-word,.cb-sentence{padding:13px 0;gap:9px}
+  .cb-word-target{font-size:22px}
+  .cb-sentence-target{font-size:19px}
+  .cb-line{grid-template-columns:26px minmax(0,1fr) 30px;gap:7px}
+  .cb-line-target{font-size:16.5px}
+  .cb-dialogue{padding:15px;border-radius:16px}
+  .cb-phrase{padding:13px 14px}
+  .cb-phrase-target{font-size:21px}
+  .cb-picture-topic{padding:13px}
+  .cb-picture-head .pill{margin-left:0}
+  .cb-pic-grid{grid-template-columns:repeat(auto-fill,minmax(140px,1fr))}
+}
+@media (max-width:400px){
+  .mode-switch{padding:2px;height:36px}
+  .mode-option{width:28px;height:30px}
+  .cb-facts{grid-template-columns:1fr 1fr}
+  .cb-pic-grid{grid-template-columns:1fr}
+  .cb-top-link{justify-content:flex-start}
+}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+}
+
+@media print{
+  @page{margin:16mm}
+  body{background:#fff !important;color:#111;font-size:10.5pt}
+  body::before{display:none !important}
+  .sidebar,.scrim,.topbar,.mobile-tabs,.site-foot,.cb-contents,.cb-top-link,.page-actions,.audio-btn{display:none !important}
+  .shell{display:block}
+  .main{min-height:0}
+  .page{max-width:none;padding:0}
+  .coursebook{max-width:none}
+  .cb-section{content-visibility:visible !important;contain-intrinsic-size:auto;margin-bottom:22px;scroll-margin-top:0}
+  .cb-hero,.card,.cb-dialogue,.cb-picture-topic,.cb-phrase{
+    box-shadow:none !important;background:#fff !important;border-color:#bbb !important;
+  }
+  .cb-word,.cb-sentence,.cb-line{break-inside:avoid}
+  .cb-word,.cb-sentence{padding:9px 0}
+  .cb-dialogue{padding:12px}
+  .cb-pic{background:#fff !important}
+}
+
+/* ---------- consistent, low-noise card surfaces ---------- */
+.onboard-hero,
+:root[data-theme="light"] .onboard-hero,
+:root[data-theme="dark"] .onboard-hero{
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:var(--paper);
+  box-shadow:var(--shadow-sm);
+}
+.onboard-hero::after,
+:root[data-theme="light"] .onboard-hero::after,
+:root[data-theme="dark"] .onboard-hero::after{
+  content:none;
+  display:none;
+  animation:none;
+}
+.onboard-hero .brand-mark{
+  background:var(--violet);
+  box-shadow:0 10px 24px -16px color-mix(in srgb,var(--violet) 65%,transparent);
+}
+.onboard-hero h1,
+.onboard-hero h1 em{
+  background:none;
+  color:var(--ink);
+  -webkit-text-fill-color:var(--ink);
+}
+.home-stats span,
+.home-stats span:nth-child(2),
+.home-stats span:nth-child(3){
+  border:1px solid var(--line);
+  border-radius:999px;
+  background:var(--paper-2);
+  box-shadow:none;
+}
+.home-stats b,
+.home-stats span:nth-child(2) b,
+.home-stats span:nth-child(3) b{
+  color:var(--ink);
+}
+.home-stats span:last-child{
+  border-right:1px solid var(--line);
+}
+.home-language-card,
+.language-card,
+.card,
+.stat,
+.plan-card,
+.continue-card,
+.unit-card{
+  border-color:var(--line);
+  box-shadow:var(--shadow-sm);
+}
+.home-language-card{
+  min-height:0;
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--paper);
+  transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease;
+}
+.home-language-card::before{
+  content:none;
+}
+.home-language-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--line-strong);
+  box-shadow:var(--shadow);
+}
+.home-language-card .glyph-tile{
+  border:1px solid var(--line);
+  background:var(--paper-2);
+  color:var(--ink-soft);
+  box-shadow:none;
+}
+.home-language-card > span:nth-child(2) b{
+  color:var(--ink);
+}
+.home-language-card .country-flags{
+  border-color:var(--line);
+  background:var(--paper-2);
+}
+.home-language-cta{
+  border:0;
+  border-top:1px solid var(--line);
+  border-radius:0;
+  padding:10px 0 0;
+  background:transparent;
+  color:var(--ink-soft);
+}
+.home-language-cta span{
+  color:var(--ink-soft);
+}
+.language-card{
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--paper);
+  box-shadow:var(--shadow-sm);
+  animation:none;
+}
+.language-card::before{
+  content:none;
+}
+.language-card:hover{
+  transform:translateY(-2px);
+  border-color:var(--line-strong);
+  box-shadow:var(--shadow);
+}
+.language-card .lang-card-top,
+.language-card .lang-card-tag,
+.language-card .lang-card-tagline,
+.language-card .lang-progress,
+.language-card .lang-card-foot{
+  border-color:var(--line);
+  background:transparent;
+  backdrop-filter:none;
+  box-shadow:none;
+}
+.language-card .lang-card-top{
+  padding:0;
+}
+.language-card .lang-card-tagline{
+  padding:0;
+}
+.language-card .lang-progress{
+  padding:12px 0 0;
+  border-radius:0;
+  border-top:1px solid var(--line);
+}
+.language-card .lang-card-foot{
+  padding:0;
+}
+.stats .stat{
+  border:1px solid var(--line);
+  border-radius:16px;
+  background:var(--paper);
+  box-shadow:var(--shadow-sm);
+}
+.stats .stat::before,
+.stats .stat::after{
+  content:none;
+  animation:none;
+}
+.stats .stat .stat-value,
+.stats .stat .stat-label{
+  color:var(--ink);
+}
+.plan-card{
+  border:1px solid var(--line);
+  background:var(--paper);
+}
+.plan-head{
+  border-bottom:1px solid var(--line);
+  background:var(--paper-2);
+}
+.plan-item{
+  border:1px solid transparent;
+  border-left:0;
+  background:transparent;
+}
+.plan-item:hover{
+  transform:none;
+  background:var(--paper-2);
+}
+.continue-card{
+  border:1px solid var(--line);
+  background:var(--paper);
+}
+:root[data-theme="light"] body::before{
+  background:radial-gradient(900px 520px at 50% -22%,color-mix(in srgb,var(--violet) 5%,transparent),transparent 72%);
+}
+:root[data-theme="dark"] body::before{
+  background:radial-gradient(900px 520px at 50% -22%,color-mix(in srgb,var(--violet) 9%,transparent),transparent 72%);
+}
+@media(prefers-reduced-motion:reduce){
+  .home-language-card,
+  .language-card{
+    transition:none;
+  }
+}
+
 /* Noto Sans Oriya, embedded for fully offline Odia rendering.
    Copyright 2022 The Noto Project Authors. Licensed under the SIL Open Font License 1.1.
    https://scripts.sil.org/OFL */
@@ -4677,6 +5378,9 @@ try {
   var t = saved && saved.theme;
   if (t === 'dark' || (t === 'system' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)) {
     document.documentElement.dataset.theme = 'dark';
+  }
+  if (saved && saved.mode === 'advanced') {
+    document.documentElement.dataset.mode = 'advanced';
   }
 } catch (err) { /* first visit or storage unavailable */ }
 </script>
@@ -4750,6 +5454,7 @@ const STORE_KEY = 'bhvikhn.language.studio.v3';
 const DAY_MS = 86400000;
 
 const ROUTES = {
+  coursebook: { label: 'Coursebook', icon: 'book', group: 'Learn' },
   start: { label: 'Simple Start', icon: 'sparkle', group: 'Learn' },
   dashboard: { label: 'Dashboard', icon: 'dashboard', group: 'Learn' },
   languages: { label: 'My Languages', icon: 'globe', group: 'Library' },
@@ -4777,6 +5482,18 @@ const NAV_GROUPS = [
   ['Studio', ['settings']],
 ];
 
+// Simple learning keeps the reading material on one Coursebook page. Practice,
+// library and settings stay available, but the older Learn subpages are hidden.
+const SIMPLE_NAV_GROUPS = [
+  ['Study', ['coursebook']],
+  ['Practise', ['conversations', 'listening', 'speaking', 'quizzes', 'revision']],
+  ['Library', ['languages', 'progress']],
+  ['Studio', ['settings']],
+];
+const SIMPLE_ROUTES = new Set(['coursebook', 'conversations', 'listening', 'speaking', 'quizzes', 'revision', 'languages', 'progress', 'settings']);
+const defaultRouteForMode = (mode = state.mode) => mode === 'advanced' ? 'dashboard' : 'coursebook';
+const routeAllowedInMode = (route, mode = state.mode) => mode === 'simple' ? SIMPLE_ROUTES.has(route) : route !== 'coursebook';
+
 const STATUS_META = {
   new: { label: 'New', tone: '', dot: 'new' },
   learning: { label: 'Learning', tone: 'violet', dot: 'learning' },
@@ -4785,7 +5502,6 @@ const STATUS_META = {
 };
 
 const UI = {
-  scriptGroup: 0,
   vocabQuery: '',
   vocabCategory: 'all',
   vocabStatus: 'all',
@@ -4918,6 +5634,7 @@ function freshState() {
     onboarded: false,
     lang: 'hindi',
     theme: 'light',
+    mode: 'simple',
     settings: { showRoman: true, autoPlay: true, rate: 0.9, goal: 20, largeText: false },
     progress: { lessons: {}, words: {}, sentences: {}, conversations: {} },
     skills: {},
@@ -4941,6 +5658,7 @@ function loadState() {
     merged.activity = parsed.activity || {};
     merged.quizResults = Array.isArray(parsed.quizResults) ? parsed.quizResults : [];
     merged.recent = Array.isArray(parsed.recent) ? parsed.recent : [];
+    merged.mode = parsed.mode === 'advanced' ? 'advanced' : 'simple';
     if (!LANG_MAP.has(merged.lang)) merged.lang = 'hindi';
     return merged;
   } catch (err) {
@@ -5328,6 +6046,20 @@ function toggleTheme() {
   state.theme = resolvedTheme() === 'dark' ? 'light' : 'dark';
   save(); applyTheme(); renderChrome();
 }
+function applyMode() {
+  document.documentElement.dataset.mode = state.mode === 'advanced' ? 'advanced' : 'simple';
+}
+function setMode(mode) {
+  const next = mode === 'advanced' ? 'advanced' : 'simple';
+  if (next === state.mode) return;
+  state.mode = next;
+  save();
+  applyMode();
+  if (!state.onboarded) { renderOnboarding(); return; }
+  const target = defaultRouteForMode();
+  mountShell();
+  go(target);
+}
 if (systemDark && systemDark.addEventListener) {
   systemDark.addEventListener('change', () => {
     if (state.theme === 'system') { applyTheme(); renderChrome(); }
@@ -5365,13 +6097,15 @@ function isOverlayOpen() { return Boolean(overlayRoot() && overlayRoot().childre
 /* ---------- shell ---------- */
 function currentRoute() {
   const raw = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
-  return ROUTES[raw] ? raw : 'dashboard';
+  const route = ROUTES[raw] ? raw : defaultRouteForMode();
+  return routeAllowedInMode(route) ? route : defaultRouteForMode();
 }
 
 function navHtml() {
   const due = dueWords(state.lang).length;
   const route = currentRoute();
-  return NAV_GROUPS.map(([label, routes]) => `
+  const groups = state.mode === 'simple' ? SIMPLE_NAV_GROUPS : NAV_GROUPS;
+  return groups.map(([label, routes]) => `
     <div class="nav-group">
       <div class="nav-label">${label}</div>
       ${routes.map(r => {
@@ -5384,12 +6118,26 @@ function navHtml() {
     </div>`).join('');
 }
 
+function modeSwitchHtml() {
+  return `
+    <button class="mode-option ${state.mode === 'simple' ? 'active' : ''}" type="button" data-action="set-mode" data-mode="simple" aria-pressed="${state.mode === 'simple'}" aria-label="Simple learning" title="Simple learning: every lesson on one coursebook page">
+      ${icon('book')}<span class="mode-label">Simple</span>
+    </button>
+    <button class="mode-option ${state.mode === 'advanced' ? 'active' : ''}" type="button" data-action="set-mode" data-mode="advanced" aria-pressed="${state.mode === 'advanced'}" aria-label="Advanced learning" title="Advanced learning: the full studio">
+      ${icon('layers')}<span class="mode-label">Advanced</span>
+    </button>`;
+}
+
 function shellHtml() {
+  const simple = state.mode === 'simple';
+  const mobileTabs = simple
+    ? [['coursebook', 'Book'], ['conversations', 'Practice'], ['progress', 'Progress']]
+    : [['dashboard', 'Home'], ['path', 'Path'], ['vocabulary', 'Words'], ['revision', 'Review']];
   return `
   <div class="shell">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
-        <a class="brand" href="#/dashboard" aria-label="Go to the home page">
+        <a class="brand" href="#/${simple ? 'coursebook' : 'dashboard'}" aria-label="Go to the home page">
           ${logoMark()}
           <span class="brand-copy">
             <span class="brand-name">Language Studio</span>
@@ -5412,6 +6160,7 @@ function shellHtml() {
             ${icon('search')}<span>Search everything</span><kbd>Ctrl K</kbd>
           </button>
           <div class="streak-chip" id="streak-chip" title="Consecutive days with practice"></div>
+          <div class="mode-switch" id="mode-switch" role="group" aria-label="Learning mode">${modeSwitchHtml()}</div>
           <div class="lang-switch">
             <button class="lang-pill" type="button" data-action="toggle-lang-pop" id="lang-pill" aria-haspopup="true"></button>
             <div class="lang-popover" id="lang-popover" hidden></div>
@@ -5427,7 +6176,7 @@ function shellHtml() {
     </main>
   </div>
   <nav class="mobile-tabs" aria-label="Quick navigation">
-    ${[['dashboard', 'Home'], ['path', 'Path'], ['vocabulary', 'Words'], ['revision', 'Review']].map(([r, label]) =>
+    ${mobileTabs.map(([r, label]) =>
       `<a class="mobile-tab ${currentRoute() === r ? 'active' : ''}" href="#/${r}">${icon(ROUTES[r].icon)}<span>${label}</span></a>`).join('')}
     <button class="mobile-tab" type="button" data-action="toggle-sidebar">${icon('menu')}<span>More</span></button>
   </nav>`;
@@ -5483,6 +6232,8 @@ function renderChrome() {
 
   const navScroll = document.getElementById('nav-scroll');
   navScroll.innerHTML = navHtml();
+  const modeSwitch = document.getElementById('mode-switch');
+  if (modeSwitch) modeSwitch.innerHTML = modeSwitchHtml();
   const crumbLang = document.getElementById('crumb-lang');
   const crumbRoute = document.getElementById('crumb-route');
   if (crumbLang) crumbLang.textContent = l.name;
@@ -5551,10 +6302,11 @@ function toggleLangPop(force) {
 
 function go(route) {
   UI.langPopOpen = false;
-  if (currentRoute() === route && location.hash) {
-    routePage(route);
+  const target = routeAllowedInMode(route) ? route : defaultRouteForMode();
+  if (currentRoute() === target && location.hash) {
+    routePage(target);
   } else {
-    location.hash = '#/' + route;
+    location.hash = '#/' + target;
   }
 }
 
@@ -5562,7 +6314,6 @@ function chooseLanguage(langId, nextRoute = null) {
   if (!LANG_MAP.has(langId)) return;
   state.lang = langId;
   state.onboarded = true;
-  UI.scriptGroup = 0;
   UI.vocabQuery = ''; UI.vocabCategory = 'all'; UI.vocabStatus = 'all';
   UI.sentQuery = ''; UI.sentSituation = 'all'; UI.revStatus = 'all';
   UI.phraseQuery = ''; UI.phraseCategory = 'all'; UI.phraseLang = null;
@@ -5583,7 +6334,11 @@ function routePage(route) {
   toggleSidebar(false);
   const page = document.getElementById('page');
   if (!page) return;
-  renderRoutePage(route, page);
+  const target = routeAllowedInMode(route) ? route : defaultRouteForMode();
+  if (location.hash !== '#/' + target) {
+    history.replaceState(null, '', '#/' + target);
+  }
+  renderRoutePage(target, page);
   renderChrome();
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
@@ -5821,6 +6576,7 @@ function languageFlagChips(langId) {
 
 function renderRoutePage(route, pageEl) {
   const map = {
+    coursebook: pageCoursebook,
     dashboard: pageDashboard, languages: pageLanguages, path: pagePath,
     start: pageSimpleStart,
     alphabet: pageAlphabet, vocabulary: pageVocabulary, wordbank: pageWordBank, picturebook: pagePicturebook, sentences: pageSentences,
@@ -6165,12 +6921,43 @@ function toneContours() {
     </button>`).join('')}</div>`;
 }
 
+function chineseTonesHtml() {
+  return `<div class="card">
+    <div class="spread mb10"><h3 class="serif" style="font-size:21px;margin:0">The four tones</h3><span class="pill violet">tone is the word</span></div>
+    <p class="small muted mb16">Same syllable, four meanings. Tap each one and listen for the contour rather than the spelling.</p>
+    ${toneContours()}
+    <div class="notice info mt16">${icon('info')}<div>The neutral tone is light and quick; it has no contour of its own. Pinyin tone marks are part of the lesson, not decoration.</div></div>
+  </div>`;
+}
+
+function scriptChartsHtml(l, script) {
+  const groups = script.groups || [];
+  if (!groups.length) {
+    return `<div class="empty"><b>No script chart for this pack</b><p>This language uses the Latin alphabet and is introduced inside the vocabulary and grammar pages.</p></div>`;
+  }
+  return `<div class="glyph-legend" aria-hidden="true"><span>Original script</span><span>Latin reading</span></div>
+    ${groups.map(group => `<div class="script-chart">
+      <div class="script-chart-head">
+        <h3>${esc(group[0])}</h3>
+        <span class="tiny muted">${(group[1] || []).length} ${(group[1] || []).length === 1 ? 'item' : 'items'}</span>
+      </div>
+      <div class="glyph-grid" dir="${script.dir || l.dir}">
+        ${(group[1] || []).map(item => `<button class="glyph-card" type="button" data-action="speak" data-text="${esc(item[0])}" data-lang="${l.id}" title="Play ${esc(item[0])} (${esc(item[1] || '')})">
+          <span class="glyph-pair">
+            <span class="g" lang="${esc(l.tts)}" dir="${esc(script.dir || l.dir)}">${esc(item[0])}</span>
+            <span class="r" lang="en">${esc(item[1] || '—')}</span>
+          </span>
+          ${item[2] ? `<span class="n">${esc(item[2])}</span>` : ''}
+        </button>`).join('')}
+      </div>
+    </div>`).join('')}
+    <div class="progress-note">A tap plays the chart cell, not a claim of perfect pronunciation. Some device voices read isolated letters poorly — listen for the sound pattern instead.</div>`;
+}
+
 function pageAlphabet(page) {
   const l = activeLang();
   const script = l.script || { groups: [], rules: [], note: '', name: '', dir: l.dir, type: l.writing };
   const groups = script.groups || [];
-  if (UI.scriptGroup >= groups.length) UI.scriptGroup = 0;
-  const group = groups[UI.scriptGroup] || ['', []];
   const status = voiceStatus(l.id);
   touchScript(l.id);
   page.innerHTML = `
@@ -6188,30 +6975,10 @@ function pageAlphabet(page) {
           <span class="glyph-tile" aria-hidden="true" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.glyph)}</span>
           <div><h2>${esc(script.type || l.writing)}</h2><p>${groups.length} charts · ${groups.reduce((n, g) => n + (g[1] || []).length, 0)} items · ${esc(l.family)} family</p></div>
         </div>
-        ${groups.length ? `
-          <div class="segmented" role="tablist" aria-label="Script charts">
-            ${groups.map((g, i) => `<button type="button" role="tab" aria-selected="${i === UI.scriptGroup}" class="${i === UI.scriptGroup ? 'active' : ''}" data-action="script-group" data-index="${i}">${esc(g[0])}</button>`).join('')}
-          </div>
-          <div class="glyph-legend" aria-hidden="true"><span>Original script</span><span>Latin reading</span></div>
-          <div class="glyph-grid mt8" dir="${script.dir || l.dir}">
-            ${(group[1] || []).map(item => `<button class="glyph-card" type="button" data-action="speak" data-text="${esc(item[0])}" data-lang="${l.id}" title="Play ${esc(item[0])} (${esc(item[1] || '')})">
-              <span class="glyph-pair">
-                <span class="g" lang="${esc(l.tts)}" dir="${esc(script.dir || l.dir)}">${esc(item[0])}</span>
-                <span class="r" lang="en">${esc(item[1] || '—')}</span>
-              </span>
-              ${item[2] ? `<span class="n">${esc(item[2])}</span>` : ''}
-            </button>`).join('')}
-          </div>
-          <div class="progress-note">A tap plays the chart cell, not a claim of perfect pronunciation. Some device voices read isolated letters poorly — listen for the sound pattern instead.</div>`
-        : `<div class="empty"><b>No script chart for this pack</b><p>This language uses the Latin alphabet and is introduced inside the vocabulary and grammar pages.</p></div>`}
+        ${scriptChartsHtml(l, script)}
       </div>
 
-      ${l.id === 'chinese' ? `<div class="card">
-        <div class="spread mb10"><h3 class="serif" style="font-size:21px;margin:0">The four tones</h3><span class="pill violet">tone is the word</span></div>
-        <p class="small muted mb16">Same syllable, four meanings. Tap each one and listen for the contour rather than the spelling.</p>
-        ${toneContours()}
-        <div class="notice info mt16">${icon('info')}<div>The neutral tone is light and quick; it has no contour of its own. Pinyin tone marks are part of the lesson, not decoration.</div></div>
-      </div>` : ''}
+      ${l.id === 'chinese' ? chineseTonesHtml() : ''}
 
       ${(script.rules || []).length ? `<div class="card">
         <div class="kicker teal">System rules</div>
@@ -7135,8 +7902,14 @@ function pageSettings(page) {
   <div class="settings-grid">
     <div class="stack">
       <section class="card setting-card">
-        <div class="setting-head"><h3>Appearance</h3><p>The warm paper palette or its low-light counterpart.</p></div>
+        <div class="setting-head"><h3>Appearance</h3><p>The reading layout, the warm paper palette or its low-light counterpart.</p></div>
         <div class="setting-body">
+          <div class="setting-row">
+            <div class="setting-copy"><b>Learning mode</b><span>Simple keeps every reading lesson on one Coursebook page. Advanced restores the full studio.</span></div>
+            <div class="theme-options mode-options">
+              ${[['simple', 'Simple'], ['advanced', 'Advanced']].map(([mode, label]) => `<button class="theme-option ${state.mode === mode ? 'active' : ''}" type="button" data-action="set-mode" data-mode="${mode}" aria-pressed="${state.mode === mode}">${label}</button>`).join('')}
+            </div>
+          </div>
           <div class="setting-row">
             <div class="setting-copy"><b>Theme</b><span>System follows your device setting.</span></div>
             <div class="theme-options">
@@ -7675,6 +8448,460 @@ function pageSimpleStart(page) {
         <button class="btn btn-secondary btn-sm mt12" data-action="go" data-route="progress">See the honest record ${icon('arrow')}</button>
       </section>
     </div>
+  </div>`;
+}
+
+
+/* ---- app-03-pages-f.js ---- */
+/* ==========================================================================
+   03f pages: simple-learning coursebook
+   All reading content for the active language on one page. Practice stays in
+   the existing session overlays; nothing here hides content behind tabs.
+   ========================================================================== */
+
+function cbSame(a, b) {
+  return String(a == null ? '' : a).trim().toLowerCase() === String(b == null ? '' : b).trim().toLowerCase();
+}
+
+function cbTopLink() {
+  return `<div class="cb-top-link"><button class="btn btn-ghost btn-sm" type="button" data-action="coursebook-jump" data-target="cb-contents">${icon('arrow')} Back to contents</button></div>`;
+}
+
+function cbSectionHead(id, num, kicker, title, sub = '', badge = '') {
+  return `<div class="section-head cb-section-head">
+    <div>
+      <div class="kicker">${esc(kicker)}</div>
+      <h2 class="section-title" id="${id}-title"><span class="cb-section-num" aria-hidden="true">${esc(num)}</span>${esc(title)}</h2>
+      ${sub ? `<p class="section-sub">${sub}</p>` : ''}
+    </div>
+    ${badge ? `<span class="pill line cb-section-badge">${esc(badge)}</span>` : ''}
+  </div>`;
+}
+
+function cbSection(id, num, kicker, title, sub, badge, body) {
+  return `<section class="cb-section" id="${id}" aria-labelledby="${id}-title">
+    ${cbSectionHead(id, num, kicker, title, sub, badge)}
+    ${body}
+    ${id === 'cb-start' ? '' : cbTopLink()}
+  </section>`;
+}
+
+function coursebookStartHtml(l) {
+  const script = l.script || { groups: [] };
+  const groups = script.groups || [];
+  const signs = groups.reduce((n, group) => n + (group[1] || []).length, 0);
+  const s = langStats(l.id);
+  const today = todayActions();
+  const goal = Math.max(1, Number(state.settings.goal) || 20);
+  const next = nextLesson(l.id);
+  const status = voiceStatus(l.id);
+  const nextAction = next
+    ? `<button class="btn btn-primary" type="button" data-action="start-lesson" data-lesson="${next.lesson.id}">${icon('play')} ${s.lessonsDone ? 'Continue' : 'Start'} ${esc(l.name)}</button>`
+    : `<button class="btn btn-primary" type="button" data-action="start-review">${icon('refresh')} Review what is due</button>`;
+  const facts = [
+    [groups.length, 'script charts'],
+    [signs, 'signs and marks'],
+    [WORD_LIST.length, 'core words'],
+    [SENT_LIST.length, 'sentences'],
+    [CONV_LIST.length, 'dialogues'],
+    [PICTURE_WORDS.length, 'picture words'],
+  ];
+  const body = `
+    <div class="cb-hero">
+      <div class="cb-hero-top">
+        <span class="glyph-tile lg" aria-hidden="true" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.glyph)}</span>
+        <div class="cb-hero-copy">
+          <div class="kicker">Active language</div>
+          <h3>${esc(l.name)} <span lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.native)}</span></h3>
+          <p>${esc(l.writing)} · ${esc(l.family)} · ${esc(l.region)}</p>
+        </div>
+        <span class="pill ${s.lessonsDone === s.lessonsTotal ? 'teal' : 'violet'}">${s.lessonsDone} / ${s.lessonsTotal} lessons</span>
+      </div>
+      <p class="cb-hero-note">${esc(l.note)}</p>
+      <div class="cb-facts">
+        ${facts.map(([value, label]) => `<div class="cb-fact"><b>${value}</b><span>${esc(label)}</span></div>`).join('')}
+      </div>
+      <div class="cb-start-actions">
+        ${nextAction}
+        <button class="btn btn-secondary" type="button" data-action="start-review">${icon('refresh')} Review due</button>
+        <button class="btn btn-secondary" type="button" data-action="start-vocab" data-count="10">${icon('layers')} Practise 10 words</button>
+        <span class="pill ${today >= goal ? 'teal' : 'line'}">${today} / ${goal} answers today</span>
+        <span class="voice-status">${icon('volume')} ${esc(status.text)}</span>
+      </div>
+      <div class="cb-howto">
+        <div><b>1 · Read</b><span>Everything is already open. Move down the page, or use Contents to jump.</span></div>
+        <div><b>2 · Listen</b><span>Every chart cell, word, sentence, dialogue line and picture word has device audio.</span></div>
+        <div><b>3 · Practise</b><span>Practice sessions count answers. Reading and scrolling never invent progress.</span></div>
+      </div>
+    </div>`;
+  return cbSection('cb-start', '01', 'Start here', 'One page, the whole course',
+    `This is the whole reading course for ${esc(l.name)}. Nothing important is hidden behind a tab or a second page.`, '', body);
+}
+
+function coursebookAlphabetHtml(l) {
+  const script = l.script || { groups: [], rules: [], note: '', name: '', dir: l.dir, type: l.writing };
+  const groups = script.groups || [];
+  const signs = groups.reduce((n, group) => n + (group[1] || []).length, 0);
+  const focus = l.focus || [];
+  const pron = l.pron || [];
+  const numbers = l.numbers || [];
+  const rules = script.rules || [];
+  const body = `
+    <div class="card cb-script-card">
+      <div class="script-header">
+        <span class="glyph-tile" aria-hidden="true" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.glyph)}</span>
+        <div>
+          <h3>${esc(script.type || l.writing)}</h3>
+          <p>${groups.length} charts · ${signs} items · ${esc(l.family)} family</p>
+        </div>
+      </div>
+      ${scriptChartsHtml(l, script)}
+    </div>
+
+    ${l.id === 'chinese' ? chineseTonesHtml() : ''}
+
+    ${focus.length ? `<div class="card">
+      <div class="spread mb12">
+        <h3 class="cb-subhead">Focus sounds</h3>
+        <span class="pill line">${focus.length} sounds</span>
+      </div>
+      <div class="focus-list">
+        ${focus.map(f => `<div class="focus-card">
+          <button class="focus-glyph" type="button" data-action="speak" data-text="${esc(f.ex ? f.ex.w : f.g)}" data-lang="${l.id}" lang="${esc(l.tts)}" dir="${esc(l.dir)}" aria-label="Play example">${esc(f.g)}</button>
+          <div class="focus-copy">
+            <div class="sound">${esc(f.sound)}</div>
+            ${f.ex ? `<div class="focus-example">${targetInline(l.id, f.ex.w, 'target')} <span class="roman">${esc(f.ex.r)}</span> <span class="muted">· ${esc(f.ex.en)}</span>${audioBtn(f.ex.w, l.id)}</div>` : ''}
+            ${f.tip ? `<div class="tip">${esc(f.tip)}</div>` : ''}
+          </div>
+        </div>`).join('')}
+      </div>
+    </div>` : ''}
+
+    ${pron.length ? `<div class="card">
+      <h3 class="cb-subhead">Pronunciation notes</h3>
+      <div class="rule-list">${pron.map(p => `<div class="rule"><b>${esc(p.title)}</b><p>${esc(p.text)}</p></div>`).join('')}</div>
+    </div>` : ''}
+
+    ${numbers.length ? `<div class="card">
+      <div class="spread mb10">
+        <h3 class="cb-subhead">Numbers 1–${Math.min(numbers.length, 20)}</h3>
+        ${audioBtn(numbers.slice(0, 5).map(n => n[0]).join('، '), l.id)}
+      </div>
+      <div class="number-strip">
+        ${numbers.slice(0, 20).map((n, i) => `<button class="number-cell" type="button" data-action="speak" data-text="${esc(n[0])}" data-lang="${l.id}" lang="${esc(l.tts)}" dir="${esc(l.dir)}">
+          <b lang="${esc(l.tts)}">${esc(n[0])}</b><span lang="en" dir="ltr">${i + 1} · ${esc(n[1] || '')}</span>
+        </button>`).join('')}
+      </div>
+    </div>` : ''}
+
+    ${rules.length ? `<div class="card">
+      <h3 class="cb-subhead">How the script works</h3>
+      <div class="rule-list">${rules.map(r => `<div class="rule"><b>${esc(r.title)}</b><p>${esc(r.text)}</p></div>`).join('')}</div>
+    </div>` : ''}
+
+    ${l.variant ? `<div class="card accent">
+      <div class="kicker amber">${esc(l.variant.title || 'Variants')}</div>
+      <p class="small" style="line-height:1.7">${esc(l.variant.text)}</p>
+    </div>` : ''}
+
+    <div class="card cb-glance">
+      <h3 class="cb-subhead">Script at a glance</h3>
+      <div class="cb-glance-grid">
+        <div><span>Direction</span><b>${script.dir === 'rtl' ? 'Right to left' : 'Left to right'}</b></div>
+        <div><span>Writing system</span><b>${esc(l.writing)}</b></div>
+        <div><span>Family</span><b>${esc(l.family)}</b></div>
+        <div><span>Region</span><b>${esc(l.region)}</b></div>
+        <div><span>Charts</span><b>${groups.length} groups</b></div>
+        <div><span>Items</span><b>${signs} signs and marks</b></div>
+      </div>
+    </div>`;
+  return cbSection('cb-sounds', '02', 'Alphabet & sounds', 'Every chart, on this page',
+    'All chart groups run one after another. There are no alphabet tabs to click through.', `${groups.length} charts`, body);
+}
+
+function cbWordRow(l, w) {
+  const entry = w.t[l.id] || ['', ''];
+  const english = glossFor(w, l.id);
+  const example = SENT_MAP.get(w.example);
+  const exampleEntry = example ? (example.t[l.id] || ['', '']) : null;
+  return `<article class="cb-word">
+    <div class="cb-word-copy">
+      <div class="cb-word-target ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(entry[0])}</div>
+      ${hasRoman() && entry[1] ? `<div class="cb-word-roman">${esc(entry[1])}</div>` : ''}
+      ${!cbSame(entry[0], english) ? `<div class="cb-word-en">${esc(english)}</div>` : ''}
+      ${exampleEntry ? `<div class="cb-word-example">
+        <div class="cb-example-target ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(exampleEntry[0])}</div>
+        ${hasRoman() && exampleEntry[1] ? `<div class="cb-example-roman">${esc(exampleEntry[1])}</div>` : ''}
+        ${!cbSame(exampleEntry[0], glossFor(example, l.id)) ? `<div class="cb-example-en">${esc(glossFor(example, l.id))}</div>` : ''}
+      </div>` : ''}
+    </div>
+    <div class="cb-row-audio">${audioBtn(entry[0], l.id)}</div>
+  </article>`;
+}
+
+function coursebookWordsHtml(l) {
+  const categories = [...new Set(WORD_LIST.map(w => w.category))];
+  const body = categories.map(category => {
+    const words = WORD_LIST.filter(w => w.category === category);
+    return `<div class="cb-group">
+      <div class="cb-group-head">
+        <h3>${esc(category)}</h3>
+        <span>${words.length} ${words.length === 1 ? 'word' : 'words'}</span>
+      </div>
+      ${words.map(w => cbWordRow(l, w)).join('')}
+    </div>`;
+  }).join('');
+  return cbSection('cb-words', '03', 'Vocabulary', 'Core words, with examples',
+    `All ${WORD_LIST.length} core words are grouped by topic. Every word shows the target form, reading, English meaning and its course example.`, `${WORD_LIST.length} words`, body);
+}
+
+function coursebookSentencesHtml(l) {
+  const situations = [...new Set(SENT_LIST.map(s => s.situation))];
+  const body = situations.map(situation => {
+    const list = SENT_LIST.filter(s => s.situation === situation);
+    return `<div class="cb-group">
+      <div class="cb-group-head">
+        <h3>${esc(situation)}</h3>
+        <span>${list.length} ${list.length === 1 ? 'line' : 'lines'}</span>
+      </div>
+      ${list.map(s => {
+        const entry = s.t[l.id] || ['', ''];
+        const english = glossFor(s, l.id);
+        return `<article class="cb-sentence">
+          <div class="cb-sentence-copy">
+            <div class="cb-sentence-target ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(entry[0])}</div>
+            ${hasRoman() && entry[1] ? `<div class="cb-sentence-roman">${esc(entry[1])}</div>` : ''}
+            ${!cbSame(entry[0], english) ? `<div class="cb-sentence-en">${esc(english)}</div>` : ''}
+          </div>
+          <div class="cb-row-audio">${audioBtn(entry[0], l.id)}</div>
+        </article>`;
+      }).join('')}
+    </div>`;
+  }).join('');
+  return cbSection('cb-sentences', '04', 'Sentences', 'Whole thoughts, in context',
+    `All ${SENT_LIST.length} course sentences are grouped by everyday situation. Read the target line, then check the reading and English.`, `${SENT_LIST.length} sentences`, body);
+}
+
+function coursebookGrammarHtml(l) {
+  const g = l.grammar || {};
+  const has = value => value && (!Array.isArray(value) || value.length);
+  const first = SENT_MAP.get('s01');
+  const firstEntry = first ? (first.t[l.id] || ['', '']) : ['', ''];
+  const blocks = [
+    ['Nouns & articles', g.nouns],
+    ['Verbs & time', g.verbs],
+    ['Questions', g.questions],
+    ['Negation', g.negation],
+    ['Adjectives & agreement', g.adjectives],
+    ['What comes later', g.advanced],
+  ].filter(([, text]) => has(text));
+  const body = `
+    <div class="card grammar-card cb-grammar-order">
+      <div class="kicker">${icon('layers')} Word order first</div>
+      <h3>${esc(g.order || 'Word order is explained in the lessons and practised in the builder.')}</h3>
+      ${first ? `<p class="mt8">A real course sentence to read with that rule in mind: ${audioBtn(firstEntry[0], l.id)} ${targetInline(l.id, firstEntry[0], 'target')} <span class="roman">${esc(firstEntry[1] || '')}</span> — ${esc(glossFor(first, l.id))}</p>` : ''}
+    </div>
+
+    ${has(g.pronouns) ? `<div class="card grammar-card">
+      <h3>Pronouns</h3>
+      <p>English meaning, target form and the romanisation used in this studio.</p>
+      <div class="cb-table-wrap">
+        <table class="mini-table"><thead><tr><th>English</th><th>${esc(l.name)}</th><th>Say it</th><th></th></tr></thead><tbody>
+          ${g.pronouns.map(p => `<tr><td>${esc(p[0])}</td><td class="native" dir="${l.dir}" lang="${esc(l.tts)}">${esc(p[1])}</td><td class="roman">${esc(p[2] || '')}</td><td>${audioBtn(p[1], l.id)}</td></tr>`).join('')}
+        </tbody></table>
+      </div>
+    </div>` : ''}
+
+    ${blocks.map(([title, text]) => `<div class="card grammar-card"><h3>${esc(title)}</h3><p>${esc(text)}</p></div>`).join('')}
+
+    ${has(g.qwords) ? `<div class="card grammar-card">
+      <h3>Question words</h3>
+      <p>Tap any form to hear it. The question word often takes the place of the answer.</p>
+      <div class="qword-grid">
+        ${g.qwords.map(q => `<button class="qword" type="button" data-action="speak" data-text="${esc(q[1])}" data-lang="${l.id}">
+          <b dir="${l.dir}" lang="${esc(l.tts)}">${esc(q[1])}</b><span>${esc(q[0])} · ${esc(q[2] || '')}</span>
+        </button>`).join('')}
+      </div>
+    </div>` : ''}
+
+    <div class="card">
+      <div class="kicker teal">About this language</div>
+      <p class="small" style="line-height:1.75">${esc(l.note)}</p>
+      <div class="row mt12"><span class="pill line">${esc(l.family)}</span><span class="pill line">${esc(l.writing)}</span><span class="pill line">${esc(l.region)}</span></div>
+    </div>`;
+  return cbSection('cb-grammar', '05', 'Grammar', 'The rules behind the phrases',
+    `A plain-English map of ${esc(l.name)} grammar. It is a reference, not a claim that grammar alone makes fluency.`, '', body);
+}
+
+function cbDialogueHtml(l, conversation) {
+  const lines = conversation.lines.map((line, index) => {
+    const sentence = SENT_MAP.get(line.sid);
+    if (!sentence) return '';
+    const entry = sentence.t[l.id] || ['', ''];
+    const english = glossFor(sentence, l.id);
+    return `<div class="cb-line ${index % 2 ? 'alt' : ''}">
+      <span class="cb-speaker" aria-hidden="true">${esc(line.who)}</span>
+      <div class="cb-line-copy">
+        <div class="cb-line-target ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(entry[0])}</div>
+        ${hasRoman() && entry[1] ? `<div class="cb-line-roman">${esc(entry[1])}</div>` : ''}
+        ${!cbSame(entry[0], english) ? `<div class="cb-line-en">${esc(english)}</div>` : ''}
+      </div>
+      <div class="cb-row-audio">${audioBtn(entry[0], l.id)}</div>
+    </div>`;
+  }).join('');
+  return `<article class="cb-dialogue">
+    <div class="cb-dialogue-head">
+      <div>
+        <h3>${esc(conversation.title)}</h3>
+        <p>${esc(conversation.place)} · ${esc(conversation.level)}</p>
+      </div>
+      <button class="btn btn-secondary btn-sm" type="button" data-action="listen-dialogue" data-id="${conversation.id}">${icon('headphones')} Listen</button>
+    </div>
+    <p class="cb-dialogue-blurb">${esc(conversation.blurb)}</p>
+    <div class="cb-dialogue-goal"><b>Goal:</b> ${esc(conversation.goal)}</div>
+    <div class="cb-dialogue-lines">${lines}</div>
+  </article>`;
+}
+
+function coursebookDialoguesHtml(l) {
+  const body = CONV_LIST.map(conversation => cbDialogueHtml(l, conversation)).join('');
+  return cbSection('cb-dialogues', '06', 'Dialogues', 'Every line, already open',
+    `All ${CONV_LIST.length} course dialogues are shown in full. Read both sides, hear any line, or play the whole conversation.`, `${CONV_LIST.length} dialogues`, body);
+}
+
+function cbPhraseHtml(l, phrase) {
+  const view = phraseView(phrase, l.id);
+  const nativeEq = view.equivalents ? view.equivalents[l.id] : null;
+  const englishEq = phrase.equivalents
+    ? (phrase.equivalents[l.id === 'english-us' ? 'english-us' : 'english'] || phrase.equivalents.english)
+    : null;
+  const isEnglish = l.id === 'english' || l.id === 'english-us';
+  const showEnglish = !isEnglish && englishEq && !cbSame(view.phrase, englishEq.text);
+  const example = view.examples && view.examples[0];
+  return `<article class="cb-phrase">
+    <div class="cb-phrase-head">
+      <span class="pill amber">${esc(view.register || 'Everyday')}</span>
+      <div class="cb-row-audio">${audioBtn(view.phrase, l.id)}</div>
+    </div>
+    <div class="cb-phrase-target ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(view.phrase)}</div>
+    ${hasRoman() && view.roman ? `<div class="cb-phrase-roman">${esc(view.roman)}</div>` : ''}
+    ${showEnglish ? `<div class="cb-phrase-en">English: ${esc(englishEq.text)}</div>` : ''}
+    <div class="cb-phrase-meaning">${esc(view.short || '')}</div>
+    ${!isEnglish && nativeEq && nativeEq.note ? `<div class="cb-phrase-note">${esc(nativeEq.note)}</div>` : ''}
+    ${example ? `<div class="cb-phrase-example">
+      <span class="cb-phrase-example-text" dir="${l.dir}" lang="${esc(l.tts)}">${esc(example.text)}</span>
+      ${example.context ? `<span class="cb-phrase-example-en">${esc(example.context)}</span>` : ''}
+    </div>` : ''}
+  </article>`;
+}
+
+function coursebookPhrasesHtml(l) {
+  const body = PHRASE_CATS.map(category => {
+    const list = PHRASE_LIST.filter(p => p.category === category.id);
+    if (!list.length) return '';
+    return `<div class="cb-group">
+      <div class="cb-group-head">
+        <h3>${esc(category.label)}</h3>
+        <span>${list.length} ${list.length === 1 ? 'phrase' : 'phrases'}</span>
+      </div>
+      <p class="cb-group-blurb">${esc(category.blurb)}</p>
+      ${list.map(phrase => cbPhraseHtml(l, phrase)).join('')}
+    </div>`;
+  }).join('');
+  return cbSection('cb-phrases', '07', 'Phrases', 'The natural phrase, then the English',
+    `All ${PHRASE_LIST.length} phrasebook concepts in ${esc(l.name)} and English. This is the active-language phrasebook, not a 23-language comparison table.`, `${PHRASE_LIST.length} phrases`, body);
+}
+
+function cbPictureWordHtml(l, item) {
+  const entry = pictureWordEntry(item, l.id);
+  const english = item.en || '';
+  return `<div class="cb-pic">
+    <span class="cb-pic-emoji" aria-hidden="true">${item.emoji || '⭐'}</span>
+    <div class="cb-pic-copy">
+      <div class="cb-pic-target ${l.dir === 'rtl' ? 'rtl' : ''}" dir="${l.dir}" lang="${esc(l.tts)}">${esc(entry[0])}</div>
+      ${hasRoman() && entry[1] ? `<div class="cb-pic-roman">${esc(entry[1])}</div>` : ''}
+      ${!cbSame(entry[0], english) ? `<div class="cb-pic-en">${esc(english)}</div>` : ''}
+    </div>
+    ${audioBtn(entry[0], l.id)}
+  </div>`;
+}
+
+function coursebookPicturesHtml(l) {
+  const body = PICTURE_TOPICS.map(topic => {
+    const words = topic.words.map(id => PICTURE_MAP.get(id)).filter(Boolean);
+    if (!words.length) return '';
+    return `<article class="cb-picture-topic">
+      <div class="cb-picture-head">
+        <span class="cb-picture-icon" aria-hidden="true">${topic.icon || '⭐'}</span>
+        <div>
+          <h3 dir="${l.dir}" lang="${esc(l.tts)}">${esc(pictureTopicLabel(topic.id, l.id))}</h3>
+          <p>${esc(topic.labels && topic.labels.english ? topic.labels.english : topic.id)} · ${esc(pictureDomainLabel(topic.domain, l.id))}</p>
+        </div>
+        <span class="pill line">${words.length} words</span>
+      </div>
+      <p class="cb-picture-desc">${esc(topic.description)}</p>
+      <div class="cb-pic-grid">${words.map(item => cbPictureWordHtml(l, item)).join('')}</div>
+    </article>`;
+  }).join('');
+  return cbSection('cb-pictures', '08', 'Picture words', 'A first dictionary, in full',
+    `All ${PICTURE_WORDS.length} picture words across ${PICTURE_TOPICS.length} topics. Each card shows the emoji cue, target word, reading and English.`, `${PICTURE_WORDS.length} words`, body);
+}
+
+function coursebookJump(id) {
+  const target = document.getElementById(id);
+  if (!target) return;
+  const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  target.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'start' });
+  const heading = target.querySelector('h2');
+  if (heading) {
+    heading.setAttribute('tabindex', '-1');
+    heading.focus({ preventScroll: true });
+  }
+}
+
+function pageCoursebook(page) {
+  const l = activeLang();
+  const script = l.script || { groups: [] };
+  const charts = (script.groups || []).length;
+  const contents = [
+    ['cb-start', 'Start'],
+    ['cb-sounds', 'Sounds'],
+    ['cb-words', 'Words'],
+    ['cb-sentences', 'Sentences'],
+    ['cb-grammar', 'Grammar'],
+    ['cb-dialogues', 'Dialogues'],
+    ['cb-phrases', 'Phrases'],
+    ['cb-pictures', 'Pictures'],
+  ];
+  page.innerHTML = `
+  <div class="coursebook">
+    <div class="page-head cb-page-head">
+      <div>
+        <div class="kicker">Simple learning · ${esc(l.name)}</div>
+        <h1 class="page-title">${esc(l.name)}, from first sound to first conversation.</h1>
+        <p class="page-sub">Every script chart, core word, sentence, grammar note, dialogue, phrase and picture word is already open below. Read straight down, use Contents to jump, and tap any audio button. No alphabet tabs, no page-under-page.</p>
+      </div>
+      <div class="page-actions">
+        <button class="btn btn-primary" type="button" data-action="start-vocab" data-count="10">${icon('layers')} Practise 10 words</button>
+        <button class="btn btn-secondary" type="button" data-action="set-mode" data-mode="advanced">${icon('dashboard')} Advanced studio</button>
+      </div>
+    </div>
+
+    <nav class="cb-contents" id="cb-contents" aria-label="Coursebook contents">
+      <span class="cb-contents-label">Contents</span>
+      <div class="cb-contents-links">
+        ${contents.map(([id, label], index) => `<button type="button" data-action="coursebook-jump" data-target="${id}"><span>${pad2(index + 1)}</span>${esc(label)}</button>`).join('')}
+      </div>
+    </nav>
+
+    ${coursebookStartHtml(l)}
+    ${coursebookAlphabetHtml(l)}
+    ${coursebookWordsHtml(l)}
+    ${coursebookSentencesHtml(l)}
+    ${coursebookGrammarHtml(l)}
+    ${coursebookDialoguesHtml(l)}
+    ${coursebookPhrasesHtml(l)}
+    ${coursebookPicturesHtml(l)}
   </div>`;
 }
 
@@ -9414,6 +10641,12 @@ function handleAppAction(action, el) {
     case 'toggle-theme':
       toggleTheme();
       return true;
+    case 'set-mode':
+      setMode(data.mode);
+      return true;
+    case 'coursebook-jump':
+      coursebookJump(data.target);
+      return true;
     case 'set-theme':
       state.theme = ['light', 'dark', 'system'].includes(data.theme) ? data.theme : 'light';
       save(); applyTheme(); renderChrome();
@@ -9468,7 +10701,7 @@ function handleAppAction(action, el) {
       chooseLanguage(data.lang, data.route || null);
       return true;
     case 'pick-lang':
-      chooseLanguage(data.lang, 'dashboard');
+      chooseLanguage(data.lang, defaultRouteForMode());
       return true;
     case 'go':
       closeOverlay();
@@ -9488,10 +10721,6 @@ function handleAppAction(action, el) {
       toast(wasNew ? 'Marked as studied. Record saved.' : 'This lesson was already marked studied.');
       return true;
     }
-    case 'script-group':
-      UI.scriptGroup = Math.max(0, Number(data.index) || 0);
-      routePage('alphabet');
-      return true;
     case 'start-vocab':
       startVocabPractice(Number(data.count) || 10);
       return true;
@@ -9800,6 +11029,7 @@ window.addEventListener('resize', () => {
 
 function boot() {
   applyTheme();
+  applyMode();
   loadVoices();
   if (ttsAvailable() && typeof window.speechSynthesis.addEventListener === 'function') {
     window.speechSynthesis.addEventListener('voiceschanged', () => {
@@ -9824,6 +11054,6 @@ if (document.readyState === 'loading') {
 }
 
 </script>
-<!-- Generated 2026-12-07 · 23 languages · 41 lessons · self-contained, offline, no telemetry -->
+<!-- Generated 2026-12-08 · 23 languages · 41 lessons · self-contained, offline, no telemetry -->
 </body>
 </html>

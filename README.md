@@ -6,9 +6,11 @@ conversations, listening, speaking, quizzes, revision and honest progress
 together — and includes **23 phrasebooks** built on a 32-phrase British idioms
 and slang collection, each with meanings, register notes, examples, synonyms and
 natural equivalents in every course language, plus a **160-word children's
-picture dictionary** localised in all 23 languages. A **Simple Start** page turns
-the same material into a ten-minute daily loop for anyone who does not know where
-to begin.
+picture dictionary** localised in all 23 languages. Two learning modes share the
+same progress: **Simple learning** opens one readable Coursebook page per
+language, while **Advanced learning** keeps the full studio. A **Simple Start**
+page turns the same material into a ten-minute daily loop for anyone who does not
+know where to begin.
 
 **Live demo:** <https://bhvikhnshrivastava.github.io/bhvikhn-language-studio/>  
 **Repository:** <https://github.com/bhvikhnshrivastava/bhvikhn-language-studio>
@@ -21,6 +23,7 @@ to begin.
 | Area | Content |
 | --- | --- |
 | Languages | 23 courses, including English (UK), American English, Canadian French, Mongolian, Urdu and 18 further languages |
+| Learning modes | Simple Coursebook on one page, or the full Advanced studio; progress is shared |
 | Simple Start | A ten-minute daily loop: 6 sounds, 5 words, 3 lines and 2 spoken lines |
 | Learning path | 4 stages, 12 units, 41 lessons |
 | Core language data | 91 sentences, 62 core words, 8 conversations |
@@ -76,9 +79,31 @@ Mongolian voice is installed, the browser default is used. Urdu asks for `ur-PK`
 and falls back to a Hindi voice, then the browser default, when no Urdu voice is
 installed. The interface says when a fallback is in use.
 
+## Simple and Advanced learning
+
+The top bar carries a Simple/Advanced switch next to the theme control, and the
+same choice appears in Settings. The mode is saved locally and progress is shared
+between both views.
+
+- **Simple learning** (the default) opens a **Coursebook** for the active
+  language. Every script chart, focus sound, core word, sentence, grammar note,
+  dialogue, phrase and picture word is visible on that one page. A sticky
+  Contents strip jumps between the eight sections, details stay inline, and there
+  are no alphabet tabs or reading overlays. The twelve alphabet groups of
+  Japanese, for example, are stacked one after another instead of hidden behind
+  tabs.
+- **Advanced learning** is the full studio: Dashboard, Learning Path, Alphabet &
+  Sounds, Vocabulary, Word Bank, Picture Dictionary, Sentences, Phrasebook,
+  Grammar, all practice labs, quizzes, revision and progress.
+
+Practice sessions are deliberately separate in Simple mode. Opening the
+Coursebook or scrolling through it does not award progress; answers and finished
+sessions do. Switching to Simple opens the Coursebook, and switching to Advanced
+opens the Dashboard.
+
 ## Simple Start
 
-Simple Start is the answer to “which language should I study first?” Its rule is
+Simple Start is the answer to "which language should I study first?" Its rule is
 to **stay with one language for thirty days**. The page then gives a ten-minute
 loop built from real course material, not a separate beginner syllabus:
 
@@ -181,9 +206,10 @@ have no installed voice. Sanskrit and Punjabi fall back to a Hindi voice;
 Canadian French falls back to a French voice. The app labels these fallbacks in
 the voice status and in the settings voice check.
 
-On first run the studio asks for a language and a daily goal. After that, the
-dashboard is home. Clicking the **Language Studio** logo always returns to the
-dashboard.
+On first run the studio asks for a language and starts in Simple learning. After
+that, the Coursebook is home in Simple mode and the Dashboard is home in Advanced
+mode. Clicking the **Language Studio** logo returns to the home page for the
+current mode.
 
 ## Build from source
 

@@ -35,6 +35,12 @@ function handleAppAction(action, el) {
     case 'toggle-theme':
       toggleTheme();
       return true;
+    case 'set-mode':
+      setMode(data.mode);
+      return true;
+    case 'coursebook-jump':
+      coursebookJump(data.target);
+      return true;
     case 'set-theme':
       state.theme = ['light', 'dark', 'system'].includes(data.theme) ? data.theme : 'light';
       save(); applyTheme(); renderChrome();
@@ -89,7 +95,7 @@ function handleAppAction(action, el) {
       chooseLanguage(data.lang, data.route || null);
       return true;
     case 'pick-lang':
-      chooseLanguage(data.lang, 'dashboard');
+      chooseLanguage(data.lang, defaultRouteForMode());
       return true;
     case 'go':
       closeOverlay();
@@ -109,10 +115,6 @@ function handleAppAction(action, el) {
       toast(wasNew ? 'Marked as studied. Record saved.' : 'This lesson was already marked studied.');
       return true;
     }
-    case 'script-group':
-      UI.scriptGroup = Math.max(0, Number(data.index) || 0);
-      routePage('alphabet');
-      return true;
     case 'start-vocab':
       startVocabPractice(Number(data.count) || 10);
       return true;
@@ -421,6 +423,7 @@ window.addEventListener('resize', () => {
 
 function boot() {
   applyTheme();
+  applyMode();
   loadVoices();
   if (ttsAvailable() && typeof window.speechSynthesis.addEventListener === 'function') {
     window.speechSynthesis.addEventListener('voiceschanged', () => {

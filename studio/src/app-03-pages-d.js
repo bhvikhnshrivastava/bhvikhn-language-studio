@@ -141,8 +141,14 @@ function pageSettings(page) {
   <div class="settings-grid">
     <div class="stack">
       <section class="card setting-card">
-        <div class="setting-head"><h3>Appearance</h3><p>The warm paper palette or its low-light counterpart.</p></div>
+        <div class="setting-head"><h3>Appearance</h3><p>The reading layout, the warm paper palette or its low-light counterpart.</p></div>
         <div class="setting-body">
+          <div class="setting-row">
+            <div class="setting-copy"><b>Learning mode</b><span>Simple keeps every reading lesson on one Coursebook page. Advanced restores the full studio.</span></div>
+            <div class="theme-options mode-options">
+              ${[['simple', 'Simple'], ['advanced', 'Advanced']].map(([mode, label]) => `<button class="theme-option ${state.mode === mode ? 'active' : ''}" type="button" data-action="set-mode" data-mode="${mode}" aria-pressed="${state.mode === mode}">${label}</button>`).join('')}
+            </div>
+          </div>
           <div class="setting-row">
             <div class="setting-copy"><b>Theme</b><span>System follows your device setting.</span></div>
             <div class="theme-options">

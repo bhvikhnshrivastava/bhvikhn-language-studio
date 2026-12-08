@@ -53,6 +53,7 @@ const STORE_KEY = 'bhvikhn.language.studio.v3';
 const DAY_MS = 86400000;
 
 const ROUTES = {
+  coursebook: { label: 'Coursebook', icon: 'book', group: 'Learn' },
   start: { label: 'Simple Start', icon: 'sparkle', group: 'Learn' },
   dashboard: { label: 'Dashboard', icon: 'dashboard', group: 'Learn' },
   languages: { label: 'My Languages', icon: 'globe', group: 'Library' },
@@ -80,6 +81,18 @@ const NAV_GROUPS = [
   ['Studio', ['settings']],
 ];
 
+// Simple learning keeps the reading material on one Coursebook page. Practice,
+// library and settings stay available, but the older Learn subpages are hidden.
+const SIMPLE_NAV_GROUPS = [
+  ['Study', ['coursebook']],
+  ['Practise', ['conversations', 'listening', 'speaking', 'quizzes', 'revision']],
+  ['Library', ['languages', 'progress']],
+  ['Studio', ['settings']],
+];
+const SIMPLE_ROUTES = new Set(['coursebook', 'conversations', 'listening', 'speaking', 'quizzes', 'revision', 'languages', 'progress', 'settings']);
+const defaultRouteForMode = (mode = state.mode) => mode === 'advanced' ? 'dashboard' : 'coursebook';
+const routeAllowedInMode = (route, mode = state.mode) => mode === 'simple' ? SIMPLE_ROUTES.has(route) : route !== 'coursebook';
+
 const STATUS_META = {
   new: { label: 'New', tone: '', dot: 'new' },
   learning: { label: 'Learning', tone: 'violet', dot: 'learning' },
@@ -88,7 +101,6 @@ const STATUS_META = {
 };
 
 const UI = {
-  scriptGroup: 0,
   vocabQuery: '',
   vocabCategory: 'all',
   vocabStatus: 'all',
@@ -221,6 +233,7 @@ function freshState() {
     onboarded: false,
     lang: 'hindi',
     theme: 'light',
+    mode: 'simple',
     settings: { showRoman: true, autoPlay: true, rate: 0.9, goal: 20, largeText: false },
     progress: { lessons: {}, words: {}, sentences: {}, conversations: {} },
     skills: {},
@@ -244,6 +257,7 @@ function loadState() {
     merged.activity = parsed.activity || {};
     merged.quizResults = Array.isArray(parsed.quizResults) ? parsed.quizResults : [];
     merged.recent = Array.isArray(parsed.recent) ? parsed.recent : [];
+    merged.mode = parsed.mode === 'advanced' ? 'advanced' : 'simple';
     if (!LANG_MAP.has(merged.lang)) merged.lang = 'hindi';
     return merged;
   } catch (err) {

@@ -164,6 +164,7 @@ function languageFlagChips(langId) {
 
 function renderRoutePage(route, pageEl) {
   const map = {
+    coursebook: pageCoursebook,
     dashboard: pageDashboard, languages: pageLanguages, path: pagePath,
     start: pageSimpleStart,
     alphabet: pageAlphabet, vocabulary: pageVocabulary, wordbank: pageWordBank, picturebook: pagePicturebook, sentences: pageSentences,
@@ -508,12 +509,43 @@ function toneContours() {
     </button>`).join('')}</div>`;
 }
 
+function chineseTonesHtml() {
+  return `<div class="card">
+    <div class="spread mb10"><h3 class="serif" style="font-size:21px;margin:0">The four tones</h3><span class="pill violet">tone is the word</span></div>
+    <p class="small muted mb16">Same syllable, four meanings. Tap each one and listen for the contour rather than the spelling.</p>
+    ${toneContours()}
+    <div class="notice info mt16">${icon('info')}<div>The neutral tone is light and quick; it has no contour of its own. Pinyin tone marks are part of the lesson, not decoration.</div></div>
+  </div>`;
+}
+
+function scriptChartsHtml(l, script) {
+  const groups = script.groups || [];
+  if (!groups.length) {
+    return `<div class="empty"><b>No script chart for this pack</b><p>This language uses the Latin alphabet and is introduced inside the vocabulary and grammar pages.</p></div>`;
+  }
+  return `<div class="glyph-legend" aria-hidden="true"><span>Original script</span><span>Latin reading</span></div>
+    ${groups.map(group => `<div class="script-chart">
+      <div class="script-chart-head">
+        <h3>${esc(group[0])}</h3>
+        <span class="tiny muted">${(group[1] || []).length} ${(group[1] || []).length === 1 ? 'item' : 'items'}</span>
+      </div>
+      <div class="glyph-grid" dir="${script.dir || l.dir}">
+        ${(group[1] || []).map(item => `<button class="glyph-card" type="button" data-action="speak" data-text="${esc(item[0])}" data-lang="${l.id}" title="Play ${esc(item[0])} (${esc(item[1] || '')})">
+          <span class="glyph-pair">
+            <span class="g" lang="${esc(l.tts)}" dir="${esc(script.dir || l.dir)}">${esc(item[0])}</span>
+            <span class="r" lang="en">${esc(item[1] || '—')}</span>
+          </span>
+          ${item[2] ? `<span class="n">${esc(item[2])}</span>` : ''}
+        </button>`).join('')}
+      </div>
+    </div>`).join('')}
+    <div class="progress-note">A tap plays the chart cell, not a claim of perfect pronunciation. Some device voices read isolated letters poorly — listen for the sound pattern instead.</div>`;
+}
+
 function pageAlphabet(page) {
   const l = activeLang();
   const script = l.script || { groups: [], rules: [], note: '', name: '', dir: l.dir, type: l.writing };
   const groups = script.groups || [];
-  if (UI.scriptGroup >= groups.length) UI.scriptGroup = 0;
-  const group = groups[UI.scriptGroup] || ['', []];
   const status = voiceStatus(l.id);
   touchScript(l.id);
   page.innerHTML = `
@@ -531,30 +563,10 @@ function pageAlphabet(page) {
           <span class="glyph-tile" aria-hidden="true" lang="${esc(l.tts)}" dir="${esc(l.dir)}">${esc(l.glyph)}</span>
           <div><h2>${esc(script.type || l.writing)}</h2><p>${groups.length} charts · ${groups.reduce((n, g) => n + (g[1] || []).length, 0)} items · ${esc(l.family)} family</p></div>
         </div>
-        ${groups.length ? `
-          <div class="segmented" role="tablist" aria-label="Script charts">
-            ${groups.map((g, i) => `<button type="button" role="tab" aria-selected="${i === UI.scriptGroup}" class="${i === UI.scriptGroup ? 'active' : ''}" data-action="script-group" data-index="${i}">${esc(g[0])}</button>`).join('')}
-          </div>
-          <div class="glyph-legend" aria-hidden="true"><span>Original script</span><span>Latin reading</span></div>
-          <div class="glyph-grid mt8" dir="${script.dir || l.dir}">
-            ${(group[1] || []).map(item => `<button class="glyph-card" type="button" data-action="speak" data-text="${esc(item[0])}" data-lang="${l.id}" title="Play ${esc(item[0])} (${esc(item[1] || '')})">
-              <span class="glyph-pair">
-                <span class="g" lang="${esc(l.tts)}" dir="${esc(script.dir || l.dir)}">${esc(item[0])}</span>
-                <span class="r" lang="en">${esc(item[1] || '—')}</span>
-              </span>
-              ${item[2] ? `<span class="n">${esc(item[2])}</span>` : ''}
-            </button>`).join('')}
-          </div>
-          <div class="progress-note">A tap plays the chart cell, not a claim of perfect pronunciation. Some device voices read isolated letters poorly — listen for the sound pattern instead.</div>`
-        : `<div class="empty"><b>No script chart for this pack</b><p>This language uses the Latin alphabet and is introduced inside the vocabulary and grammar pages.</p></div>`}
+        ${scriptChartsHtml(l, script)}
       </div>
 
-      ${l.id === 'chinese' ? `<div class="card">
-        <div class="spread mb10"><h3 class="serif" style="font-size:21px;margin:0">The four tones</h3><span class="pill violet">tone is the word</span></div>
-        <p class="small muted mb16">Same syllable, four meanings. Tap each one and listen for the contour rather than the spelling.</p>
-        ${toneContours()}
-        <div class="notice info mt16">${icon('info')}<div>The neutral tone is light and quick; it has no contour of its own. Pinyin tone marks are part of the lesson, not decoration.</div></div>
-      </div>` : ''}
+      ${l.id === 'chinese' ? chineseTonesHtml() : ''}
 
       ${(script.rules || []).length ? `<div class="card">
         <div class="kicker teal">System rules</div>

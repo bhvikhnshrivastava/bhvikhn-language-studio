@@ -125,6 +125,20 @@ function toggleTheme() {
   state.theme = resolvedTheme() === 'dark' ? 'light' : 'dark';
   save(); applyTheme(); renderChrome();
 }
+function applyMode() {
+  document.documentElement.dataset.mode = state.mode === 'advanced' ? 'advanced' : 'simple';
+}
+function setMode(mode) {
+  const next = mode === 'advanced' ? 'advanced' : 'simple';
+  if (next === state.mode) return;
+  state.mode = next;
+  save();
+  applyMode();
+  if (!state.onboarded) { renderOnboarding(); return; }
+  const target = defaultRouteForMode();
+  mountShell();
+  go(target);
+}
 if (systemDark && systemDark.addEventListener) {
   systemDark.addEventListener('change', () => {
     if (state.theme === 'system') { applyTheme(); renderChrome(); }
@@ -162,13 +176,15 @@ function isOverlayOpen() { return Boolean(overlayRoot() && overlayRoot().childre
 /* ---------- shell ---------- */
 function currentRoute() {
   const raw = (location.hash || '').replace(/^#\/?/, '').split('?')[0];
-  return ROUTES[raw] ? raw : 'dashboard';
+  const route = ROUTES[raw] ? raw : defaultRouteForMode();
+  return routeAllowedInMode(route) ? route : defaultRouteForMode();
 }
 
 function navHtml() {
   const due = dueWords(state.lang).length;
   const route = currentRoute();
-  return NAV_GROUPS.map(([label, routes]) => `
+  const groups = state.mode === 'simple' ? SIMPLE_NAV_GROUPS : NAV_GROUPS;
+  return groups.map(([label, routes]) => `
     <div class="nav-group">
       <div class="nav-label">${label}</div>
       ${routes.map(r => {
@@ -181,12 +197,26 @@ function navHtml() {
     </div>`).join('');
 }
 
+function modeSwitchHtml() {
+  return `
+    <button class="mode-option ${state.mode === 'simple' ? 'active' : ''}" type="button" data-action="set-mode" data-mode="simple" aria-pressed="${state.mode === 'simple'}" aria-label="Simple learning" title="Simple learning: every lesson on one coursebook page">
+      ${icon('book')}<span class="mode-label">Simple</span>
+    </button>
+    <button class="mode-option ${state.mode === 'advanced' ? 'active' : ''}" type="button" data-action="set-mode" data-mode="advanced" aria-pressed="${state.mode === 'advanced'}" aria-label="Advanced learning" title="Advanced learning: the full studio">
+      ${icon('layers')}<span class="mode-label">Advanced</span>
+    </button>`;
+}
+
 function shellHtml() {
+  const simple = state.mode === 'simple';
+  const mobileTabs = simple
+    ? [['coursebook', 'Book'], ['conversations', 'Practice'], ['progress', 'Progress']]
+    : [['dashboard', 'Home'], ['path', 'Path'], ['vocabulary', 'Words'], ['revision', 'Review']];
   return `
   <div class="shell">
     <aside class="sidebar" id="sidebar">
       <div class="sidebar-inner">
-        <a class="brand" href="#/dashboard" aria-label="Go to the home page">
+        <a class="brand" href="#/${simple ? 'coursebook' : 'dashboard'}" aria-label="Go to the home page">
           ${logoMark()}
           <span class="brand-copy">
             <span class="brand-name">Language Studio</span>
@@ -209,6 +239,7 @@ function shellHtml() {
             ${icon('search')}<span>Search everything</span><kbd>Ctrl K</kbd>
           </button>
           <div class="streak-chip" id="streak-chip" title="Consecutive days with practice"></div>
+          <div class="mode-switch" id="mode-switch" role="group" aria-label="Learning mode">${modeSwitchHtml()}</div>
           <div class="lang-switch">
             <button class="lang-pill" type="button" data-action="toggle-lang-pop" id="lang-pill" aria-haspopup="true"></button>
             <div class="lang-popover" id="lang-popover" hidden></div>
@@ -224,7 +255,7 @@ function shellHtml() {
     </main>
   </div>
   <nav class="mobile-tabs" aria-label="Quick navigation">
-    ${[['dashboard', 'Home'], ['path', 'Path'], ['vocabulary', 'Words'], ['revision', 'Review']].map(([r, label]) =>
+    ${mobileTabs.map(([r, label]) =>
       `<a class="mobile-tab ${currentRoute() === r ? 'active' : ''}" href="#/${r}">${icon(ROUTES[r].icon)}<span>${label}</span></a>`).join('')}
     <button class="mobile-tab" type="button" data-action="toggle-sidebar">${icon('menu')}<span>More</span></button>
   </nav>`;
@@ -280,6 +311,8 @@ function renderChrome() {
 
   const navScroll = document.getElementById('nav-scroll');
   navScroll.innerHTML = navHtml();
+  const modeSwitch = document.getElementById('mode-switch');
+  if (modeSwitch) modeSwitch.innerHTML = modeSwitchHtml();
   const crumbLang = document.getElementById('crumb-lang');
   const crumbRoute = document.getElementById('crumb-route');
   if (crumbLang) crumbLang.textContent = l.name;
@@ -348,10 +381,11 @@ function toggleLangPop(force) {
 
 function go(route) {
   UI.langPopOpen = false;
-  if (currentRoute() === route && location.hash) {
-    routePage(route);
+  const target = routeAllowedInMode(route) ? route : defaultRouteForMode();
+  if (currentRoute() === target && location.hash) {
+    routePage(target);
   } else {
-    location.hash = '#/' + route;
+    location.hash = '#/' + target;
   }
 }
 
@@ -359,7 +393,6 @@ function chooseLanguage(langId, nextRoute = null) {
   if (!LANG_MAP.has(langId)) return;
   state.lang = langId;
   state.onboarded = true;
-  UI.scriptGroup = 0;
   UI.vocabQuery = ''; UI.vocabCategory = 'all'; UI.vocabStatus = 'all';
   UI.sentQuery = ''; UI.sentSituation = 'all'; UI.revStatus = 'all';
   UI.phraseQuery = ''; UI.phraseCategory = 'all'; UI.phraseLang = null;
@@ -380,7 +413,11 @@ function routePage(route) {
   toggleSidebar(false);
   const page = document.getElementById('page');
   if (!page) return;
-  renderRoutePage(route, page);
+  const target = routeAllowedInMode(route) ? route : defaultRouteForMode();
+  if (location.hash !== '#/' + target) {
+    history.replaceState(null, '', '#/' + target);
+  }
+  renderRoutePage(target, page);
   renderChrome();
   window.scrollTo({ top: 0, behavior: 'auto' });
 }
